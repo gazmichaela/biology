@@ -10,7 +10,13 @@ Po načtení stránky (`DOMContentLoaded`) script:
 
 - zaregistrují se event listenery pro burger menu, tlačítko zavření a překryvné overlaye,
 
-- aktivuje se `MutationObserver` pro detekci sticky headeru a jeho inicializaci.
+- aktivuje se `MutationObserver` pro detekci sticky headeru a jeho inicializaci,
+
+- při otevřeném menu zamkne scrollování stránky a zablokuje posouvání pozadí dotykem,
+
+- při scrollování menu posouvá křížek nahoru spolu s obsahem, 
+
+- spravuje rozbalování sekcí v mobilním menu (akordeon).
 
 Script reaguje na resize okna a automaticky zavírá menu, pokud šířka překročí definovaný __mobileBreakpoint__ (výchozích 940px).
 
@@ -34,9 +40,13 @@ Script očekává určitou strukturu:
 
 - Mobilní navigaci: `id="mobileNav"`
 
+- Tlačítko sekce: `.mobile-acc-toggle` s atributem `aria-expanded`
+
+- Obsah sekce: `.mobile-acc-sub` 
+
 - Overlay menu: `id="menuOverlay"`
 
-- Tlačítko zavření: `id="closeButton"`
+- Tlačítko zavření: `id="closeButton"` (volitelné)
 
 v případě použití sticky headeru v HTML (v případě tohoto webu je sticky header pouze vytvořen a definován v __JavaScriptu__ a __CSS__):
 
@@ -77,6 +87,7 @@ Pro ruční ovládání menu slouží:
 openMenu(isSticky);
 closeMenu(isSticky);
 closeAllMenus();
+initializeStickyBurgerMenu();
 reinitializeStickyMenu();
 ```
 
@@ -117,18 +128,18 @@ Script kontroluje existenci elementů (např. `if (!el) return`) a neblokuje bě
 
 Debounce zabraňuje přetížení při resize okna.
 
-Interní proměnné a event listenery jsou uzavřené v IIFE (uzavřené do anonymní funkce), takže nekolidují s globalním scope.
+Interní proměnné a event listenery jsou uzavřené v IIFE (uzavřené do anonymní funkce), takže nekolidují s globalním scope. Výjimkou jsou záměrně veřejné položky v části `burgerMenuManager` a globální funkce.
 
 ## Příklad HTML:
 ```html
 <!-- NAVIGACE PRO ŠÍŘKU POD 940PX (mobilní)-->
 
-            <!-- Overlay pro zavření menu -->
-            <div class="menu-overlay" id="menuOverlay"></div>
+                <!-- Overlay pro zavření menu -->
+                <div class="menu-overlay" id="menuOverlay"></div>
 
-            <!-- Položky v mobilní navigaci -->
-            <div class="mobile-nav-container" id="mobileNav">
-                <div class="mobile-nav-list">
+                <!-- Položky v mobilní navigaci -->
+                <nav class="mobile-nav-container" id="mobileNav" aria-label="Primární navigace">
+                    <div class="mobile-nav-list">
                             
                         <a href="index.html" class="mobile-nav-button mobile-nav-button-big">Domů</a>
 
@@ -139,12 +150,12 @@ Interní proměnné a event listenery jsou uzavřené v IIFE (uzavřené do anon
                                     Úvod <span class="mobile-acc-chevron" aria-hidden="true">❯</span>
                                 </button>
                                 <div class="mobile-acc-sub">
-                                    <a href="introduction.html" class="mobile-acc-link mobile-acc-link-parent">→ Přejít na Úvod</a>
+                                    <a href="introduction.html" class="mobile-acc-link mobile-acc-link-parent"> Přejít na Úvod</a>
                                     <button class="mobile-acc-toggle" aria-expanded="false">
-                                    Základní principy <span class="mobile-acc-chevron" aria-hidden="true">❯</span>
+                                        Základní principy <span class="mobile-acc-chevron" aria-hidden="true">❯</span>
                                     </button>
                                     <div class="mobile-acc-sub">
-                                    <a href="basic-principles.html" class="mobile-acc-link mobile-acc-link-parent">→ Přejít na Základní principy</a>
+                                    <a href="basic-principles.html" class="mobile-acc-link mobile-acc-link-parent"> Přejít na Základní principy</a>
                                         <a href="system-approach.html" class="mobile-acc-link mobile-acc-link-deep">Systémový přístup</a>
                                         <a href="system-thinking.html" class="mobile-acc-link mobile-acc-link-deep">Systémové myšlení</a>
                                     </div>
@@ -152,14 +163,14 @@ Interní proměnné a event listenery jsou uzavřené v IIFE (uzavřené do anon
                                     <a href="life-properties.html" class="mobile-acc-link">Vlastnosti živých soustav</a>
                                     <a href="life-origin.html" class="mobile-acc-link">Vznik života</a>
                                 </div>
-                             </div>
+                            </div>
 
                             <div class="mobile-acc-item">
                                 <button class="mobile-acc-toggle" aria-expanded="false">
                                     Člověk <span class="mobile-acc-chevron" aria-hidden="true">❯</span>
                                 </button>
                                 <div class="mobile-acc-sub">
-                                    <a href="human.html" class="mobile-acc-link mobile-acc-link-parent">→ Přejít na Člověk</a>
+                                    <a href="human.html" class="mobile-acc-link mobile-acc-link-parent"> Přejít na Člověk</a>
                                     <a href="cell.html" class="mobile-acc-link">Buněčné a nebuněčné organismy</a>
                                     <a href="tissues.html" class="mobile-acc-link">Tkáně</a>
                                     <a href="organ-system.html" class="mobile-acc-link">Orgánové soustavy</a>
@@ -172,34 +183,32 @@ Interní proměnné a event listenery jsou uzavřené v IIFE (uzavřené do anon
                                     Životní prostředí <span class="mobile-acc-chevron" aria-hidden="true">❯</span>
                                 </button>
                                 <div class="mobile-acc-sub">
-                                    <a href="environment.html" class="mobile-acc-link mobile-acc-link-parent">→ Přejít na Životní prostředí</a>
+                                    <a href="environment.html" class="mobile-acc-link mobile-acc-link-parent"> Přejít na Životní prostředí</a>
                                     <a href="ecology-introduction.html" class="mobile-acc-link">Základy ekologie</a>
                                     <a href="ecosystems.html" class="mobile-acc-link">Ekosystémy</a>
+                                    <a href="environmental-protection.html" class="mobile-acc-link">Ochrana přírody</a>
                                     <a href="climate-change.html" class="mobile-acc-link">Klimatická změna</a>
-                                    <a href="environmental-protection.html" class="mobile-acc-link">Ochrana prostředí</a>
                                 </div>
                             </div>
                         </div>
                     </div>
-            </div>
-        </nav>
-            <!-- Burger menu tlačítko -->
-            <div class="burger-menu" id="burgerMenu">
-                <div class="burger-line"></div>
-                <div class="burger-line"></div>
-                <div class="burger-line"></div>
-            </div>
-        <!-- konec navigace pro šířku pod 940px -->
-    </div>
+                </nav>
+                <!-- Burger menu tlačítko -->
+                <div class="burger-menu" id="burgerMenu" tabindex="0" aria-label="Tlačítko menu pro otevření navigace">
+                    <div class="burger-line"></div>
+                    <div class="burger-line"></div>
+                    <div class="burger-line"></div>
+                </div>
+            <!-- konec navigace pro šířku pod 940px -->
 ```
 
 ## Další informace:
-Pro přístup k aktuálnímu kódu navštivte https://github.com/gazmichaela/biology/. Tento repozitář obsahuje zdrojový kód, příklady použití a dokumentaci k projektu. Můžete zde také nahlásit chyby nebo navrhnou vylepšení.
+Pro přístup k aktuálnímu kódu navštivte https://github.com/gazmichaela/biology/. Tento repozitář obsahuje zdrojový kód, příklady použití a dokumentaci k projektu. Můžete zde také nahlásit chyby nebo navrhnout vylepšení.
 
 __Autor:__ Michaela Gažová
 
 __Reviewer (documentation & JSDoc):__ Daniel Friedl
 
-__Verze:__ 2.2.4
+__Verze:__ 2.2.6
 
-__Datum:__ 2026-05-18
+__Datum:__ 2026-10-30

@@ -3,7 +3,7 @@
 ## Úvod 
 V tomto scriptu nejsou řešena cookies pro jiné funkce webu!
 
-Tento script spravuje notifikaci o cookies a ukládá souhlas uživatele na webu. Zobrazuje upozornění, detekuje anonymní režim v prohlížečích, synchronizuje stav mezi taby v prohlížečích a zajišťuje správné ukládání souhlasu pomocí cookies, localStorage nebo sessionStorage.
+Tento script spravuje notifikaci o cookies a ukládá souhlas uživatele na webu. Zobrazuje upozornění, detekuje anonymní režim v prohlížečích, synchronizuje stav mezi taby v prohlížečích a zajišťuje správné ukládání souhlasu do cookies, localStorage i sessionStorage.
 
 ## Jak to funguje:
 `CookieManager` sleduje, zda uživatel již souhlasil s cookies, a podle toho:
@@ -12,11 +12,11 @@ Tento script spravuje notifikaci o cookies a ukládá souhlas uživatele na webu
 
 - reaguje na změnu anonymního režimu.
 
-Prohlížeče založené na jádře Chromium a Safari používají localStorage -> sessionStorage -> cookies, Firefox kvůli lepší kompatibilitě používá cookies -> sessionStorage -> localStorage.
+Souhlas se ukládá do všech tří úložišť najednou. Pořadí čtení závisí na prohlížeči: Chromium a Safari čtou localStorage -> sessionStorage -> cookies, Firefox kvůli lepší kompatibilitě čte cookies -> sessionStorage -> localStorage.
 
-Script používá storage eventy pro automatickou synchronizaci mezi taby a fallback mechanismus pro synchronizaci mezi různými úložišti.
+Script používá storage eventy a BroadcastChannel pro automatickou synchronizaci mezi taby a fallback mechanismus pro synchronizaci mezi různými úložišti.
 
-Anonymní režim se detekuje pokusem o zápis do localStorage.
+Anonymní režim se detekuje pokusem o zápis do localStorage i sessionStorage.
 
 Součástí je i zpožděné zobrazení (`showDelay`) a podpora pro různé prohlížeče (Firefox, Safari a prohlížeče založené na Chromiu).
 
@@ -51,7 +51,7 @@ Tady ale dává smysl použít třídu (`CookieManager`) objektově orientované
 
 - Metody jako `show()`, `hide()`, `reset()` a `destroy()` jsou jasně oddělené a umožňují přehlednější správu.
 
-Díky kód zůstává modulární a čistější.
+Díky tomu kód zůstává modulární a čistější.
 
 ## Instalace: 
 Do HTML stačí vložit:
@@ -80,7 +80,6 @@ class CookieManager {
     this.config = {
       showDelay: options.showDelay || 1000,
       checkInterval: options.checkInterval || 1500,
-      enableLogging: options.enableLogging || false,
       showClass: options.showClass || "show",
       storageKey: options.storageKey || "cookiesAccepted",
       ... další 
@@ -103,18 +102,18 @@ Metody třídy __CookieManager__:
 
 - refresh() - znovu načte elementy a aktualizuje zobrazení
 
-- destory() - odpojí všechny eventy a vyčistí stav
+- destroy() - odpojí všechny eventy a vyčistí stav
 
-- getState() - vrátí objekt s aktuálním stavem (cookiesAccept, noticeVisible, isPrivateMode, isFirefox, atd.)
+- getState() - vrátí objekt s aktuálním stavem (cookiesAccepted, noticeVisible, isPrivateMode, isFirefox, atd.)
 
 ## Bezpečnostní poznámky:
-Kód kontroluje existenci elementů před přidáním eventů (`if (!el) return`).
+Kód kontroluje existenci elementů před přidáním eventů (např. `if (!el) return`).
 
 Každá instance je izolovaná a interní proměnné nejsou v globálním scope díky IIFE (uzavření do anonymní funkce).
 
-Cookies se ukládají s `SameSite=Lax` a `Secure` (pro HTTPS), aby se minimalizovalo riziko zněužití.
+Cookies se ukládají s `SameSite=Lax` a `Secure` (pro HTTPS), aby se minimalizovalo riziko zneužití.
 
-V anonymním režimu se používá __sessionStorage__, pokud není možné zapisovat do localStorage/cookies.
+Pokud není možné zapisovat do __localStorage__, souhlas se zapíše jen v __sessionStorage__, tedy do zavření dané karty. V moderním anonymním okně zápis funguje a souhlas se smaže, až se zavřou všechna anonymní okna, takže se upozornění v novém anonymním okně zobrazí znovu.
 
 ## Příklad HTML:
 
@@ -128,7 +127,7 @@ V anonymním režimu se používá __sessionStorage__, pokud není možné zapis
 </div>
 ```
 
-Po stisknutí na tlačítka __Rozumím__ se upozornění skryje a stav uloží. Pokud uživatel otevře novou záložku, notifikace zůstane skrytá díky synchronizaci.
+Po stisknutí na tlačítka __Rozumím__ se upozornění skryje a stav uloží. Pokud uživatel otevře novou záložku, notifikace zůstane skrytá díky uloženému souhlasu napříč záložkami a stav se mezi otevřenými záložkami synchronizuje.
 
 ## Další informace:
 Pro přístup k aktuálnímu kódu navštivte https://github.com/gazmichaela/biology/. Tento repozitář obsahuje zdrojový kód, příklady použití a dokumentaci k projektu. Můžete zde také nahlásit chyby nebo navrhnout vylepšení.
@@ -137,6 +136,6 @@ __Autor:__ Michaela Gažová
 
 __Reviewer (documentation & JSDoc):__ Daniel Friedl
 
-__Verze:__ 3.2.2
+__Verze:__ 3.2.4
 
-__Datum:__ 2026-05-08
+__Datum:__ 2026-10-20

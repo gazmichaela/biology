@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="css/navigation-desktop.css">
     <link rel="stylesheet" href="css/navigation-mobile.css">
     <link rel="stylesheet" href="css/sticky-header.css">
-    <link rel="stylesheet" href="css/questions.css">
+    <link rel="stylesheet" href="css/quiz.css">
     <link rel="stylesheet" href="css/flashcard.css">
     <link rel="stylesheet" href="css/responsiveness.css">
     <link rel="stylesheet" href="css/focus-outline.css">
@@ -22,8 +22,9 @@
     <script src="js/active-menu.js" defer></script>
     <script src="js/cookies.js" defer></script>
     <script src="js/dark-mode.js" defer></script>
-    <script src="js/questions.js" defer></script>
+    <script src="js/quiz.js" defer></script>
     <script src="js/img-zoom.js" defer></script>
+    <script src="js/flashcard.js" defer></script>
     <script src="js/source.js" defer></script>
     <script src="js/sticky-header.js" defer></script>
     <script src="js/responsiveness.js" defer></script>
@@ -53,7 +54,7 @@
                 <a href="index.html" tabindex="-1" aria-hidden="true">
                     <picture>
                         <source srcset="images/webp/logo.webp" type="image/webp">
-                        <img src="images/png/logo.png" alt="Systémová biologie" class="logo" aria-hidden="true">
+                        <img src="images/png/logo.png" width="1168" height="197" alt="Systémová biologie" class="logo" aria-hidden="true">
                     </picture>
                 </a>
             </div>
@@ -197,7 +198,7 @@
             <ol class="breadcrumb">
                 <li><a href="index.html">Domů</a></li>
                 <li><a href="environment.html">Životní prostředí</a></li>
-                <li><span aria-current="page" aria-label="aktuální stránka, Základy ekologie">Základy ekologie</span></li>
+                <li><span tabindex="0">Základy ekologie<span class="sr-only">(aktuální stránka)</span></li>
             </ol>
         </nav>
         <section>
@@ -205,7 +206,7 @@
                 <div class="img-wrapper img-right-top no-print">
                     <picture>
                         <source srcset="images/webp/zvirata.webp" type="image/webp" data-src="images/webp/zvirata.webp">
-                        <img src="images/png/zvirata.png" data-src="images/png/zvirata.png" alt="Antilopy bahenní na travnatém ostrůvku u jezírka">
+                        <img src="images/png/zvirata.png" data-src="images/png/zvirata.png" width="1280" height="853" alt="Antilopy bahenní na travnatém ostrůvku u jezírka">
                     </picture> 
                     <div class="info-box" aria-hidden="true">
                         <div class="icon-circle">i</div>
@@ -231,12 +232,13 @@
                 ke stromům, nebo s představou, že ekologové cíleně přesvědčují veřejnost ke změně životního stylu a k environmentálně šetrnějšímu chování. Tyto činnosti ale nejsou náplní ekologů. 
                 Jejich práce spočívá především ve vědeckém výzkumu ekologických procesů a ve zprostředkovávání výsledků tohoto výzkumu odborné i laické veřejnosti.</p>
 
-            <input type="checkbox" id="FC-show">
+            
             <div class="h1">
                 <h1 id="Ecology-introduction__pojmy">Vybrané pojmy z ekologie</h1><a href="#Ecology-introduction__pojmy" aria-label="Přejít na nadpis Vybrané pojmy z ekologie"><span aria-hidden="true">#</span></a>
             </div>
             
-            <div class="flashcard-container">
+            <input type="checkbox" id="FC-show">
+            <div class="flashcard-container" id="FC-container" role="group" aria-labelledby="Ecology-introduction__pojmy">
                 <label for="FC-show" title="Kliknutím sem rozbalíte kartičky"></label>
                 <input type="checkbox" id="FC1">
                 <label for="FC1" class="flashcard">
@@ -468,12 +470,14 @@
 
             </div>
 
-            <small><em>*= Poznámka:</em> Pojem nika se v ekologii často používá nesprávně — například k označení místa, kde organismus žije („lesy jsou nikou veverek“). Pro popis místa
+            <small class="flashcard-note"><em>*= Poznámka:</em> Pojem nika se v ekologii často používá nesprávně — například k označení místa, kde organismus žije („lesy jsou nikou veverek“). Pro popis místa
                 se správně užívá termín habitat nebo stanoviště.  Nika není popisem konkrétního místa, nika je myšlenkový koncept představující souhrn všech faktorů potřebných k životu
                 určitého organismu, spolu s jeho nároky na zdroje a dalšími potřebami.  Nika tedy spíše popisuje, jak organismus žije, než kde žije.</small>
             <div class="FC-show-container">
                 <label for="FC-show" title="Pro použití kartiček klikněte na Rozbalit">Rozbalit</label>
-                <label for="FC-show">Sbalit</label>
+                <label for="FC-show" tabindex="0" role="button">Sbalit</label>
+                <!-- Čtečky automaticky přečtou otočení stránky -->
+                <div id="FC-live" class="FC-live" role="status" aria-live="polite"></div>
             </div>
             <div class="zarazka"></div>
         </section>
@@ -540,7 +544,7 @@
                     <source srcset="images/webp/spektrum.webp" type="image/webp" data-src="images/webp/spektrum.png"
                         data-source="Autor: KarelMazaný, CC BY-SA 4.0, Wikimedia Commons">
                     <img src="images/png/spektrum.png" data-src="images/png/spektrum.png" loading="lazy" class="zoomable"
-                        alt="Spektrum slunečního záření, jednotlivé druhy jsou gama záření, rentgenové záření, ultrafialové záření, viditelné světlo, infračervené záření, mikrovlnné záření a rádiové vlny.  " data-source="Autor: KarelMazaný, CC BY-SA 4.0, Wikimedia Commons">
+                        width="1774" height="887" alt="Spektrum slunečního záření, jednotlivé druhy jsou gama záření, rentgenové záření, ultrafialové záření, viditelné světlo, infračervené záření, mikrovlnné záření a rádiové vlny.  " data-source="Autor: KarelMazaný, CC BY-SA 4.0, Wikimedia Commons">
                 </picture>
                 <div class="info-box" aria-hidden="true">
                     <div class="icon-circle">i</div>
@@ -568,7 +572,7 @@
                                 <source srcset="images/webp/allenovo-pravidlo.webp" type="image/webp" data-src="images/webp/allenovo-pravidlo.png"
                                     data-source="Vlastní dílo. Znázornění Allenova pravidla na fenkovi berberském, lišce obecné a lišce polární. Ⓒ Michaela Gažová, 2026. CC BY-NC-SA 4.0">
                                 <img src="images/png/allenovo-pravidlo.png" data-src="images/png/allenovo-pravidlo.png" loading="lazy" class="zoomable"
-                                    alt="Příklad Allenova pravidla; fenek berberský má ze všech tří živočichů nejdelší uši, liška obecná je má o něco kratší a liška polární je má nejkratší." data-source="Vlastní dílo. Znázornění Allenova pravidla na fenkovi berberském, lišce obecné a lišce polární. Ⓒ Michaela Gažová, 2026. CC BY-NC-SA 4.0">
+                                    width="1900" height="1069" alt="Příklad Allenova pravidla; fenek berberský má ze všech tří živočichů nejdelší uši, liška obecná je má o něco kratší a liška polární je má nejkratší." data-source="Vlastní dílo. Znázornění Allenova pravidla na fenkovi berberském, lišce obecné a lišce polární. Ⓒ Michaela Gažová, 2026. CC BY-NC-SA 4.0">
                             </picture>
                             <div class="info-box" aria-hidden="true">
                                 <div class="icon-circle">i</div>
@@ -618,7 +622,7 @@
             <div class="img-wrapper img-right-middle">
                 <picture>
                     <source srcset="images/webp/predator-korist.webp" type="image/webp" data-src="images/webp/predator-korist.webp">
-                    <img src="images/png/predator-korist.png" data-src="images/png/predator-korist.png" alt="Populace lišky a králíka se pravidelně mění, nárust kořisti vede k nárustu predátora.">
+                    <img src="images/png/predator-korist.png" data-src="images/png/predator-korist.png" loading="lazy" width="828" height="390" alt="Populace lišky a králíka se pravidelně mění, nárust kořisti vede k nárustu predátora.">
                 </picture>
                 <div class="info-box" aria-hidden="true" title="Obrázek stažený z My Learning (mylearning.org), originální soubor od Coursehero (coursehero.com)">
                     <div class="icon-circle">i</div>
@@ -633,17 +637,17 @@
                 žaludů bývá počet larev klíšťat až osmkrát vyšší než po letech s nízkou úrodou. </p>
         </section>
 
-        <section>
+        <!--<section>
             <div class="h1 no-print" id="questions-heading">
                 <h1 id="Ecology-introduction__otazky">Otestujte své znalosti:</h1><a href="#Ecology-introduction__otazky" aria-label="Přejít na nadpis Otestujte své znalosti"><span aria-hidden="true">#</span></a>
-            </div>
+            </div>-->
 
             <!-- Tlačítko pro zobrazení/skrytí otázek -->
-            <button aria-label="Tlačítko pro zobrazení otázek" id="toggle-questions-btn"
-            title="Otázky k tématu, na kterých si můžete vyzkoušet, zda tématu rozumíte, případně se můžete dozvědět něco nového.">Zobrazit otázky</button>
+            <!--<button aria-label="Tlačítko pro zobrazení otázek" id="toggle-questions-btn"
+            title="Otázky k tématu, na kterých si můžete vyzkoušet, zda tématu rozumíte, případně se můžete dozvědět něco nového.">Zobrazit otázky</button>-->
 
             <!-- Kontejner pro otázky -->
-            <div id="faq-container" class="hidden">
+            <!--<div id="faq-container" class="hidden">
                 <div class="faq-item">
                     <div class="question" role="button" tabindex="0" title="Kliknutím lze zobrazit/skrýt odpověď na tuto otázku.">Kterými základními znaky se liší organismy od neživých soustav? </div>
                     <div class="answer">Neživé soustavy nejsou schopné růstu, vývoje, reprodukce a reakce na podněty z prostředí, zatímco organismy tyto vlastnosti vykazují, viz <a href="life-properties.html">Základy živých soustav</a>.</div>
@@ -677,6 +681,164 @@
                 
                 <small><em>Poznámka: Jednotlivé odpovědi lze zobrazit po kliknutí na danou otázku.</em></small>
             </div>
+        </section>-->
+        <!--<section class="worksheet">
+            <div class="no-print">
+                <div class="h1">
+                    <h1 id="Ecology-introduction__pracovni-list">Pracovní list</h1><a href="#Ecology-introduction__pracovni-list" aria-label="Přejít na nadpis Pracovní list"><span aria-hidden="true">#</span></a>
+                </div>
+                <p>Pracovní list k tématu základy ekologie.</p>
+                <a class="button-light no-print" id="showWorksheetBtn" data-pdf="pdf/ecology_introduction_worksheet.pdf" aria-label="Otevřít zde pracovní list k tématu základy ekologie">Otevřít zde (pdf)</a>-->
+                
+                <!-- Překryvná vrstva pro PDF -->
+                <!--<div class="pdf-overlay no-print" id="worksheetOverlay">
+                    <div class="pdf-viewer-container">
+                        <div class="pdf-close-button" id="worksheetCloseBtn">&times;</div>
+                        <iframe class="pdf-iframe" id="worksheetFrame"></iframe>
+                    </div>
+                </div>
+                <br>
+                <a href="pdf/ecology_introduction_worksheet.pdf" target="_blank" rel="noopener noreferrer" class="button no-print" aria-label="Otevřít na nové kartě pracovní list k tématu základy ekologie">Otevřít na nové kartě (pdf) &#8599;</a>
+            </div>
+        </section>-->
+
+        <section class="quiz">
+
+            <div class="h1 no-print" id="quiz-heading">
+                <h1 id="Ecology-introduction__kviz">Vyzkoušejte si, co jste se o tématu dozvěděli</h1><a href="#Ecology-introduction__kviz" aria-label="Přejít na nadpis Vyzkoušejte si, co jste se o tématu dozvěděli"><span aria-hidden="true">#</span></a>
+            </div>
+
+            <!-- Tlačítko pro zobrazení/skrytí kvízu -->
+            <button type="button" class="quiz-btn quiz-toggle no-print" id="quiz-toggle-btn" aria-label="Tlačítko pro zobrazení kvízu"
+                aria-expanded="false" aria-controls="quiz-container"
+                title="Kvíz, na kterém si můžete vyzkoušet, zda tématu rozumíte, případně se můžete dozvědět něco nového.">Zobrazit kvíz</button>
+
+            <!-- Kontejner kvízu -->
+            <div id="quiz-container" hidden>
+                <span id="quiz-round-label" class="quiz-round-label"></span>
+
+                <div class="quiz-progress-row">
+                    <span id="quiz-progress-label"></span>
+                    <span id="quiz-score-label"></span>
+                </div>
+                <div id="quiz-progress-track" class="quiz-progress-track" role="progressbar" aria-label="Postup kvízem"
+                    aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div id="quiz-progress-bar" class="quiz-progress-bar"></div>
+                </div>
+
+                <!-- Přechod mezi koly -->
+                <div id="quiz-transition" class="quiz-transition" hidden>
+                    <div id="quiz-transition-image" class="quiz-transition-image"></div>
+                    <h2 id="quiz-transition-title" tabindex="-1">x: Otázky k zamyšlení</h2>
+                    <p>x</p>
+                    <button type="button" class="quiz-btn" id="quiz-transition-btn">Pokračovat</button>
+                </div>
+
+                <!-- Otázky a odpovědi -->
+                <div id="quiz-body">
+                    <p id="quiz-question" class="quiz-question" tabindex="-1"></p>
+                    <p id="quiz-hint" class="quiz-hint" hidden>x</p>
+
+                    <div id="quiz-options" class="quiz-options" role="group" aria-labelledby="quiz-question" hidden></div>
+
+                    <p id="quiz-statement" class="quiz-statement" hidden></p>
+                    <div id="quiz-myth-buttons" class="quiz-myth-buttons" role="group" aria-labelledby="quiz-question quiz-statement" hidden>
+                        <button type="button" class="quiz-myth-btn" id="quiz-btn-true">PRAVDA</button>
+                        <button type="button" class="quiz-myth-btn" id="quiz-btn-false">LEŽ</button>
+                    </div>
+
+                    <!-- Živá oblast: čtečky automaticky přečtou výsledek odpovědi -->
+                    <div id="quiz-result" class="quiz-result" role="status" aria-live="polite">
+                        <p id="quiz-feedback" class="quiz-feedback"></p>
+                        <p id="quiz-explain" class="quiz-explain"></p>
+                    </div>
+
+                    <div class="quiz-next-row">
+                        <button type="button" class="quiz-btn" id="quiz-btn-next" hidden>Další otázka</button>
+                    </div>
+                </div>
+
+                <!-- Výsledek kvízu (vyplňuje skript) -->
+                <div id="quiz-summary" class="quiz-summary" hidden></div>
+
+                <small class="quiz-note"><em>Poznámka: Otázky se zobrazují v náhodném pořadí. Své znalosti si tak můžete kdykoliv otestovat znovu.</em></small>
+            </div>
+
+            <!-- Data kola 1 (výběr z možností) -->
+            <script id="quiz-questions-data" type="application/json">
+            [
+                {
+                    "q": "x",
+                    "options": [
+                        "x",
+                        "x",
+                        "x",
+                        "x"
+                    ],
+                    "correct": 0,
+                    "explain": "x"
+                },
+                {
+                    "q": "x",
+                    "options": [
+                        "x",
+                        "x",
+                        "x",
+                        "x"
+                    ],
+                    "correct": 0,
+                    "explain": "x"
+                },
+                {
+                    "q": "x",
+                    "options": [
+                        "x",
+                        "x",
+                        "x",
+                        "x"
+                    ],
+                    "correct": 0,
+                    "explain": "x"
+                },
+                {
+                    "q": "x",
+                    "options": [
+                        "x",
+                        "x",
+                        "x",
+                        "x"
+                    ],
+                    "correct": 0,
+                    "explain": "x"
+                }
+            ]
+            </script>
+
+            <!-- Data kola 2 (pravda, nebo lež) -->
+            <script id="quiz-myth-data" type="application/json">
+            [
+                {
+                    "statement": "x",
+                    "isTrue": false,
+                    "explain": "x"
+                },
+                {
+                    "statement": "x",
+                    "isTrue": false,
+                    "explain": "x"
+                },
+                {
+                    "statement": "x",
+                    "isTrue": false,
+                    "explain": "x"
+                },
+                {
+                    "statement": "x",
+                    "isTrue": false,
+                    "explain": "x"
+                }
+            ]
+            </script>
         </section>
 
         <section class="literatura">
@@ -704,7 +866,7 @@
         <a href="https://www.purkynka.cz/" target="_blank" rel="noopener noreferrer" title="Přejít na stránky Purkyňky" class="logo-container">
             <picture>
                 <source srcset="images/webp/logo-purkynka.webp" type="image/webp">
-                <img src="images/png/logo-purkynka.png" alt="Purkyňka">
+                <img src="images/png/logo-purkynka.png" width="1047" height="200" alt="Purkyňka">
             </picture>
         </a>
     </footer>
@@ -720,12 +882,42 @@
     <!-- Tlačítko tmavého režimu -->
     <button class="dark-mode-toggle" id="darkModeToggle" title="Přepnout tmavý/světlý režim"></button>
 
+    <!-- Skrytá oblast pro čtečky obrazovky (otevření/zavření mobilního menu) -->
+    <div id="menuAnnouncer" role="status" aria-live="assertive" aria-atomic="true"></div>
+
     <!-- Service Worker registrace -->
-    <script>
+        <script>
         if ('serviceWorker' in navigator) {
         window.addEventListener('load', function() {
             navigator.serviceWorker.register('./service-worker.js')
-            .then(function(registration) {})
+            .then(function() {
+                return navigator.serviceWorker.ready;
+            })
+            .then(function(registration) {
+                if (navigator.connection && navigator.connection.saveData) return;
+
+                var waits = Array.prototype.map.call(document.images, function(img) {
+                    if (img.complete) return Promise.resolve();
+                    img.loading = 'eager';
+                    return new Promise(function(resolve) {
+                        img.addEventListener('load', resolve, { once: true });
+                        img.addEventListener('error', resolve, { once: true });
+                    });
+                });
+
+                return Promise.all(waits).then(function() {
+                    var urls = [];
+                    Array.prototype.forEach.call(document.images, function(img) {
+                        var u = img.currentSrc || img.src;
+                        if (u && u.indexOf('data:') !== 0 && urls.indexOf(u) === -1) {
+                            urls.push(u);
+                        }
+                    });
+                    if (registration.active) {
+                        registration.active.postMessage({ type: 'PRECACHE_IMAGES', urls: urls });
+                    }
+                });
+            })
             .catch(function(registrationError) {});
         });
         }

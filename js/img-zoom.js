@@ -6,21 +6,23 @@
  *
  * @fileoverview Modální prohlížeč obrázků s možností zoomu
  * @author Michaela Gažová
- * @version 2.0.4
+ * @version 2.2.0
  * @since 2025-05-05
- * @updated 2026-08-21
+ * @updated 2026-11-13
  * @license MIT
  */
 
 
 
 (function () {
+  // Skript se nesmí spustit dvakrát, jinak vzniknou dvě instance sdílející jedno okno
+  if (window.__modalImageViewerLoaded) return;
+  window.__modalImageViewerLoaded = true;
+
   class ModalImageViewer {
     constructor(options) {
       options = options || {};
-      this.zoomFactor = options.zoomFactor || 2.5;
       this.debounceDelay = options.debounceDelay || 100;
-      this.transitionDelay = options.transitionDelay || 50;
 
       this.selectors = {
         zoomableImages: "img.zoomable",
@@ -41,7 +43,6 @@
         imageContainer: "image-container",
         mainContainer: "main-container",
         closeBtnContainer: "close-btn-container",
-        bodyNoScroll: "modal-no-scroll",
       };
 
       this.elements = {};
@@ -57,11 +58,7 @@
         startY: 0,
         lastX: 0,
         lastY: 0,
-        touchStartX: 0,
-        touchStartY: 0,
-        touchMoved: false,
         imgNaturalWidth: 0,
-        imgNaturalHeight: 0,
       };
 
       this.isMobile =
@@ -69,13 +66,17 @@
           navigator.userAgent,
         );
       this.isInitialized = false;
+      this.lastPointerTime = 0;
+      this.lastMoveTime = 0;
+      this.pointerWasReal = false;
+      this.lastFocused = null;
+      this.scrollY = 0;
 
       this.handleResize = this._debounce(
         this._onResize.bind(this),
         this.debounceDelay,
       );
       this.handleKeydown = this._onKeydown.bind(this);
-      this.handleDocumentClick = this._onDocumentClick.bind(this);
 
       this.init();
     }
@@ -106,6 +107,11 @@
           backgroundColor: "rgba(0, 0, 0, 0.9)",
           alignItems: "center",
           justifyContent: "center",
+        },
+        attributes: {
+          role: "dialog",
+          "aria-modal": "true",
+          "aria-label": "Zvětšený obrázek",
         },
       });
 
@@ -149,10 +155,12 @@
       this.elements.modalImg = this._createElement("img", {
         className: this.cssClasses.modalContent,
         styles: {
+          display: "block",
           maxWidth: "100%",
           maxHeight: "100%",
           cursor: "zoom-in",
-          transition: "transform 0.4s ease, border-radius 0.4s ease",
+          transition:
+            "transform 0.45s cubic-bezier(0.3, 0.7, 0.3, 1), border-radius 0.45s ease",
           objectFit: "contain",
           background: "transparent",
         },
@@ -165,34 +173,6 @@
 
       this.elements.imageWrapper.appendChild(this.elements.modalImg);
       this.elements.imageContainer.appendChild(this.elements.imageWrapper);
-
-      // Přidává pokročilé styly a funkce
-      this.elements.modalImg = this._createElement("img", {
-        className: this.cssClasses.modalContent,
-        styles: {
-          display: "block",
-          maxWidth: "100%",
-          maxHeight: "100%",
-          cursor: "zoom-in",
-          transition: "transform 0.4s ease, border-radius 0.4s ease",
-          objectFit: "contain",
-          outline: "none",
-          webkitTapHighlightColor: "transparent",
-          userSelect: "none",
-          webkitUserSelect: "none",
-          msUserSelect: "none",
-          mozUserSelect: "none",
-          imageRendering: "auto",
-          background: "transparent",
-          willChange: "transform",
-          backfaceVisibility: "hidden",
-          filter: "blur(0px)",
-        },
-        attributes: {
-          draggable: "false",
-          tabIndex: -1,
-        },
-      });
 
       this.elements.sourceContainer = this._createElement("div", {
         className: this.cssClasses.sourceContainer,
@@ -254,11 +234,12 @@
           mozUserSelect: "none",
         },
         attributes: {
-          tabIndex: -1,
+          role: "button",
+          tabindex: "0",
+          "aria-label": "Zavřít zvětšený obrázek",
         },
       });
 
-      this.elements.imageContainer.appendChild(this.elements.modalImg);
       this.elements.mainContainer.appendChild(this.elements.imageContainer);
       this.elements.mainContainer.appendChild(this.elements.sourceContainer);
       this.elements.closeBtnContainer.appendChild(this.elements.closeButton);
@@ -332,6 +313,22 @@
 
       window.addEventListener("resize", this.handleResize);
       document.addEventListener("keydown", this.handleKeydown);
+      // Myš se před kliknutím pohybuje, simulované kliknutí čtečky ne
+      document.addEventListener(
+        "mousemove",
+        () => {
+          this.lastMoveTime = Date.now();
+        },
+        true,
+      );
+      document.addEventListener(
+        "pointerdown",
+        () => {
+          this.lastPointerTime = Date.now();
+          this.pointerWasReal = Date.now() - this.lastMoveTime < 1500;
+        },
+        true,
+      );
     }
 
     _setupImageListeners() {
@@ -378,10 +375,6 @@
       this.elements.modalImg.addEventListener(
         "touchstart",
         (e) => {
-          this.state.touchStartX = e.touches[0].clientX;
-          this.state.touchStartY = e.touches[0].clientY;
-          this.state.touchMoved = false;
-
           if (this.state.isZoomed) {
             this.state.isDragging = true;
             this.state.wasDragging = false;
@@ -400,13 +393,6 @@
         (e) => {
           const touchX = e.touches[0].clientX;
           const touchY = e.touches[0].clientY;
-
-          if (
-            Math.abs(touchX - this.state.touchStartX) > 3 ||
-            Math.abs(touchY - this.state.touchStartY) > 3
-          ) {
-            this.state.touchMoved = true;
-          }
 
           if (this.state.isDragging && this.state.isZoomed) {
             this._handleDrag(touchX, touchY);
@@ -488,6 +474,21 @@
     }
 
     _setupCloseListeners() {
+      const closeBtn = this.elements.closeButton;
+      const closeBox = this.elements.closeBtnContainer;
+
+      if (closeBtn && closeBox) {
+        closeBtn.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            this.closeModal();
+          }
+        });
+        closeBtn.addEventListener("blur", () => {
+          closeBox.style.outline = "";
+        });
+      }
+
       if (this.elements.closeBtnContainer) {
         this.elements.closeBtnContainer.addEventListener("click", (e) => {
           this.closeModal();
@@ -533,140 +534,63 @@
 
     _handleZoomToggle(x, y) {
       if (!this.state.isZoomed) {
+        // rect měříme před zoomem, jinak by už obsahoval zvětšený obrázek
+        const rect = this.elements.modalImg.getBoundingClientRect();
+
         this.state.isZoomed = true;
-        this.state.currentScale = this.zoomFactor;
+        this.state.currentScale = this._getZoomScale(rect.width);
         this.elements.modalImg.style.cursor = "zoom-out";
-        // Zoom na místo, kde uživatel klikl (u desktopu)
-        this._zoomAtPoint(x, y);
+        this._zoomAtPoint(x, y, rect);
       } else {
         this.resetZoom();
       }
     }
 
-    _zoomAtPoint(pointX, pointY) {
-      const rect = this.elements.modalImg.getBoundingClientRect();
+    // Míra přiblížení se počítá z poměru originální a zobrazené šířky, ale vždy v rozmezí 2x až 3.5x
+    _getZoomScale(displayedWidth) {
+      const ratio = this.state.imgNaturalWidth / displayedWidth;
+      return Math.min(Math.max(ratio, 2), 3.5);
+    }
 
-      const relX = (pointX - rect.left) / rect.width;
-      const relY = (pointY - rect.top) / rect.height;
+    _zoomAtPoint(pointX, pointY, rect) {
+      const scale = this.state.currentScale;
 
-      const centerX = window.innerWidth / 2;
-      const centerY = window.innerHeight / 2;
+      const imgCenterX = rect.left + rect.width / 2;
+      const imgCenterY = rect.top + rect.height / 2;
 
-      this.elements.modalImg.style.maxWidth = "none";
-      this.elements.modalImg.style.maxHeight = "none";
+      const viewCenterX = window.innerWidth / 2;
+      const viewCenterY = window.innerHeight / 2;
+
       this.elements.modalImg.style.borderRadius = "20px";
-
       this._toggleSourceVisibility(false);
 
-      requestAnimationFrame(() => {
-        // this.elements.modalImg.style.transform = `scale(${this.state.currentScale})`;
+      // Bod kliknutí přesuneme do středu obrazovky (scale se děje kolem středu obrázku)
+      this.state.translateX =
+        viewCenterX - imgCenterX - (pointX - imgCenterX) * scale;
+      this.state.translateY =
+        viewCenterY - imgCenterY - (pointY - imgCenterY) * scale;
 
-        requestAnimationFrame(() => {
-          const scaledRect = this.elements.modalImg.getBoundingClientRect();
-          const scaledPointX = scaledRect.left + relX * scaledRect.width;
-          const scaledPointY = scaledRect.top + relY * scaledRect.height;
+      const finalTransform = `translate3d(${Math.round(
+        this.state.translateX,
+      )}px, ${Math.round(this.state.translateY)}px, 0) scale(${scale})`;
 
-          const baseTranslateX = centerX - scaledPointX;
-          const baseTranslateY = centerY - scaledPointY;
+      if (this._prefersReducedMotion()) {
+        this.elements.modalImg.style.transition = "none";
+      } else {
+        // Čím delší dráha, tím delší animace (na krajích by byl pohyb moc rychlý), 0.45 s uprostřed, max. cca 0.62 s
+        const distance = Math.hypot(
+          this.state.translateX,
+          this.state.translateY,
+        );
+        const diagonal = Math.hypot(window.innerWidth, window.innerHeight);
+        const duration = 0.45 + Math.min(distance / diagonal, 0.5) * 0.35;
 
-          const correctionFactors = this._getCorrectionFactors();
-
-          this.state.translateX =
-            baseTranslateX * correctionFactors.x + correctionFactors.fixX;
-          this.state.translateY =
-            baseTranslateY * correctionFactors.y + correctionFactors.fixY;
-
-          const finalTransform = `translate3d(${Math.round(
-            this.state.translateX,
-          )}px, ${Math.round(this.state.translateY)}px, 0) scale(${
-            this.state.currentScale
-          })`;
-
-          if (this._prefersReducedMotion()) {
-            this.elements.modalImg.style.transition = "none";
-          }
-          this.elements.modalImg.style.transform = finalTransform;
-          this.elements.modalImg.style.webkitTransform = finalTransform;
-        });
-      });
+        this.elements.modalImg.style.transition = `transform ${duration}s cubic-bezier(0.3, 0.7, 0.3, 1), border-radius ${duration}s ease`;
+      }
+      this.elements.modalImg.style.transform = finalTransform;
+      this.elements.modalImg.style.webkitTransform = finalTransform;
     }
 
-    // Každý obrázek má jiné korekční faktory
-    _getCorrectionFactors() {
-  const imgWidth = this.state.imgNaturalWidth;
-  const imgHeight = this.state.imgNaturalHeight;
-
-  if (imgWidth === 5780 && imgHeight === 3987) {
-    return { x: 0.49, y: 0.49, fixX: 0, fixY: 0 };
-  } else if (imgWidth === 2200 && imgHeight === 1772) {
-    return { x: 0.65, y: 0.65, fixX: 0, fixY: 0 };
-  } else if (imgWidth === 2052 && imgHeight === 1508) {
-    return { x: 0.75, y: 0.75, fixX: 0, fixY: 0 };
-  } else if (imgWidth === 505 && imgHeight === 448) {
-    return { x: 2.0, y: 2.0, fixX: 0, fixY: 0 };
-  } else if (imgWidth === 679 && imgHeight === 416) {
-    return { x: 2.0, y: 2.0, fixX: 0, fixY: 0 };
- } else if (imgWidth === 1076 && imgHeight === 1064) {
-  return { x: 0.7, y: 0.7, fixX: 0, fixY: 0 };
-} else if (imgWidth === 4500 && imgHeight === 3800) {
-  return { x: 0.49, y: 0.49, fixX: 0, fixY: 0 };
-} else {
-  return { x: 0.58, y: 0.58, fixX: 0, fixY: 0 };
-}
-}
-
-   _setZoomFactor() {
-  const width = this.state.imgNaturalWidth;
-  const height = this.state.imgNaturalHeight;
-
-  if (width === 5780 && height === 3987) {
-    this.zoomFactor = 0.5;
-  } else if (width === 2200 && height === 1772) {
-    this.zoomFactor = 0.7;
-  } else if (width === 2052 && height === 1508) {
-    this.zoomFactor = 0.8;
-  } else if (width === 505 && height === 448) {
-    this.zoomFactor = 2.0;
-  } else if (width === 679 && height === 416) {
-    this.zoomFactor = 2.0;
-  } else if (width === 1076 && height === 1064) {
-    this.zoomFactor = 0.8;
-  } else if (width === 4500 && height === 3800) {
-    this.zoomFactor = 0.4;
-  } else if (width === 2800 && height === 2800) {
-    this.zoomFactor = 0.7;
-  } else if (width === 1920 && height === 1358) {
-    this.zoomFactor = 0.9;
-  } else if (width === 1900 && height === 1069) {
-    this.zoomFactor = 0.9;
-  } else if (width === 1868 && height === 1297) {
-    this.zoomFactor = 0.9;
-  } else if (width === 1774 && height === 887) {
-    this.zoomFactor = 0.9;
-  } else if (width === 1578 && height === 1263) {
-    this.zoomFactor = 0.9;
-  } else if (width === 1469 && height === 822) {
-    this.zoomFactor = 1.0;
-  } else if (width === 1330 && height === 704) {
-    this.zoomFactor = 1.0;
-  } else if (width === 972 && height === 547) {
-    this.zoomFactor = 1.2;
-  } else if (width === 811 && height === 586) {
-    this.zoomFactor = 1.2;
-  } else {
-    if (width > 3000) {
-      this.zoomFactor = 0.6;
-    } else if (width > 1500) {
-      this.zoomFactor = 3.0;
-    } else if (width > 800) {
-      this.zoomFactor = 2.5;
-    } else if (width > 400) {
-      this.zoomFactor = 2.0;
-    } else {
-      this.zoomFactor = 1.8;
-    }
-  }
-}
     _toggleSourceVisibility(visible) {
       if (this.elements.sourceContainer) {
         this.elements.sourceContainer.style.opacity = visible ? "1" : "0";
@@ -785,14 +709,41 @@
       }
     }
 
-    _onKeydown(event) {
-      if (event.key === "Escape") {
-        this.closeModal();
-      }
+    // Outline je kolem kontejneru, uvnitř křížku by ho ořízl overflow: hidden
+    _showCloseRing() {
+      const box = this.elements.closeBtnContainer;
+      box.style.outline = "2px solid #fff";
+      box.style.outlineOffset = "2px";
+      box.style.borderRadius = "4px";
     }
 
-    _onDocumentClick(e) {
-      // Zavírání modal při kliknutí mimo obrázek
+    _recentPointer() {
+      return this.pointerWasReal && Date.now() - this.lastPointerTime < 600;
+    }
+
+    _isOpen() {
+      return (
+        this.elements.modal && this.elements.modal.style.display === "flex"
+      );
+    }
+
+    _onKeydown(event) {
+      if (!this._isOpen()) return;
+
+      if (event.key === "Escape") {
+        this.closeModal();
+        return;
+      }
+
+      // V dialogovém okně je jediný ovladatelný prvek, Tab i Shift+Tab proto zůstávají na křížku
+      if (event.key === "Tab") {
+        event.preventDefault();
+        const closeBtn = this.elements.closeButton;
+        // Focus na křížku je, bez blur() by čtečka při Tabu nic neřekla
+        if (document.activeElement === closeBtn) closeBtn.blur();
+        closeBtn.focus({ preventScroll: true });
+        this._showCloseRing();
+      }
     }
 
     _debounce(fn, delay) {
@@ -807,7 +758,19 @@
       return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     }
 
-    openModal(imgSrc, sourceText, thumbSrc = null, fallbackSrc = null) {
+    openModal(
+      imgSrc,
+      sourceText,
+      thumbSrc = null,
+      fallbackSrc = null,
+      altText = "",
+    ) {
+      this.lastFocused = document.activeElement;
+      this.elements.modal.setAttribute(
+        "aria-label",
+        altText || "Zvětšený obrázek",
+      );
+      this.elements.modalImg.alt = altText || "";
       this.elements.modal.style.display = "flex";
       this.elements.sourceContainer.innerHTML = sourceText || "";
       this.elements.sourceContainer.style.display = "none";
@@ -821,8 +784,6 @@
       bigImg.onload = () => {
         this.elements.modalImg.src = imgSrc;
         this.state.imgNaturalWidth = bigImg.naturalWidth;
-        this.state.imgNaturalHeight = bigImg.naturalHeight;
-        this._setZoomFactor();
         this.resetZoom();
         this.elements.modalImg.style.visibility = "visible";
 
@@ -832,6 +793,8 @@
       };
       bigImg.onerror = () => {
         if (fallbackSrc) {
+          // U fallbacku neznáme původní šířku - nula zajistí minimální přiblížení 2x
+          this.state.imgNaturalWidth = 0;
           this.elements.modalImg.src = fallbackSrc;
           this.elements.modalImg.style.visibility = "visible";
           requestAnimationFrame(() => {
@@ -846,6 +809,13 @@
       document.body.style.top = `-${this.scrollY}px`;
       document.body.style.position = "fixed";
       document.body.style.width = "100%";
+      this.elements.closeButton.focus({ preventScroll: true });
+
+      // Čtečka může focus po otevření posunout, proto se outline ještě jednou ověří
+      setTimeout(() => {
+        if (!this._isOpen()) return;
+        this.elements.closeButton.focus({ preventScroll: true });
+      }, 150);
     }
 
     closeModal() {
@@ -863,6 +833,18 @@
       document.documentElement.style.scrollBehavior = "auto";
       window.scrollTo(0, scrollY);
       document.documentElement.style.scrollBehavior = "";
+      this.elements.closeBtnContainer.style.outline = "";
+
+      // Bez návratu focusu by focus po zavření dialogového okna skočil na začátek stránky
+      const opener = this.lastFocused;
+      this.lastFocused = null;
+      if (
+        opener &&
+        document.contains(opener) &&
+        typeof opener.focus === "function"
+      ) {
+        opener.focus({ preventScroll: true });
+      }
     }
 
     resetZoom() {
@@ -881,18 +863,14 @@
       this.elements.modalImg.style.transform = "translate(0px, 0px) scale(1)";
       this.elements.modalImg.style.transition = this._prefersReducedMotion()
         ? "none"
-        : "transform 0.4s ease, border-radius 0.4s ease";
+        : "transform 0.45s cubic-bezier(0.3, 0.7, 0.3, 1), border-radius 0.45s ease";
 
-      this.elements.modalImg.style.imageRendering = "auto";
-      this.elements.modalImg.style.setProperty("image-rendering", "smooth");
       this.elements.modalImg.style.setProperty(
         "image-rendering",
         "-webkit-optimize-contrast",
       );
-      this.elements.modalImg.style.background = "transparent";
       this.elements.modalImg.style.willChange = "transform";
       this.elements.modalImg.style.backfaceVisibility = "hidden";
-      this.elements.modalImg.style.filter = "blur(0px)";
 
       const handleTransitionEnd = () => {
         if (!this.state.isZoomed) {
@@ -932,8 +910,14 @@
   document.addEventListener("DOMContentLoaded", function () {
     modalImageViewer = new ModalImageViewer();
 
-    window.openModal = (imgSrc, sourceText, thumbSrc, fallbackSrc) =>
-      modalImageViewer.openModal(imgSrc, sourceText, thumbSrc, fallbackSrc);
+    window.openModal = (imgSrc, sourceText, thumbSrc, fallbackSrc, altText) =>
+      modalImageViewer.openModal(
+        imgSrc,
+        sourceText,
+        thumbSrc,
+        fallbackSrc,
+        altText,
+      );
     window.closeModal = () => modalImageViewer.closeModal();
     window.refreshModalViewer = () => modalImageViewer.refresh();
   });

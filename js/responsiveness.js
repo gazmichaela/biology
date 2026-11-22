@@ -6,9 +6,9 @@
  *
  * @fileoverview Mobilní menu manager pro responzivní burger navigaci
  * @author Michaela Gažová
- * @version 2.2.4
+ * @version 2.2.6
  * @since 2025-06-05
- * @updated 2026-05-18
+ * @updated 2026-10-30
  * @license MIT
  */
 
@@ -63,6 +63,11 @@
     init() {
       this._cacheElements();
       this._setupEventListeners();
+      this._bindMenuScroll(
+        this.elements.mobileNav,
+        () => this.elements.burgerMenu,
+        this.cssClasses.mainMenuOpen,
+      );
       this._setupStickyMenuObserver();
       this._initializeStickyMenu();
       this.isInitialized = true;
@@ -77,6 +82,18 @@
         stickyHeader: document.querySelector(this.selectors.stickyHeader),
         body: document.body,
       };
+    }
+
+    // Hláška pro čtečky, jen v mobilní navigaci
+    _announce(text, delay = 0) {
+      if (window.innerWidth > this.mobileBreakpoint) return;
+      const announcer = document.getElementById("menuAnnouncer");
+      if (!announcer) return;
+      clearTimeout(this.announceTimeout);
+      announcer.textContent = "";
+      this.announceTimeout = setTimeout(() => {
+        announcer.textContent = text;
+      }, delay);
     }
 
     _setupEventListeners() {
@@ -141,8 +158,12 @@
               );
             });
             const lastVisible = allItems[allItems.length - 1];
-            if (document.activeElement === lastVisible) {
+                        if (document.activeElement === lastVisible) {
+              e.preventDefault();
+              this._announce("Menu zavřeno");
               this.closeMenu(false);
+              // Focus na burger až po hlášce, aby se přečetlo nejdřív "Menu zavřeno"
+              setTimeout(() => this.elements.burgerMenu.focus(), 1000);
             }
           }
         });
@@ -204,7 +225,7 @@
     }
 
     openMenu(isSticky = true) {
-      this.closeAllMenusClean();
+      this._closeAllMenusClean();
       setTimeout(() => {
         if (isSticky) {
           this._openStickyMenu();
@@ -223,11 +244,12 @@
     }
 
     closeAllMenus() {
-      this.closeAllMenusClean();
+      this._closeAllMenusClean();
     }
 
-    closeAllMenusClean() {
+    _closeAllMenusClean() {
       this._unlockScroll();
+      this._resetBurgerScroll();
       if (this.elements.mobileNav && this.elements.menuOverlay) {
         this.elements.mobileNav.classList.remove(
           this.cssClasses.mobileMenuActive,
@@ -286,6 +308,42 @@
         toggleBtn.style.transition = "";
       }
     }
+
+    // Křížek se při scrollování menu posouvá nahoru spolu s obsahem, aby obsah nezajížděl pod něj
+    _bindMenuScroll(nav, getBurger, openClass) {
+      if (!nav || nav.dataset.burgerScrollInit) return;
+      nav.dataset.burgerScrollInit = "true";
+      nav.addEventListener(
+        "scroll",
+        () => {
+          if (!this.elements.body.classList.contains(openClass)) return;
+          this._syncBurgerScroll(nav, getBurger());
+        },
+        { passive: true },
+      );
+    }
+
+    _syncBurgerScroll(nav, burger) {
+      if (!nav || !burger) return;
+      // Bez animace přechodu, když je mobil na ležato, aby křížek sledoval scroll a nezpožďoval se
+      burger.style.transition = "none";
+      burger.style.translate = `0 ${-nav.scrollTop}px`;
+    }
+
+    // Po zavření menu se křížek vrátí na původní místo hned, bez animace
+    _resetBurgerScroll() {
+      [
+        this.elements.burgerMenu,
+        document.querySelector("#sticky-burgerMenu"),
+      ].forEach((burger) => {
+        if (!burger) return;
+        burger.style.transition = "none";
+        burger.style.translate = "";
+        // Vynucený reflow, aby se posun zrušil okamžitě, a až potom vrátíme přechod
+        burger.offsetHeight;
+        burger.style.transition = "";
+      });
+    }
     _openMainMenu() {
       if (this.elements.mobileNav && this.elements.menuOverlay) {
         this._lockScroll();
@@ -293,12 +351,18 @@
         this.elements.mobileNav.classList.add(this.cssClasses.mobileMenuActive);
         this.elements.menuOverlay.classList.add(this.cssClasses.active);
         this.elements.burgerMenu?.classList.add("is-open");
+        this._announce("Menu otevřeno", 100);
+        this._syncBurgerScroll(
+          this.elements.mobileNav,
+          this.elements.burgerMenu,
+        );
       }
     }
 
     _closeMainMenu() {
       if (this.elements.mobileNav && this.elements.menuOverlay) {
         this._unlockScroll();
+        this._resetBurgerScroll();
         this.elements.mobileNav.classList.remove(
           this.cssClasses.mobileMenuActive,
         );
@@ -325,7 +389,9 @@
         );
         stickyMenuOverlay.classList.add(this.cssClasses.active);
         stickyBurger?.classList.add("is-open");
+        this._announce("Menu otevřeno", 100);
         stickyBurger?.setAttribute("tabindex", "0");
+        this._syncBurgerScroll(stickyMobileNav, stickyBurger);
       }
     }
 
@@ -340,6 +406,7 @@
 
       if (stickyMobileNav && stickyMenuOverlay) {
         this._unlockScroll();
+        this._resetBurgerScroll();
         stickyMobileNav.classList.remove(
           this.cssClasses.mobileMenuActive,
           this.cssClasses.active,
@@ -374,6 +441,11 @@
         this.selectors.stickyMenuOverlay,
       );
       if (!stickyMobileNav || !stickyMenuOverlay) return;
+      this._bindMenuScroll(
+        stickyMobileNav,
+        () => document.querySelector("#sticky-burgerMenu"),
+        this.cssClasses.stickyMenuOpen,
+      );
 
       const body = document.body;
       let savedRect = null;
@@ -492,8 +564,10 @@
           });
           const lastVisible = allItems[allItems.length - 1];
           if (document.activeElement === lastVisible) {
-            closeFromKeyboard = true;
+            e.preventDefault();
+            this._announce("Menu zavřeno");
             this._closeStickyMenu();
+            setTimeout(() => stickyBurgerMenu.focus(), 1000);
           }
         }
       });
@@ -657,6 +731,8 @@
   let burgerMenuManager;
   document.addEventListener("DOMContentLoaded", function () {
     burgerMenuManager = new BurgerMenuManager();
+    // Instance je dostupná globálně, aby šlo menu ovládat z konzole
+    window.burgerMenuManager = burgerMenuManager;
 
     window.openMenu = (isSticky) => burgerMenuManager.openMenu(isSticky);
     window.closeMenu = (isSticky) => burgerMenuManager.closeMenu(isSticky);

@@ -14,14 +14,14 @@
     <link rel="stylesheet" href="css/navigation-desktop.css">
     <link rel="stylesheet" href="css/navigation-mobile.css">
     <link rel="stylesheet" href="css/sticky-header.css">
-    <link rel="stylesheet" href="css/questions.css">
+    <link rel="stylesheet" href="css/quiz.css">
     <link rel="stylesheet" href="css/responsiveness.css">
     <link rel="stylesheet" href="css/focus-outline.css">
     <script src="js/dropdowns.js" defer></script>
     <script src="js/active-menu.js" defer></script>
     <script src="js/cookies.js" defer></script>
     <script src="js/dark-mode.js" defer></script>
-    <script src="js/questions.js" defer></script>
+    <script src="js/quiz.js" defer></script>
     <script src="js/img-zoom.js" defer></script>
     <script src="js/source.js" defer></script>
     <script src="js/sticky-header.js" defer></script>
@@ -52,7 +52,7 @@
                 <a href="index.html" tabindex="-1" aria-hidden="true">
                     <picture>
                         <source srcset="images/webp/logo.webp" type="image/webp">
-                        <img src="images/png/logo.png" alt="Systémová biologie" class="logo" aria-hidden="true">
+                        <img src="images/png/logo.png" width="1168" height="197" alt="Systémová biologie" class="logo" aria-hidden="true">
                     </picture>
                 </a>
             </div>
@@ -196,7 +196,7 @@
             <ol class="breadcrumb">
                 <li><a href="index.html">Domů</a></li>
                 <li><a href="human.html">Člověk</a></li>
-                <li><span aria-current="page" aria-label="aktuální stránka, Buněčné a nebuněčné organismy">Buněčné a nebuněčné organismy</span></li>
+                <li><span tabindex="0">Buněčné a nebuněčné organismy<span class="sr-only">(aktuální stránka)</span></li>
             </ol>
         </nav>
         <section>
@@ -207,8 +207,8 @@
             <div class="img-wrapper img-right-middle">
                 <picture>
                     <source srcset="images/webp/virus-stavba.webp" type="image/webp" data-scr="images/webp/virus-stavba.webp" data-source="Obrázek stažený z velkaencyklopedie.estranky.cz">
-                    <img src="images/png/virus-stavba.png" data-scr="images/png/virus-stavba.png" loading="lazy" class="zoomable" data-source="Obrázek stažený z velkaencyklopedie.estranky.cz"
-                        alt="Schéma stavby viru s popisky jednotlivých částí, jako je např. hlavička, nukleová kyselina či bičík.">
+                    <img src="images/png/virus-stavba.png" data-scr="images/png/virus-stavba.png" class="zoomable" data-source="Obrázek stažený z velkaencyklopedie.estranky.cz"
+                        width="505" height="448" alt="Schéma stavby viru s popisky jednotlivých částí, jako je např. hlavička, nukleová kyselina či bičík.">
                 </picture>
                 <div class="info-box" aria-hidden="true">
                     <div class="icon-circle">i</div>
@@ -255,7 +255,7 @@
                     <picture>
                         <source srcset="images/webp/bunka-popis.webp" type="image/webp" data-src="images/webp/bunka-popis.webp" data-source="Obrázek stažený z braydens5555.wordpress.com, upraveno (přeloženo)">
                         <img src="images/png/bunka-popis.png" data-src="images/png/bunka-popis.png" loading="lazy" class="zoomable" data-source="Obrázek stažený z braydens5555.wordpress.com, upraveno (přeloženo)"
-                            alt="Schéma rostlinné buňky s popisky jednotlivých částí. Oproti živočišné buňce má navíc buněčnou stěnu, vakuolu a chloroplasty.">
+                            width="679" height="416" alt="Schéma rostlinné buňky s popisky jednotlivých částí. Oproti živočišné buňce má navíc buněčnou stěnu, vakuolu a chloroplasty.">
                     </picture>   
                     <div class="info-box" aria-hidden="true">
                         <div class="icon-circle">i</div>
@@ -465,7 +465,7 @@
                     <source srcset="images/webp/rostlinna-bunka-popis.webp" type="image/webp" data-src="images/webp/rostlinna-bunka-popis.webp"
                         data-source="Autor: Michal Maňas – created by LadyofHats translated by Michal Maňas, Volné dílo, Wikimedia Commons">
                     <img src="images/png/rostlinna-bunka-popis.png" data-src="images/png/rostlinna-bunka-popis.png" loading="lazy" class="zoomable"
-                        alt="Schéma stavby rostlinné buňky s popisky jednotlivých částí buňky. Je zde zaznačeno například jádro, vakuola, cytoplazma či plazmodesmy."
+                        width="2052" height="1508" alt="Schéma stavby rostlinné buňky s popisky jednotlivých částí buňky. Je zde zaznačeno například jádro, vakuola, cytoplazma či plazmodesmy."
                         data-source="Autor: Michal Maňas – created by LadyofHats translated by Michal Maňas, Volné dílo, Wikimedia Commons">
                 </picture>
                 <div class="info-box" aria-hidden="true">
@@ -478,7 +478,7 @@
                     <source srcset="images/webp/mapa-rostlinna-bunka.webp" type="image/webp" data-src="images/webp/mapa-rostlinna-bunka.webp"
                         data-source="Vlastní dílo. Myšlenková mapa struktur rostlinné buňky podle funkcí. Ⓒ Michaela Gažová, 2025. CC BY-NC-SA 4.0">
                     <img src="images/png/mapa-rostlinna-bunka.png" data-src="images/png/mapa-rostlinna-bunka.png" loading="lazy" class="zoomable"
-                        alt="Myšlenková mapa struktur rostlinné buňky podle funkcí. Jde vidět, že pro život buňky je důležitá spolupráce mezi jednotlivými strukturami, např. mitochondrie společně s plazmodesmy zajišťují příjem a výdej látek."
+                        width="3507" height="2479" alt="Myšlenková mapa struktur rostlinné buňky podle funkcí. Jde vidět, že pro život buňky je důležitá spolupráce mezi jednotlivými strukturami, např. mitochondrie společně s plazmodesmy zajišťují příjem a výdej látek."
                         data-source="Vlastní dílo. Myšlenková mapa struktur rostlinné buňky podle funkcí. Ⓒ Michaela Gažová, 2025. CC BY-NC-SA 4.0">
                 </picture>  
                 <div class="info-box" aria-hidden="true">
@@ -495,7 +495,7 @@
                 <picture>
                     <source srcset="images/webp/zivocisna-bunka-popis.webp" type="image/webp" data-src="images/webp/zivocisna-bunka-popis.webp" data-source="Obrázek stažený z bze.kvalitne.cz, dostupné z archivu">
                     <img src="images/png/zivocisna-bunka-popis.png" data-src="images/png/zivocisna-bunka-popis.png" loading="lazy" class="zoomable" data-source="Obrázek stažený z bze.kvalitne.cz, dostupné z archivu"
-                        alt="Schéma stavby živočišné buňky s popisky jednotlivých částí buňky. Můžeme vidět, že má pouze cytoplazmatickou membránu (žádnou stěnu) a jdou vidět i další struktury, jako je jádro či bičík.">
+                        width="2200" height="1772" alt="Schéma stavby živočišné buňky s popisky jednotlivých částí buňky. Můžeme vidět, že má pouze cytoplazmatickou membránu (žádnou stěnu) a jdou vidět i další struktury, jako je jádro či bičík.">
                 </picture>
                 <div class="info-box" aria-hidden="true">
                     <div class="icon-circle">i</div>
@@ -507,7 +507,7 @@
                     <source srcset="images/webp/mapa-zivocisna-bunka.webp" type="image/webp" data-src="images/webp/mapa-zivocisna-bunka.webp"
                         data-source="Vlastní dílo. Myšlenková mapa struktur živočišné buňky podle funkcí. Ⓒ Michaela Gažová, 2025. CC BY-NC-SA 4.0">
                     <img src="images/png/mapa-zivocisna-bunka.png" data-src="images/png/mapa-zivocisna-bunka.png" loading="lazy" class="zoomable"
-                        alt="Myšlenková mapa struktur živočišné buňky podle funkcí. Jde vidět, že pro život buňky je důležitá spolupráce mezi jednotlivými strukturami. Mapa je podobná s tou rostlinnou, ale liší se např. v ochranné nebo v energetické funkci."
+                        width="3507" height="2479" alt="Myšlenková mapa struktur živočišné buňky podle funkcí. Jde vidět, že pro život buňky je důležitá spolupráce mezi jednotlivými strukturami. Mapa je podobná s tou rostlinnou, ale liší se např. v ochranné nebo v energetické funkci."
                         data-source="Vlastní dílo. Myšlenková mapa struktur živočišné buňky podle funkcí. Ⓒ Michaela Gažová, 2025. CC BY-NC-SA 4.0">
                 </picture>  
                 <div class="info-box" aria-hidden="true">
@@ -528,7 +528,7 @@
                 <picture>
                     <source srcset="images/webp/bunka-hub-popis.webp" type="image/webp" data-src="images/webp/bunka-hub-popis.webp" data-source="Obrázek stažený z eluc.ikap.cz (autor neuveden)">
                     <img src="images/png/bunka-hub-popis.png" data-src="images/png/bunka-hub-popis.png" loading="lazy" class="zoomable" data-source="Obrázek stažený z eluc.ikap.cz (autor neuveden)"
-                        alt="Schéma stavby buňky hub s popisky jednotlivých částí buňky, jako je jádro s jadérkem či mitochondrie.">
+                        width="1076" height="1064" alt="Schéma stavby buňky hub s popisky jednotlivých částí buňky, jako je jádro s jadérkem či mitochondrie.">
                 </picture>       
                 <div class="info-box" aria-hidden="true">
                     <div class="icon-circle">i</div>
@@ -555,17 +555,17 @@
             </div>
         </section>
 
-        <section>
+        <!--<section>
             <div class="h1 no-print" id="questions-heading">
                 <h1 id="Cell__otazky">Jak dobře rozumíte tomuto tématu?</h1><a href="#Cell__otazky" aria-label="Přejít na nadpis Jak dobře rozumíte tomuto tématu?"><span aria-hidden="true">#</span></a>
-            </div>
+            </div>-->
 
             <!-- Tlačítko pro zobrazení/skrytí otázek -->
-            <button aria-label="Tlačítko pro zobrazení otázek" id="toggle-questions-btn"
-            title="Otázky k tématu, na kterých si můžete vyzkoušet, zda tématu rozumíte, případně se můžete dozvědět něco nového.">Zobrazit otázky</button>
+            <!--<button aria-label="Tlačítko pro zobrazení otázek" id="toggle-questions-btn"
+            title="Otázky k tématu, na kterých si můžete vyzkoušet, zda tématu rozumíte, případně se můžete dozvědět něco nového.">Zobrazit otázky</button>-->
 
             <!-- Kontejner pro otázky -->
-            <div id="faq-container" class="hidden">
+            <!--<div id="faq-container" class="hidden">
                 <div class="faq-item">
                     <div class="question" role="button" tabindex="0" title="Kliknutím lze zobrazit/skrýt odpověď na tuto otázku.">Jak byste stručně charakterizoval(a) princip fungování buňky? Jaká je
                         její základní role ve vztahu k okolnímu prostředí?</div>
@@ -590,6 +590,164 @@
                 
                 <small><em>Poznámka: Jednotlivé odpovědi lze zobrazit po kliknutí na danou otázku.</em></small>
             </div>
+        </section>-->
+        <!--<section class="worksheet">
+            <div class="no-print">
+                <div class="h1">
+                    <h1 id="Cell__pracovni-list">Pracovní list</h1><a href="#Cell__pracovni-list" aria-label="Přejít na nadpis Pracovní list"><span aria-hidden="true">#</span></a>
+                </div>
+                <p>Pracovní list k tématu buněčné a nebuněčné organismy.</p>
+                <a class="button-light no-print" id="showWorksheetBtn" data-pdf="pdf/cell_worksheet.pdf" aria-label="Otevřít zde pracovní list k tématu buněčné a nebuněčné organismy">Otevřít zde (pdf)</a>-->
+                
+                <!-- Překryvná vrstva pro PDF -->
+                <!--<div class="pdf-overlay no-print" id="worksheetOverlay">
+                    <div class="pdf-viewer-container">
+                        <div class="pdf-close-button" id="worksheetCloseBtn">&times;</div>
+                        <iframe class="pdf-iframe" id="worksheetFrame"></iframe>
+                    </div>
+                </div>
+                <br>
+                <a href="pdf/cell_worksheet.pdf" target="_blank" rel="noopener noreferrer" class="button no-print" aria-label="Otevřít na nové kartě pracovní list k tématu buněčné a nebuněčné organismy">Otevřít na nové kartě (pdf) &#8599;</a>
+            </div>
+        </section>-->
+
+        <section class="quiz">
+
+            <div class="h1 no-print" id="quiz-heading">
+                <h1 id="Cell__kviz">Jak dobře rozumíte tomuto tématu?</h1><a href="#Cell__kviz" aria-label="Přejít na nadpis Jak dobře rozumíte tomuto tématu?"><span aria-hidden="true">#</span></a>
+            </div>
+
+            <!-- Tlačítko pro zobrazení/skrytí kvízu -->
+            <button type="button" class="quiz-btn quiz-toggle no-print" id="quiz-toggle-btn" aria-label="Tlačítko pro zobrazení kvízu"
+                aria-expanded="false" aria-controls="quiz-container"
+                title="Kvíz, na kterém si můžete vyzkoušet, zda tématu rozumíte, případně se můžete dozvědět něco nového.">Zobrazit kvíz</button>
+
+            <!-- Kontejner kvízu -->
+            <div id="quiz-container" hidden>
+                <span id="quiz-round-label" class="quiz-round-label"></span>
+
+                <div class="quiz-progress-row">
+                    <span id="quiz-progress-label"></span>
+                    <span id="quiz-score-label"></span>
+                </div>
+                <div id="quiz-progress-track" class="quiz-progress-track" role="progressbar" aria-label="Postup kvízem"
+                    aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div id="quiz-progress-bar" class="quiz-progress-bar"></div>
+                </div>
+
+                <!-- Přechod mezi koly -->
+                <div id="quiz-transition" class="quiz-transition" hidden>
+                    <div id="quiz-transition-image" class="quiz-transition-image"></div>
+                    <h2 id="quiz-transition-title" tabindex="-1">x: Otázky k zamyšlení</h2>
+                    <p>x</p>
+                    <button type="button" class="quiz-btn" id="quiz-transition-btn">Pokračovat</button>
+                </div>
+
+                <!-- Otázky a odpovědi -->
+                <div id="quiz-body">
+                    <p id="quiz-question" class="quiz-question" tabindex="-1"></p>
+                    <p id="quiz-hint" class="quiz-hint" hidden>x</p>
+
+                    <div id="quiz-options" class="quiz-options" role="group" aria-labelledby="quiz-question" hidden></div>
+
+                    <p id="quiz-statement" class="quiz-statement" hidden></p>
+                    <div id="quiz-myth-buttons" class="quiz-myth-buttons" role="group" aria-labelledby="quiz-statement" hidden>
+                        <button type="button" class="quiz-myth-btn" id="quiz-btn-true">PRAVDA</button>
+                        <button type="button" class="quiz-myth-btn" id="quiz-btn-false">LEŽ</button>
+                    </div>
+
+                    <!-- Živá oblast: čtečky automaticky přečtou výsledek odpovědi -->
+                    <div id="quiz-result" class="quiz-result" role="status" aria-live="polite">
+                        <p id="quiz-feedback" class="quiz-feedback"></p>
+                        <p id="quiz-explain" class="quiz-explain"></p>
+                    </div>
+
+                    <div class="quiz-next-row">
+                        <button type="button" class="quiz-btn" id="quiz-btn-next" hidden>Další otázka</button>
+                    </div>
+                </div>
+
+                <!-- Výsledek kvízu (vyplňuje skript) -->
+                <div id="quiz-summary" class="quiz-summary" hidden></div>
+
+                <small class="quiz-note"><em>Poznámka: Otázky se zobrazují v náhodném pořadí. Své znalosti si tak můžete kdykoliv otestovat znovu.</em></small>
+            </div>
+
+            <!-- Data kola 1 (výběr z možností) -->
+            <script id="quiz-questions-data" type="application/json">
+            [
+                {
+                    "q": "hmm",
+                    "options": [
+                        "x",
+                        "x",
+                        "x",
+                        "x"
+                    ],
+                    "correct": 0,
+                    "explain": "x"
+                },
+                {
+                    "q": "x",
+                    "options": [
+                        "x",
+                        "x",
+                        "x",
+                        "x"
+                    ],
+                    "correct": 0,
+                    "explain": "x"
+                },
+                {
+                    "q": "x",
+                    "options": [
+                        "x",
+                        "x",
+                        "x",
+                        "x"
+                    ],
+                    "correct": 0,
+                    "explain": "x"
+                },
+                {
+                    "q": "x",
+                    "options": [
+                        "x",
+                        "x",
+                        "x",
+                        "x"
+                    ],
+                    "correct": 0,
+                    "explain": "x"
+                }
+            ]
+            </script>
+
+            <!-- Data kola 2 (pravda, nebo lež) -->
+            <script id="quiz-myth-data" type="application/json">
+            [
+                {
+                    "statement": "pkkk",
+                    "isTrue": false,
+                    "explain": "x"
+                },
+                {
+                    "statement": "x",
+                    "isTrue": false,
+                    "explain": "x"
+                },
+                {
+                    "statement": "x",
+                    "isTrue": false,
+                    "explain": "x"
+                },
+                {
+                    "statement": "x",
+                    "isTrue": false,
+                    "explain": "x"
+                }
+            ]
+            </script>
         </section>
 
         <section class="literatura">
@@ -624,7 +782,7 @@
         <a href="https://www.purkynka.cz/" target="_blank" rel="noopener noreferrer" title="Přejít na stránky Purkyňky" class="logo-container">
             <picture>
                 <source srcset="images/webp/logo-purkynka.webp" type="image/webp">
-                <img src="images/png/logo-purkynka.png" alt="Purkyňka">
+                <img src="images/png/logo-purkynka.png" width="1047" height="200" alt="Purkyňka">
             </picture>
         </a>
     </footer>
@@ -640,16 +798,46 @@
     <!-- Tlačítko tmavého režimu -->
     <button class="dark-mode-toggle" id="darkModeToggle" title="Přepnout tmavý/světlý režim"></button>
 
+    <!-- Skrytá oblast pro čtečky obrazovky (otevření/zavření mobilního menu) -->
+    <div id="menuAnnouncer" role="status" aria-live="assertive" aria-atomic="true"></div>
+
     <!-- Service Worker registrace -->
-    <script>
+        <script>
         if ('serviceWorker' in navigator) {
         window.addEventListener('load', function() {
             navigator.serviceWorker.register('./service-worker.js')
-            .then(function(registration) {})
+            .then(function() {
+                return navigator.serviceWorker.ready;
+            })
+            .then(function(registration) {
+                if (navigator.connection && navigator.connection.saveData) return;
+
+                var waits = Array.prototype.map.call(document.images, function(img) {
+                    if (img.complete) return Promise.resolve();
+                    img.loading = 'eager';
+                    return new Promise(function(resolve) {
+                        img.addEventListener('load', resolve, { once: true });
+                        img.addEventListener('error', resolve, { once: true });
+                    });
+                });
+
+                return Promise.all(waits).then(function() {
+                    var urls = [];
+                    Array.prototype.forEach.call(document.images, function(img) {
+                        var u = img.currentSrc || img.src;
+                        if (u && u.indexOf('data:') !== 0 && urls.indexOf(u) === -1) {
+                            urls.push(u);
+                        }
+                    });
+                    if (registration.active) {
+                        registration.active.postMessage({ type: 'PRECACHE_IMAGES', urls: urls });
+                    }
+                });
+            })
             .catch(function(registrationError) {});
         });
         }
-    </script>
+    </script>  
 </body>
 
 </html>

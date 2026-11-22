@@ -1,7 +1,7 @@
 # img-zoom.js
 
 ## Úvod
-Tento script řeší interaktivní zvětšení obrázků na webu. Po kliknutí nebo tapnutí se obrázek otevře v modálním okně, kde je možné jej přibližovat, posouvat a zobrazit zdroje. Podporuje desktop i mobilní zařízení a automaticky přizpůsobuje ovládání podle zařížení.
+Tento script řeší interaktivní zvětšení obrázků na webu. Po kliknutí nebo tapnutí se obrázek otevře v modálním okně, kde je možné jej přibližovat, posouvat a zobrazit zdroje. Podporuje desktop i mobilní zařízení a automaticky přizpůsobuje ovládání podle zařízení.
 
 ## Jak to funguje:
 `ModalImageViewer` sleduje všechny obrázky s třídou `.zoomable` a při rozkliknutí je zobrazuje v modálním okně.
@@ -12,13 +12,15 @@ Script zvládne:
 
 - přiblížit zvětšený (rozkliknutý) obrázek kliknutím (pouze desktop)
 
+- přiblížit a oddálit obrázek kolečkem myši,
+
 - posouvat přiblížený obrázek tažením myší,
 
 - zavřít modál kliknutím mimo obrázek nebo kliknutím na křížek,
 
 - dynamicky přizpůsobit pozici textu zdroje (`data-source`) podle velikosti okna,
 
-- přizpůsobit zoom faktor velikosti obrázku.
+- automaticky spočítat míru přiblížení podle velikosti obrázku.
 
 Pokud modální elementy neexistují, script je vytvoří automaticky.
 
@@ -53,7 +55,7 @@ Některé mé scripty jsou napsané jen jako funkce.
 
 Tady ale dává smysl použít třídu `ModalImageViewer` objektově orientovaného programování, protože:
 
-- Viewer má stav (aktuálně zvětšený obrázek, pozice, měřítko, stav pro tažení), který je třeba sledovat individuálně pro každý obrázek.
+- Viewer má stav (aktuálně zvětšený obrázek, pozice, měřítko, stav pro tažení), který je třeba sledovat a resetovat při otevření dalšího obrázku.
 
 - Logika je složitější, obsahuje desktopové i mobilní chování, zoom, drag, preload obrázků a modální strukturu, které spolu úzce souvisí.
 
@@ -85,13 +87,11 @@ Pro jiné nastavení si můžete vytvořit vlastní instanci:
 class ModalImageViewer {
   constructor(options) {
     options = options || {};
-    this.zoomFactor = options.zoomFactor || 2.5;           
-    this.debounceDelay = options.debounceDelay || 100;    
-    this.transitionDelay = options.transitionDelay || 50;  
-    
+    this.debounceDelay = options.debounceDelay || 100;
+
     this.selectors = {
-      zoomableImages: options.imageSelector || 'img.zoomable', 
-      modal: options.modalSelector || '.modal-image-viewer', 
+      zoomableImages: "img.zoomable",
+      modal: ".modal-image-viewer",
       ...další
     };
   };
@@ -134,14 +134,14 @@ Interní metody:
 
 - _updateSourceContainerLayout() – vypočítá nejlepší pozici textu zdroje.
 
-- _zoomAtPoint(pointX, pointY) - provádí samotný zoom na konkrétní bod.
+- _zoomAtPoint(pointX, pointY, rect) - provádí samotný zoom na konkrétní bod.
 
 - _calculateBestLayout() -  určuje optimální umístění kontejneru se zdrojem obrázku.
 
-- _getCorrectionFactors() - vrací korekční faktory pro různé rozměry obrázků.
+- _getZoomScale(displayedWidth) - spočítá míru přiblížení z poměru originální a zobrazené šířky obrázku (v rozmezí 2x až 3.5x).
 
 ## Bezpečnostní poznámky:
-- Kód kontroluje existenci elementů (`if (!el) return`) a počítá s tím, že nemusí existovat.
+- Kód kontroluje existenci elementů (např. `if (!el) return`) a počítá s tím, že nemusí existovat.
 
 - Každý obrázek má vlastní stav pro tažení, aby se eventy nemíchaly.
 
@@ -169,6 +169,6 @@ __Autor:__ Michaela Gažová
 
 __Reviewer (documentation & JSDoc):__ Daniel Friedl 
 
-__Verze:__ 2.0.4
+__Verze:__ 2.2.0
 
-__Datum:__ 2026-08-21
+__Datum:__ 2026-11-13

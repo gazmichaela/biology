@@ -6,9 +6,9 @@
  *
  * @fileoverview PDF viewer s mobilní optimalizací
  * @author Michaela Gažová
- * @version 2.2.3
+ * @version 2.2.5
  * @since 2025-05-16
- * @updated 2026-06-21
+ * @updated 2026-10-25
  * @license MIT
  */
 
@@ -132,7 +132,7 @@
             total = 2;
           const frame = document.createElement("iframe");
           frame.style.cssText =
-            "position:absolute;left;-9999px;width:1px;height:1px;opacity:0;";
+            "position:absolute;left:-9999px;width:1px;height:1px;opacity:0;";
           frame.src =
             "data:application/pdf;base64,JVBERi0xLjQKJdPr6eEKMSAwIG9iago8PAovVHlwZSAvQ2F0YWxvZwovUGFnZXMgMiAwIFIKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL1R5cGUgL1BhZ2VzCi9LaWRzIFsgMyAwIFIgXQovQ291bnQgMQo+PgplbmRvYmoKMyAwIG9iago8PAovVHlwZSAvUGFnZQovUGFyZW50IDIgMCBSCi9NZWRpYUJveCBbIDAgMCA2MTIgNzkyIF0KPj4KZW5kb2JqCnhyZWYKMCA0CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU4IDAwMDAwIG4gCjAwMDAwMDAxMTUgMDAwMDAgbiAKdHJhaWxlcgo8PAovU2l6ZSA0Ci9Sb290IDEgMCBSCj4+CnN0YXJ0eHJlZgoxOTQKJSVFT0Y=";
           let resolved = false;
@@ -312,11 +312,13 @@
       // Schování dark mode přepínače, když je PDF otevřené (překrývalo by se)
       const toggle = document.getElementById("darkModeToggle");
       if (toggle) {
+        this.previousToggleDisplay = toggle.style.display;
         toggle.style.display = "none";
       }
       // Schování cookie notifikaci, když je PDF otevřené (překrývalo by se)
       const cookiesNotice = document.querySelector(".cookies-mini-notice");
       if (cookiesNotice) {
+        this.previousNoticeDisplay = cookiesNotice.style.display;
         cookiesNotice.style.display = "none";
       }
 
@@ -353,15 +355,14 @@
     closePdfViewer() {
       if (!this.state.isPdfOpen) return;
       this.elements.overlay.style.display = "none";
-      // Vrácení dark mode přepínače zpět po zavření PDF
+      // Vrácení původních hodnot, aby se neukázala cookies lišta, která už byla odkliknutá
       const toggle = document.getElementById("darkModeToggle");
       if (toggle) {
-        toggle.style.display = "flex";
+        toggle.style.display = this.previousToggleDisplay || "";
       }
-      // Vrácení cookie notifikaci zpět po zavření PDF
       const cookiesNotice = document.querySelector(".cookies-mini-notice");
       if (cookiesNotice) {
-        cookiesNotice.style.display = "block"; // nebo původní display hodnotu
+        cookiesNotice.style.display = this.previousNoticeDisplay || "";
       }
 
       this.elements.frame.src = "";
@@ -636,12 +637,15 @@
         viewerName: "Odpady",
       },
     ];
+
     pdfViewerCollection = new PdfViewerManagerCollection(pdfViewers, {
       enableLogging: false,
       loadingTimeoutDuration: 4000,
       maxLoadAttempts: 2,
     });
     Object.assign(window, {
+      // Kolekce je dostupná globálně, aby šlo ovládat jednotlivé viewery z konzole
+      pdfViewerCollection,
       openAllPdfViewers: () =>
         pdfViewerCollection?.getAllViewers().forEach((v) => v.openPdfViewer()),
       closeAllPdfViewers: () => pdfViewerCollection?.closeAllViewers(),

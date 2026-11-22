@@ -6,9 +6,9 @@
  *
  * @fileoverview Systém správy sticky headeru s integrovanými dropdown menu a podporou mobilního i desktopového zobrazení
  * @author Michaela Gažová
- * @version 3.1.1
+ * @version 3.2.0
  * @since 2026-04-02
- * @updated 2026-05-18
+ * @updated 2026-10-18
  * @license MIT
  */
 
@@ -24,6 +24,17 @@
 
     _bindEvents() {
       this.isNavigatingAway = false;
+      // Offline se po refreshi uložená pozice neobnoví, pokud uživatel posunul stránku sám před dokončením načtení
+      this.userScrolled = false;
+      const markUserScroll = () => {
+        this.userScrolled = true;
+      };
+      ["wheel", "touchstart", "keydown", "mousedown"].forEach((type) =>
+        window.addEventListener(type, markUserScroll, {
+          once: true,
+          passive: true,
+        }),
+      );
 
       document.addEventListener("click", (e) => {
         const link = e.target.closest("a[href]");
@@ -47,7 +58,12 @@
         const savedUrl = sessionStorage.getItem("scrollPosUrl");
         sessionStorage.removeItem("scrollPos");
         sessionStorage.removeItem("scrollPosUrl");
-        if (saved && savedUrl === window.location.href) {
+        // Offline obnovu přeskočíme, pokud uživatel stránku posunul sám před načtením
+        if (
+          saved &&
+          savedUrl === window.location.href &&
+          !(navigator.onLine === false && this.userScrolled)
+        ) {
           window.scrollTo(0, parseInt(saved));
         }
       });
@@ -1277,7 +1293,8 @@
 
       this.lastScrollY = window.scrollY || document.documentElement.scrollTop;
       this.ticking = false;
-      this.isScrollRestoring = true;
+      // Obnova pozice platí jen když se po refreshi opravdu obnovuje scroll
+      this.isScrollRestoring = this._hasSavedScroll();
 
       this.dropdownManager1 = null;
       this.dropdownManager2 = null;
@@ -1290,7 +1307,7 @@
     }
 
     init() {
-      new ScrollStateManager();
+      this.scrollState = new ScrollStateManager();
 
       document.addEventListener("DOMContentLoaded", () => {
         try {
@@ -1301,6 +1318,9 @@
           this._setupScrollRestoreGuard();
           this._setupThemeObserver();
           this._applyLayout();
+          // Rozměry loga a výška headeru se znají až po načtení obrázků a fontů
+          window.addEventListener("load", this.handleResize);
+          if (document.fonts) document.fonts.ready.then(this.handleResize);
           this._initialScrollCheck();
 
           window.addEventListener("scroll", this.handleScroll);
@@ -1313,6 +1333,19 @@
           console.error("StickyHeader init failed:", error);
         }
       });
+    }
+
+    // Stejné klíče jako ve ScrollStateManager, aby se refresh poznal už před načtením stránky
+    _hasSavedScroll() {
+      try {
+        const saved = parseInt(sessionStorage.getItem("scrollPos"));
+        return (
+          saved > 0 &&
+          sessionStorage.getItem("scrollPosUrl") === window.location.href
+        );
+      } catch (error) {
+        return false;
+      }
     }
 
     _cacheElements() {
@@ -1561,6 +1594,10 @@
       window.requestAnimationFrame(() => {
         const scrollY = window.scrollY || document.documentElement.scrollTop;
         const mainHeaderHeight = this.mainHeader.offsetHeight;
+        // Offline a po ručním posunu se obnova pozice nebere v úvahu
+        const isRestoring =
+          this.isScrollRestoring &&
+          !(navigator.onLine === false && this.scrollState.userScrolled);
 
         // 1.5px tolerance kvůli subpixelovému vykreslování
         if (scrollY <= Math.max(mainHeaderHeight + 1.5, 10)) {
@@ -1572,7 +1609,7 @@
           this.stickyHeader.style.opacity = "1";
           this._enableFocus();
 
-          if (scrollY < this.lastScrollY || this.isScrollRestoring) {
+          if (scrollY < this.lastScrollY || isRestoring) {
             this._showStickyHeader();
             scrollY > mainHeaderHeight + 100
               ? this.stickyHeader.classList.add("scrolled")
@@ -1581,7 +1618,7 @@
           } else if (
             scrollY > this.lastScrollY &&
             this.lastScrollY > 0 &&
-            !this.isScrollRestoring
+            !isRestoring
           ) {
             this._hideStickyHeader(false);
           }

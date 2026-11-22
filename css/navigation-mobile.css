@@ -22,10 +22,6 @@ OBSAH:
     display: none;
     flex-direction: column;
     cursor: pointer;
-    /* position: absolute;
-    top: 15px;
-    right: 20px;
-    z-index: 1000; */
     width: 25px; /* Délka čar */
     height: 20px; /* Vzdálenost mezi jednotlivými čarami */
     justify-content: space-between;
@@ -39,19 +35,7 @@ OBSAH:
     isolation: isolate;
 
 }
-/*
-button#burgerMenu {
-    background: none;
-    border: none;
-    padding: 0;
-    margin: 0;
-    cursor: pointer;
-    font: inherit;
-    color: inherit;
-    -webkit-appearance: none;
-    appearance: none;
-}
-*/
+
 /* Křížek když je menu otevřené */
 .burger-menu.is-open .burger-line:nth-child(1) {
     transform: translateY(8.5px) rotate(45deg);
@@ -120,7 +104,18 @@ html.dark-mode .burger-menu.is-open .burger-line {
     visibility: visible;
 }
 
-
+/* Skrytá oblast pro čtečky obrazovky (otevření/zavření) */
+#menuAnnouncer {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
 
 /* ===== 2. MOBILNÍ NAVIGACE ==== */
 .mobile-nav-container {
@@ -235,46 +230,10 @@ html.menu-open body {
     background-color: #388e3c66;
 }
 
-/* Podtržení tmavé (většina položek) */
-/*.mobile-nav-button-big {
-    border-bottom: 1px solid grey;
-    margin-bottom: clamp(10px, 5%, 40px); /* nikdy méně než 10px, ideálně 5%, ale max 40px */ 
-/*}*/
+.mobile-nav-button-big {
+    margin-bottom: calc(clamp(10px, 5%, 40px) - 5px);
+}
 
-/* Podtržení pod "Úvod" */
-/*.mobile-nav-button-mid {
-    border-bottom: 1px solid rgb(151, 151, 151);
-    margin-bottom: 3%;
-}*/
-
-/* Bod 2. úrovně */
-/*.mobile-nav-button-two {
-    margin-left: 20px;
-}*/
-
-/* Bod 3. úrovně */
-/*.mobile-nav-button-three {
-    margin-left: 40px;
-}*/
-
-/* Hover  */
-/*.mobile-nav-button:hover {
-    background-color: #e8f5e8;
-    color: #034a33;
-}*/
-
-/* Aktivní položky */
-/*.mobile-expandable .mobile-nav-button.active,
-.mobile-nav-button.mobile-nav-button-big.active,
-.mobile-nav-button.mobile-nav-button-mid.active,
-.mobile-nav-button.mobile-nav-button-two.active,
-.mobile-nav-button.mobile-nav-button-three.active,
-.mobile-nav-button.active {
-    font-weight: 900 !important;
-    color: #012d16  !important;
-    background-color: rgba(186, 218, 85, 0.1) !important;
-    border-left: 4px solid #012d16  !important;
-}*/
 /* === ACCORDION MOBILNÍ MENU === */
 .mobile-accordion {
     width: 100%;
@@ -453,24 +412,6 @@ html.menu-open body {
     .button-container:not(.mobile-menu-active) {
         visibility: hidden;
     }
-
-    /* Křížek pro zavření menu */
-  /*  .menu-close-button {
-        position: absolute;
-        top: 15px;
-        right: 15px;
-        width: 30px;
-        height: 30px;
-        background: none;
-        border: none;
-        cursor: pointer;
-        z-index: 1004;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 50%;
-        transition: background-color 0.3s ease;
-    }*/
 
     .menu-close-button::before,
     .menu-close-button::after {

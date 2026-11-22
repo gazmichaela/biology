@@ -2,12 +2,16 @@
 
 ## Úvod
 Tento script řeší inicializaci tooltipů na webu.
-Hlavním cílem je zabránit jejich problikávání při načítání stránky a také zajistit, aby se tooltipy plynule a spolehlivě zobrazovaly. Tooltipy jsou malá vyskakovací okna, ve kterých je (nejčastěji) popsán význam daného slova (samozřejmě mohou být použity pro jiný účel). Taková slova jsou na stránce zvýrazněná a po najetí myší na ně se zobrazí daný tooltip.
+Hlavním cílem je zabránit jejich problikávání při načítání stránky a také zajistit, aby se tooltipy plynule a spolehlivě zobrazovaly a vždy vešly na obrazovku. Tooltipy jsou malá vyskakovací okna, ve kterých je (nejčastěji) popsán význam daného slova (samozřejmě mohou být použity pro jiný účel). Taková slova jsou na stránce zvýrazněná a po najetí myší na ně se zobrazí daný tooltip.
 
 ## Jak to funguje:
 Po načtení stránky (`DOMContentLoaded`) script vyhledá všechny prvky s třídou `.tooltip`, `.tooltioptext`.
 
+Při najetí myší nebo tapnutí script spočítá polohu tooltipu, aby se vždy vešel na obrazovku a podle délky textu upraví jeho šířku. Při změně velikosti okna se poloha přepočítá.
+
 Každému z nich nastaví základní CSS přechod a záložní animaci, čímž eliminuje vizuální problémy (jako je probliknutí, které by se mohlo objevit při čistém CSS řešení).
+
+Za čárku v tooltipu vloží automaticky pevnou mezeru, aby se text nezalomil jen kvůli odsazení v HTML.
 
 Navíc se přidá pomocná třída `tooltiptext--ready`, která může být využita v CSS k dalšímu doladění chování tooltipů.
 
@@ -32,9 +36,9 @@ Script očekává určitou strukturu:
 Tooltip může být aplikován na text, tlačítko nebo jiný interaktivní prvek.
 
 ## Proč není použité OOP?
-Na rozdíl od komplexnějších scriptů (např. pro správu navigace) zde není potřeba udržovat stav ani pracovat s více variantami logiky.
+Na rozdíl od komplexnějších scriptů (např. pro správu navigace) zde není potřeba udržovat složitější stav ani pracovat s více variantami logiky.
 
-Tooltipy mají pouze jeden úkol - správně se vykreslit po načtení stránky. 
+Tooltipy mají pouze dva úkoly - správně se vykreslit po načtení stránky a umístit se tak, aby se vešly na obrazovku. 
 
 Proto je jednodušší a přehlednější použít prostý funkcionální zápis.
 
@@ -66,7 +70,7 @@ el.style.transition = "opacity 0.3s ease";
 ```
 například změnou el.style.transition z ___opacity 0.3s ease___ na ___opacity 0.5s linear___.
 
-Po najetí kurzorem na dané slovo se tooltip zobrazí a po odjetí kurzoru zmizí. Veškeré přechody a animace jsou řízeny kaskádovými styly, script pouze inicializuje tooltipy a zabraňuje vizuálním problémům při načtení.
+Po najetí kurzorem na dané slovo se tooltip zobrazí a po odjetí kurzoru zmizí. Veškeré přechody a animace jsou řízeny kaskádovými styly, script pouze inicializuje, umisťuje a zabraňuje vizuálním problémům při načtení.
 
 V CSS zůstává nastavení animace jako fallback pro případ, kdyby JS nebyl povolen.
 
@@ -82,6 +86,8 @@ Pokud je potřeba rozšířit funkcionalitu, lze to udělat pouze úpravou kask�
 ## Bezpečnostní poznámky:
 Script kontroluje, zda existují nějaké tooltipy (`if (!tooltipTexts.length) return;`), takže se nespustí zbytečně a nezatěžuje prohlížeč.
 
+Také chrání před dvojí inicializací, takže se posluchače událostí nepřidají podruhé.
+
 Kvůli DOMContentLoaded listeneru a použití requestAnimationFrame se tooltipy inicializují až po vykreslení DOM a CSS, čímž se zabrání jejich problikávání. Interní proměnné zůstavají uzavřené a nekolidují s ostantími scripty na stránce.
 
 ## Příklad HTML:
@@ -96,6 +102,6 @@ __Autor:__ Michaela Gažová
 
 __Reviewer (documentation & JSDoc):__ Daniel Friedl
 
-__Verze:__ 2.2.1
+__Verze:__ 3.0.0
 
-__Datum:__ 2026-04-05
+__Datum:__ 2026-11-22

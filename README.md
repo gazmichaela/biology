@@ -37,8 +37,7 @@ Internet Explorer není podporován.
 - /images/ - png a webp soubory 
 - /js/
 - /pdf/
-- /pwa/ - service-worker
-- soubory HTML a manifest.json (pro PWA)
+- soubory HTML a service-worker s manifest.json (pro PWA)
   
 ## Funkce
 Mezi hlavní funkce na webu patří:

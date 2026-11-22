@@ -275,6 +275,23 @@ article {
     font-weight: 600;
 }
 
+/* Text viditelný pouze pro čtečky obrazovky */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.breadcrumb li:last-child span {
+    font-weight: bold;
+}
+
 section {
     margin-left: 60px;
     margin-right: 60px;
@@ -695,7 +712,6 @@ table.table-center td {
     cursor: help;
     text-decoration: none;
     border-bottom: 2px dotted;
-    white-space: nowrap;
     hyphens: none;
 }
 
@@ -705,15 +721,16 @@ table.table-center td {
     text-align: center;
     padding: 5px 12px;
     border-radius: 5px;
-    position: absolute;
+    position: absolute; /* Poloha se počítá v JS */
     z-index: 1;
-    bottom: 100%;
-    left: 50%;
-    transform: translateX(-50%);
+    top: 0;
+    left: 0;
+    width: max-content;
+    max-width: calc(100vw - 40px);
     opacity: 0;
     transition: opacity 0.3s 0.6s ease; /* Fallback, řešeno v JS */
     font-size: 0.8em;
-    white-space: nowrap;
+    white-space: normal;
     pointer-events: none;
     text-decoration: none;
     font-weight: 500;

@@ -4,7 +4,6 @@
   "description": "Studium komplexních biologických systémů a jejich interakcí",
   "start_url": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
   "theme_color": "#3f7093",
   "background_color": "#3f7093",
   "lang": "cs",
@@ -17,81 +16,36 @@
       "purpose": "any"
     },
     {
-      "src": "favicon/web-logo-180x180-apple-touch.png",
-      "sizes": "180x180",
-      "type": "image/png"
-    },
-    {
-      "src": "favicon/web-logo-120x120-apple-touch.png",
-      "sizes": "120x120",
-      "type": "image/png"
-    },
-    {
-      "src": "favicon/web-logo-32x32.png",
-      "sizes": "32x32",
-      "type": "image/png"
+      "src": "favicon/web-logo-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
   ],
   "categories": ["education", "reference"],
   "shortcuts": [
     {
-      "name": "Základy systémového myšlení",
-      "short_name": "Systémy",
-      "url": "system.html",
-      "icons": [{"src": "favicon/web-logo-192x192.png", "sizes": "192x192"}]
-    },
-    {
-      "name": "Úvod do systémů",
+      "name": "Úvod",
       "short_name": "Úvod",
-      "url": "system-introduction.html",
+      "url": "introduction.html",
       "icons": [{"src": "favicon/web-logo-192x192.png", "sizes": "192x192"}]
     },
     {
-      "name": "Systémový přístup",
-      "short_name": "Přístup",
-      "url": "system-approach.html",
-      "icons": [{"src": "favicon/web-logo-192x192.png", "sizes": "192x192"}]
-    },
-    {
-      "name": "Systémové myšlení",
-      "short_name": "Myšlení",
-      "url": "system-thinking.html",
-      "icons": [{"src": "favicon/web-logo-192x192.png", "sizes": "192x192"}]
-    },
-    {
-      "name": "Teorie systémů",
-      "short_name": "Teorie",
-      "url": "system-theory.html",
-      "icons": [{"src": "favicon/web-logo-192x192.png", "sizes": "192x192"}]
-    },
-    {
-      "name": "Základy živých soustav",
-      "short_name": "Život",
-      "url": "life.html",
-      "icons": [{"src": "favicon/web-logo-192x192.png", "sizes": "192x192"}]
-    },
-    {
-      "name": "Vlastnosti živých soustav",
-      "short_name": "Vlastnosti",
-      "url": "life-properties.html",
-      "icons": [{"src": "favicon/web-logo-192x192.png", "sizes": "192x192"}]
-    },
-    {
-      "name": "Vznik života na Zemi",
-      "short_name": "Vznik",
-      "url": "life-origin.html",
-      "icons": [{"src": "favicon/web-logo-192x192.png", "sizes": "192x192"}]
-    },
-    {
-      "name": "Buněčné a nebuněčné organismy",
-      "short_name": "Buňka",
-      "url": "cell.html",
+      "name": "Základy principy",
+      "short_name": "Principy",
+      "url": "basic-principles.html",
       "icons": [{"src": "favicon/web-logo-192x192.png", "sizes": "192x192"}]
     },
     {
       "name": "Člověk",
       "short_name": "Člověk",
       "url": "human.html",
+      "icons": [{"src": "favicon/web-logo-192x192.png", "sizes": "192x192"}]
+    },
+    {
+      "name": "Životní prostředí",
+      "short_name": "Prostředí",
+      "url": "environment.html",
       "icons": [{"src": "favicon/web-logo-192x192.png", "sizes": "192x192"}]
     }
   ]

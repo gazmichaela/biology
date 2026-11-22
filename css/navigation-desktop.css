@@ -12,6 +12,9 @@ OBSAH:
     - obecně
     - pro elementy "a"
     - aktivní položky
+ 
+ 3. Tablety (dotykové ovládání)
+    - velikost šipky   
 */
 
 
@@ -113,7 +116,7 @@ header .nav-desktop .nav-home a:hover img {
 .sub-dropdown-toggle {
     margin-left: 8px;
     margin-right: -3px;
-    font-size: 16px;
+    font-size: 18.5px;
     cursor: pointer;
     color: #025227;
     position: relative;
@@ -298,3 +301,19 @@ body:not(.using-mouse) .dropdown-toggle-third:focus .arrow,
     transition: background-color 0.5s ease, color 0.5s ease;
 }
 
+
+/* ==== 3. TABLETY (DOTYKOVÉ OVLÁDÁNÍ) ==== */
+@media (any-pointer: coarse) and (min-width: 941px) {
+    .sub-dropdown-toggle {
+        --sub-arrow-scale: 1.15;
+        transform: scale(var(--sub-arrow-scale));
+    }
+
+    /* Aktivní oblast se zvětšením šipky skoro nemění, proto se odsazení vydělí stejným číslem */
+    .sub-dropdown-toggle::before {
+        top: calc(-19.5px / var(--sub-arrow-scale));
+        right: calc(-14px / var(--sub-arrow-scale));
+        bottom: calc(-19.5px / var(--sub-arrow-scale));
+        left: calc(-7.8px / var(--sub-arrow-scale));
+    }
+}

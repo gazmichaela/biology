@@ -46,7 +46,7 @@
                 <a href="index.html" tabindex="-1" aria-hidden="true">
                     <picture>
                         <source srcset="images/webp/logo.webp" type="image/webp">
-                        <img src="images/png/logo.png" alt="Systémová biologie" class="logo" aria-hidden="true">
+                        <img src="images/png/logo.png" width="1168" height="197" alt="Systémová biologie" class="logo" aria-hidden="true">
                     </picture>
                 </a>
             </div>
@@ -189,7 +189,7 @@
         <nav aria-label="Drobečková navigace">
             <ol class="breadcrumb">
                 <li><a href="index.html">Domů</a></li>
-                <li><span aria-current="page" aria-label="aktuální stránka, Zásady používání cookies">Zásady používání cookies</span></li>
+                <li><span tabindex="0">Zásady používání cookies<span class="sr-only">(aktuální stránka)</span></li>
             </ol>
         </nav>
         <section>
@@ -235,7 +235,7 @@
             <h2>Kontakt</h2>
             <p>Pokud máte jakékoliv dotazy ohledně používání cookies, můžete nás kontaktovat na e-mailu: <strong><a href="mailto:gazova.michaela@purkynka.cz"
                 style="color: inherit;" title="Napsat email">gazova.michaela@purkynka.cz</a> </strong> | <strong><a href="mailto:friedl.daniel@purkynka.cz" style="color: inherit;" title="Napsat email">friedl.daniel@purkynka.cz</a></strong></p>
-            <p>Tento dokument byl naposledy aktualizován <strong>26. 8. 2025</strong>.</p>
+            <p style="text-align: left;">Tento dokument byl naposledy aktualizován <strong>26.&nbsp;8.&nbsp;2025</strong>.</p>
             <div class="zarazka"></div>
         </section>
     </article>
@@ -251,7 +251,7 @@
         <a href="https://www.purkynka.cz/" target="_blank" rel="noopener noreferrer" title="Přejít na stránky Purkyňky" class="logo-container">
             <picture>
                 <source srcset="images/webp/logo-purkynka.webp" type="image/webp">
-                <img src="images/png/logo-purkynka.png" alt="Purkyňka">
+                <img src="images/png/logo-purkynka.png" width="1047" height="200" alt="Purkyňka">
             </picture>
         </a>
     </footer>
@@ -267,12 +267,42 @@
     <!-- Tlačítko tmavého režimu -->
     <button class="dark-mode-toggle" id="darkModeToggle" title="Přepnout tmavý/světlý režim"></button>
 
+    <!-- Skrytá oblast pro čtečky obrazovky (otevření/zavření mobilního menu) -->
+    <div id="menuAnnouncer" role="status" aria-live="assertive" aria-atomic="true"></div>
+
     <!-- Service Worker registrace -->
-    <script>
+    <    <script>
         if ('serviceWorker' in navigator) {
         window.addEventListener('load', function() {
             navigator.serviceWorker.register('./service-worker.js')
-            .then(function(registration) {})
+            .then(function() {
+                return navigator.serviceWorker.ready;
+            })
+            .then(function(registration) {
+                if (navigator.connection && navigator.connection.saveData) return;
+
+                var waits = Array.prototype.map.call(document.images, function(img) {
+                    if (img.complete) return Promise.resolve();
+                    img.loading = 'eager';
+                    return new Promise(function(resolve) {
+                        img.addEventListener('load', resolve, { once: true });
+                        img.addEventListener('error', resolve, { once: true });
+                    });
+                });
+
+                return Promise.all(waits).then(function() {
+                    var urls = [];
+                    Array.prototype.forEach.call(document.images, function(img) {
+                        var u = img.currentSrc || img.src;
+                        if (u && u.indexOf('data:') !== 0 && urls.indexOf(u) === -1) {
+                            urls.push(u);
+                        }
+                    });
+                    if (registration.active) {
+                        registration.active.postMessage({ type: 'PRECACHE_IMAGES', urls: urls });
+                    }
+                });
+            })
             .catch(function(registrationError) {});
         });
         }

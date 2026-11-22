@@ -10,7 +10,7 @@ Hlavní třída `StickyHeader` kontroluje pozici scrollu a podle směru pohybu r
 
 Součástí je i správa dropdownů ve sticky verzi, kterou zajišťuje třída `StickyDropdownManager`. Ta má vlastní logiku, takže dropdowny fungují stejně jako v normálním headeru (hover, kliknutí i klávesnice).
 
-Navíc se ukládá pozice scrollu při obnovení stránky za pomocí třídy `ScrollStateManager`, aby se uživatel vrátil na stejné místo.
+Navíc se ukládá pozice scrollu při obnovení stránky za pomocí třídy `ScrollStateManager`, aby se uživatel vrátil na stejné místo. Pokud je prohlížeč offline a uživatel stránkou posunul sám ještě před dokončením načtení, uložená pozice se neobnoví.
 
 ## Požadavky a kompatibilita:
 - JavaScript ES6+
@@ -37,6 +37,8 @@ Script očekává určitou strukturu:
 - Volitelně subdropdown (`.sub-dropdown-toggle`, `.sub-dropdown-content`)
 
 - Mobilní navigaci (`.burger-menu`, `#mobileNav`, `#menuOverlay`)
+
+- Logo (`img.logo`) v `<header>` s atributy `width` a `height` (rozměry souboru v pixelech), aby sticky header znal velikost loga před načtením obrázku
 
 ## Proč OOP?
 Některé mé scripty jsou napsané jen jako funkce.
@@ -130,6 +132,7 @@ window.StickyDropdownManager;
 Script také počítá s tím, že následující globální proměnné nastavuje jiný script:
 
 ```javascript
+window.DropdownManager;
 window.tabNavigationActive;
 window.openMenu;
 window.closeMenu;
@@ -168,6 +171,8 @@ Sticky header reaguje na směr scrollu:
 
 - po překročení určité vzdálenosti od vrchu stránky se přidá třída `.scrolled`.
 
+- po obnovení stránky (refresh) se sticky header zobrazuje i při scrollování dolů jen tehdy, když existuje uložená pozice, na kterou se stránka vrací
+
 ___Klávesnicová navigace:___
 
 Dropdowny podporují ovládání klávesnicí:
@@ -194,6 +199,6 @@ __Autor:__ Michaela Gažová
 
 __Reviewer (documentation & JSDoc):__ Daniel Friedl
 
-__Verze:__ 3.1.1
+__Verze:__ 3.2.0
 
-__Datum:__ 2026-05-18
+__Datum:__ 2026-10-18

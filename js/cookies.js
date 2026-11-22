@@ -6,9 +6,9 @@
  *
  * @fileoverview Automatický systém správy cookie notifikací s cross-tab synchronizací
  * @author Michaela Gažová
- * @version 3.2.2
+ * @version 3.2.4
  * @since 2025-05-10
- * @updated 2026-05-08
+ * @updated 2026-10-20
  * @license MIT
  */
 
@@ -42,7 +42,8 @@
         lastSyncValue: null,
         isFirefox: this._isFirefox(),
         isChrome: this._isChrome(),
-        privateModeDetected: false,
+        // undefined znamená, že detekce ještě neproběhla
+        privateModeDetected: undefined,
       };
 
       this.handleAcceptClick = this._onAcceptClick.bind(this);
@@ -90,6 +91,7 @@
     _getDomain() {
       const hostname = window.location.hostname;
       const parts = hostname.split(".");
+      // Cookie platí i pro subdomény, proto se bere jen doména druhé úrovně
       if (parts.length > 2) {
         return "." + parts.slice(-2).join(".");
       }
@@ -101,6 +103,7 @@
     }
 
     _isChrome() {
+      // Edge má v user agentu "Chrome" i "Edg", proto samotné "chrome" nestačí
       return (
         navigator.userAgent.toLowerCase().includes("chrome") &&
         !navigator.userAgent.toLowerCase().includes("edg")
@@ -111,95 +114,24 @@
       if (this.state.privateModeDetected !== undefined) {
         return this.state.privateModeDetected;
       }
+      // Detekce přes kvótu, WebRTC nebo souborový systém je nespolehlivá, testuje se jen to, jestli jde zapisovat do úložiště
       try {
         localStorage.setItem("__test__", "1");
         const testValue = localStorage.getItem("__test__");
         localStorage.removeItem("__test__");
-        if (!testValue) {
-          this.state.privateModeDetected = true;
-          return true;
-        }
-        if (this.state.isChrome) {
-          // Chrome v anonymním režimu má limit uložiště
-          if (!window.indexedDB) {
-            this.state.privateModeDetected = true;
-            return true;
-          }
-          if ("storage" in navigator && "estimate" in navigator.storage) {
-            navigator.storage
-              .estimate()
-              .then((estimate) => {
-                if (estimate.quota < 50 * 1024 * 1024) {
-                  this.state.privateModeDetected = true;
-                }
-              })
-              .catch(() => {
-                this.state.privateModeDetected = true;
-              });
-          }
-          if (window.RTCPeerConnection) {
-            try {
-              const pc = new RTCPeerConnection({
-                iceServers: [{ urls: "stun:stun.1.google.com:19302" }],
-              });
-              pc.createDataChannel("test");
-              pc.close();
-            } catch (e) {
-              if (
-                e.name === "NotSupportedError" ||
-                e.name === "NotAllowedError"
-              ) {
-                this.state.privateModeDetected = true;
-                return true;
-              }
-            }
-          }
-          if (window.webkitRequestFileSystem) {
-            window.webkitRequestFileSystem(
-              window.TEMPORARY,
-              1,
-              () => {
-                if (this.state.privateModeDetected === undefined) {
-                  this.state.privateModeDetected = false;
-                }
-              },
-              () => {
-                this.state.privateModeDetected = true;
-              },
-            );
-          }
-        }
         sessionStorage.setItem("__sessiontest__", "1");
         const sessionValue = sessionStorage.getItem("__sessiontest__");
         sessionStorage.removeItem("__sessiontest__");
-        if (!sessionValue) {
-          this.state.privateModeDetected = true;
-          return true;
-        }
-        // Safari má vlastní způsob detekce anonymního režimu
-        if (
-          navigator.userAgent.includes("Safari") &&
-          !navigator.userAgent.includes("Chrome")
-        ) {
-          try {
-            window.openDatabase(null, null, null, null);
-          } catch (e) {
-            this.state.privateModeDetected = true;
-            return true;
-          }
-        }
-        if (this.state.privateModeDetected === undefined) {
-          this.state.privateModeDetected = false;
-        }
-        return this.state.privateModeDetected;
+        this.state.privateModeDetected = !testValue || !sessionValue;
       } catch (e) {
         this.state.privateModeDetected = true;
-        return true;
       }
+      return this.state.privateModeDetected;
     }
 
     _storageOp(op, val) {
       if (this._isPrivateMode()) return false;
+      // Časové razítko v syncKey slouží k tomu, aby ostatní karty poznaly změnu
       const ts = Date.now().toString();
       const { storageKey, syncKey, domain, forceCookies } = this.config;
       // Firefox preferuje cookies kvůli localStorage bugům v anonymním režimu
@@ -217,6 +149,7 @@
             ];
       let success = false,
         result = false;
+      // Souhlas ukládáme do všech úložišť, protože prohlížeč může zápis do některého tiše odmítnout
       for (const getStorage of storages) {
         try {
           const storage = getStorage();
@@ -231,17 +164,11 @@
             storage.setItem(storageKey, "true");
             storage.setItem(syncKey, ts);
             success = true;
-            if (this.state.isFirefox)
-              setTimeout(() => this._triggerSyncEvent(ts), 10);
-            break;
           }
           if (op === "remove") {
             storage.removeItem(storageKey);
             storage.setItem(syncKey, ts);
             success = true;
-            if (this.state.isFirefox)
-              setTimeout(() => this._triggerSyncEvent(ts), 10);
-            break;
           }
         } catch (error) {
           console.error(`Storage error: ${error.message}`);
@@ -250,6 +177,8 @@
       if (op === "get") return result;
       if (success) {
         this.state.lastSyncValue = ts;
+        if (this.state.isFirefox)
+          setTimeout(() => this._triggerSyncEvent(ts), 10);
         this._broadcastChange(op, ts);
       }
       return success;
@@ -320,6 +249,8 @@
           });
           channel.close();
         }
+
+        // Prohlížeč storage event v kartě, která změnu provedla, nespouští, proto ho vyvoláme ručně
         const storageEvent = new StorageEvent("storage", {
           key: this.config.storageKey,
           newValue: operation === "set" ? "true" : null,
@@ -347,6 +278,7 @@
     }
 
     _shouldShowNotice() {
+      // Bez localStorage se souhlas pamatuje jen v sessionStorage, tedy do zavření karty
       if (this._isPrivateMode()) {
         try {
           return !sessionStorage.getItem(this.config.storageKey);
@@ -386,6 +318,7 @@
     }
 
     _checkPrivateMode() {
+      // Detekci opakujeme, úložiště se může změnit za běhu
       this.state.privateModeDetected = undefined;
       const currentPrivateMode = this._isPrivateMode();
       const { lastPrivateMode } = this.state;
@@ -481,6 +414,7 @@
       if (acceptButton) {
         acceptButton.addEventListener("click", this.handleAcceptClick);
       }
+      // Fallback na storage events pro starší prohlížeče
       window.addEventListener("storage", this.handleStorageEvent);
       window.addEventListener("cookieManagerSync", (event) => {
         if (event.detail.key === this.config.storageKey) {
@@ -504,7 +438,7 @@
           }
         });
       }
-      // Fallback na storage events pro starší prohlížeče
+      // Při návratu do karty stav zkontrolujeme znovu, mohl se změnit jinde
       window.addEventListener("focus", this.handleWindowFocus);
       const focusHandler = () => {
         if (!document.hidden) this.handleWindowFocus();

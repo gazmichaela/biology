@@ -26,7 +26,20 @@
     document.body.dataset.mouseKeyboardTracking = "true";
 
     // Přidání třídy "using-mouse" pro řízení viditelnosti focus-outline v CSS
-    document.addEventListener("mousedown", () => {
+        document.addEventListener("mousedown", (e) => {
+      const aktivni = document.activeElement;
+      const label = e.target.closest ? e.target.closest("label") : null;
+      const cil = label && label.control ? label.control : e.target;
+
+      if (
+        aktivni &&
+        aktivni !== document.body &&
+        cil === aktivni &&
+        !document.body.classList.contains("using-mouse")
+      ) {
+        return;
+      }
+
       document.body.classList.add("using-mouse");
     });
 

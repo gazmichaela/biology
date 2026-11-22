@@ -6,9 +6,9 @@
  *
  * @fileoverview Automatický systém správy tmavého režimu s dynamickým controllerem
  * @author Michaela Gažová
- * @version 2.1.9
+ * @version 2.1.11
  * @since 2025-05-28
- * @updated 2026-06-25
+ * @updated 2026-10-18
  * @license MIT
  */
 
@@ -39,8 +39,12 @@
     _detectBrowser() {
       const ua = navigator.userAgent.toLowerCase();
       if (ua.includes("firefox")) return "firefox";
-      if (ua.includes("chrome") || ua.includes("safari") || ua.includes("edge"))
-        return "chromium";
+      if (
+        ua.includes("safari") &&
+        !ua.includes("chrome") &&
+        !ua.includes("chromium")
+      )
+        return "safari";
       return "chromium";
     }
 
@@ -581,6 +585,11 @@
       will-change: transform, opacity;
       transform: translateZ(0);
     }
+
+      html.printing,
+      html.printing * {
+        transition: none !important;
+      }
       `;
     }
 
@@ -602,6 +611,28 @@
       if (this.isPrivate) return;
       this._storage.set(key, value);
     }
+
+    // Přepne web podle nastavení prohlížeče, ale jen pokud uživatel nevybral režim ručně
+    _syncWithSystem() {
+      if (!this.isUsingSystemPreference || !window.matchMedia) return;
+
+      const prefersDark = window.matchMedia(
+        "(prefers-color-scheme: dark)",
+      ).matches;
+      const isApplied =
+        document.documentElement.classList.contains("dark-mode");
+      if (prefersDark === this.isDarkMode && prefersDark === isApplied) return;
+
+      this.isDarkMode = prefersDark;
+      this._applyMode(prefersDark);
+      this._updateIcon();
+      if (this._toggleBtn) {
+        this._toggleBtn.title = prefersDark
+          ? "Přepnout na světlý režim"
+          : "Přepnout na tmavý režim";
+      }
+    }
+
     _resetSystemPref() {
       this._storage.remove("darkMode");
       this.isUsingSystemPreference = true;
@@ -772,7 +803,6 @@
             this._toggleBtn.style.display = "flex";
             this._toggleBtn.classList.remove("hidden");
             resetBtn.textContent = "Preferovat světlý/tmavý režim prohlížeče";
-            this.isUsingSystemPreference = false;
             this._savePref("darkModeToggleVisible", "true");
           } else {
             this._resetSystemPref();
@@ -846,15 +876,42 @@
         } catch (e) {}
       }
       if (window.matchMedia) {
-        window
-          .matchMedia("(prefers-color-scheme: dark)")
-          .addEventListener("change", (e) => {
-            if (this.isUsingSystemPreference) {
-              this.isDarkMode = e.matches;
-              this._applyMode(e.matches);
-              this._updateIcon();
-            }
-          });
+        // Odkaz na MediaQueryList držíme, aby ho prohlížeč nesmazal a změna režimu se vždy zachytila
+        this._systemQuery = window.matchMedia("(prefers-color-scheme: dark)");
+        const onSystemChange = () => this._syncWithSystem();
+
+        if (this._systemQuery.addEventListener) {
+          this._systemQuery.addEventListener("change", onSystemChange);
+        } else {
+          // Pro Safari starší než 14
+          this._systemQuery.addListener(onSystemChange);
+        }
+      }
+
+      // Když se režim změní na pozadí nebo se stránka obnoví z bfcache, událost change se nespustí, proto stav kontrolujeme znovu
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) this._syncWithSystem();
+      });
+      window.addEventListener("focus", () => this._syncWithSystem());
+      window.addEventListener("pageshow", () => this._syncWithSystem());
+
+      // Vypnutí transitions při tisku, aby stránka neproblikávala
+      window.addEventListener("beforeprint", () => {
+        document.documentElement.classList.add("printing");
+      });
+      window.addEventListener("afterprint", () => {
+        setTimeout(() => {
+          document.documentElement.classList.remove("printing");
+        }, 150);
+      });
+
+      // Záloha pro prohlížeče, ve kterých se beforeprint spustí později
+      if (window.matchMedia) {
+        window.matchMedia("print").addEventListener("change", (e) => {
+          if (e.matches) {
+            document.documentElement.classList.add("printing");
+          }
+        });
       }
     }
 
@@ -864,6 +921,7 @@
         isPrivateMode: this.isPrivate,
         isDarkMode: this.isDarkMode,
         isChromium: this.browserType === "chromium",
+        isSafari: this.browserType === "safari",
         isFirefox: this.browserType === "firefox",
         toggleVisible: this.isToggleVisible,
         usingSystemPreference: this.isUsingSystemPreference,

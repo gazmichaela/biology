@@ -98,13 +98,14 @@ Metody třídy __InfoBoxManager__:
 
 - openElement(element) - otevře konkrétní info-box
 
-- closeElement(element) - zavře konkrétní info-boxi
+- _closeElement(element) - zavře konkrétní info-boxi
+
 - closeAll() - zavře všechny otevřené boxy najednou
 
 - toggleElement()element - přepne konkrétní info-box mezi otevřeným a zavřeným stavem
 
 ## Bezpečnostní poznámky:
-Script kontroluje, zda prvek existuje (`if (!el) return`) a zabrání chybám při nepřítomnosti HTML elementu.
+Script kontroluje, zda prvek existuje (např. `if (!el) return`) a zabrání chybám při nepřítomnosti HTML elementu.
 
 Kliky na odkazy uvnitř se správně izolují, aby se box nezavíral.
 

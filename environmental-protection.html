@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="css/navigation-mobile.css">
     <link rel="stylesheet" href="css/sticky-header.css">
     <link rel="stylesheet" href="css/pdf.css">
-    <link rel="stylesheet" href="css/questions.css">
+    <link rel="stylesheet" href="css/quiz.css">
     <link rel="stylesheet" href="css/responsiveness.css">
     <link rel="stylesheet" href="css/focus-outline.css">
     <script src="js/dropdowns.js" defer></script>
@@ -23,7 +23,7 @@
     <script src="js/cookies.js" defer></script>
     <script src="js/dark-mode.js" defer></script>
     <script src="js/pdf.js" defer></script>
-    <script src="js/questions.js" defer></script>
+    <script src="js/quiz.js" defer></script>
     <script src="js/img-zoom.js" defer></script>
     <script src="js/source.js" defer></script>
     <script src="js/sticky-header.js" defer></script>
@@ -54,7 +54,7 @@
                 <a href="index.html" tabindex="-1" aria-hidden="true">
                     <picture>
                         <source srcset="images/webp/logo.webp" type="image/webp">
-                        <img src="images/png/logo.png" alt="Systémová biologie" class="logo" aria-hidden="true">
+                        <img src="images/png/logo.png" width="1168" height="197" alt="Systémová biologie" class="logo" aria-hidden="true">
                     </picture>
                 </a>
             </div>
@@ -198,7 +198,7 @@
             <ol class="breadcrumb">
                 <li><a href="index.html">Domů</a></li>
                 <li><a href="environment.html">Životní prostředí</a></li>
-                <li><span aria-current="page" aria-label="aktuální stránka, Ochrana přírody">Ochrana přírody</span></li>
+                <li><span tabindex="0">Ochrana přírody<span class="sr-only">(aktuální stránka)</span></li>
             </ol>
         </nav>
         <section>
@@ -206,7 +206,7 @@
                 <div class="img-wrapper img-right-top no-print">
                     <picture>
                         <source srcset="images/webp/ochrana-ai.webp" type="image/webp" data-src="images/webp/ochrana-ai.webp">
-                        <img src="images/png/ochrana-ai.png" data-src="images/png/ochrana-ai.png" alt="Ilustrační obrázek, kdy ruka drží sazenici s hlínou v přírodě.">
+                        <img src="images/png/ochrana-ai.png" data-src="images/png/ochrana-ai.png" width="640" height="640" alt="Ilustrační obrázek, kdy ruka drží sazenici s hlínou v přírodě.">
                     </picture> 
                     <div class="info-box" aria-hidden="true">
                         <div class="icon-circle">i</div>
@@ -269,7 +269,7 @@
                                 <source srcset="images/webp/radiace.webp" type="image/webp" data-src="images/webp/radiace.png"
                                     data-source="Vlastní dílo. Porovnání dávek radioaktivního záření v různých situacích. Ⓒ Daniel Friedl, 2026. CC BY-NC-SA 4.0. Zdroj dat: Wikipedia">
                                 <img src="images/png/radiace.png" data-src="images/png/radiace.png" loading="lazy" class="zoomable"
-                                    alt="Infografika s barevnými bublinami porovnává dávky ionizujícího záření u různých situací, například při cestování letadlem, CT mozku, rentgenu hrudníku či snězení jednoho banánu." data-source="Vlastní dílo. Porovnání dávek radioaktivního záření v různých situacích. Ⓒ Daniel Friedl, 2026. CC BY-NC-SA 4.0. Zdroj dat: Wikipedia">
+                                    width="2800" height="2800" alt="Infografika s barevnými bublinami porovnává dávky ionizujícího záření u různých situací, například při cestování letadlem, CT mozku, rentgenu hrudníku či snězení jednoho banánu." data-source="Vlastní dílo. Porovnání dávek radioaktivního záření v různých situacích. Ⓒ Daniel Friedl, 2026. CC BY-NC-SA 4.0. Zdroj dat: Wikipedia">
                             </picture>
                             <div class="info-box" aria-hidden="true" title="Zdroj dat: Wikipedia">
                                 <div class="icon-circle">i</div>
@@ -499,7 +499,7 @@
             <div class="img-wrapper img-right no-print">
                 <picture>
                     <source srcset="images/webp/krajina-ai.webp" type="image/webp" data-src="images/webp/krajina-ai.webp">
-                    <img src="images/png/krajina-ai.png" data-src="images/png/krajina-ai.png" alt="Ilustrační obrázek krajiny s horami, lesem, řekou a zvířaty">
+                    <img src="images/png/krajina-ai.png" data-src="images/png/krajina-ai.png" loading="lazy" width="954" height="954" alt="Ilustrační obrázek krajiny s horami, lesem, řekou a zvířaty">
                 </picture> 
                 <div class="info-box" aria-hidden="true">
                     <div class="icon-circle">i</div>
@@ -563,17 +563,17 @@
             
         </section>
 
-        <section>
+        <!--<section>
             <div class="h1 no-print" id="questions-heading">
                 <h1 id="Environmental-protection__otazky">Otázky k zamyšlení</h1><a href="#Environmental-protection__krajiny" aria-label="Přejít na nadpis Otázky k zamyšlení"><span aria-hidden="true">#</span></a>
-            </div>
+            </div>-->
 
             <!-- Tlačítko pro zobrazení/skrytí otázek -->
-            <button aria-label="Tlačítko pro zobrazení otázek" id="toggle-questions-btn"
-            title="Otázky k tématu, na kterých si můžete vyzkoušet, zda tématu rozumíte, případně se můžete dozvědět něco nového.">Zobrazit otázky</button>
+            <!--<button aria-label="Tlačítko pro zobrazení otázek" id="toggle-questions-btn"
+            title="Otázky k tématu, na kterých si můžete vyzkoušet, zda tématu rozumíte, případně se můžete dozvědět něco nového.">Zobrazit otázky</button>-->
 
             <!-- Kontejner pro otázky -->
-            <div id="faq-container" class="hidden">
+            <!--<div id="faq-container" class="hidden">
                 <div class="faq-item">
                     <div class="question" role="button" tabindex="0" title="Kliknutím lze zobrazit/skrýt odpověď na tuto otázku.">Které okolnosti v minulosti zpomalovaly růst lidské populace? </div>
                     <div class="answer">Růst lidské populace v minulosti omezovaly především epidemie, hladomory, války a vysoká úmrtnost. Významnou roli hrála také nízká úroveň hygieny a zdravotní péče. Teprve rozvoj zemědělství,
@@ -612,6 +612,164 @@
 
                 <small><em>Poznámka: Jednotlivé odpovědi lze zobrazit po kliknutí na danou otázku.</em></small>
             </div>
+        </section>-->
+        <!--<section class="worksheet">
+            <div class="no-print">
+                <div class="h1">
+                    <h1 id="Environmental-protection__pracovni-list">Pracovní list</h1><a href="#Environmental-protection__pracovni-list" aria-label="Přejít na nadpis Pracovní list"><span aria-hidden="true">#</span></a>
+                </div>
+                <p>Pracovní list k tématu ochrana přírody.</p>
+                <a class="button-light no-print" id="showWorksheetBtn" data-pdf="pdf/environmental_protection_worksheet.pdf" aria-label="Otevřít zde pracovní list k tématu ochrana přírody">Otevřít zde (pdf)</a>-->
+                
+                <!-- Překryvná vrstva pro PDF -->
+                <!--<div class="pdf-overlay no-print" id="worksheetOverlay">
+                    <div class="pdf-viewer-container">
+                        <div class="pdf-close-button" id="worksheetCloseBtn">&times;</div>
+                        <iframe class="pdf-iframe" id="worksheetFrame"></iframe>
+                    </div>
+                </div>
+                <br>
+                <a href="pdf/environmental_protection_worksheet.pdf" target="_blank" rel="noopener noreferrer" class="button no-print" aria-label="Otevřít na nové kartě pracovní list k tématu ochrana přírody">Otevřít na nové kartě (pdf) &#8599;</a>
+            </div>
+        </section>-->
+
+        <section class="quiz">
+
+            <div class="h1 no-print" id="quiz-heading">
+                <h1 id="Environmental-protection__kviz">Vyzkoušejte si kvíz a ověřte si své znalosti</h1><a href="#Environmental-protection__kviz" aria-label="Přejít na nadpis Vyzkoušejte si kvíz a ověřte si své znalosti"><span aria-hidden="true">#</span></a>
+            </div>
+
+            <!-- Tlačítko pro zobrazení/skrytí kvízu -->
+            <button type="button" class="quiz-btn quiz-toggle no-print" id="quiz-toggle-btn" aria-label="Tlačítko pro zobrazení kvízu"
+                aria-expanded="false" aria-controls="quiz-container"
+                title="Kvíz, na kterém si můžete vyzkoušet, zda tématu rozumíte, případně se můžete dozvědět něco nového.">Zobrazit kvíz</button>
+
+            <!-- Kontejner kvízu -->
+            <div id="quiz-container" hidden>
+                <span id="quiz-round-label" class="quiz-round-label"></span>
+
+                <div class="quiz-progress-row">
+                    <span id="quiz-progress-label"></span>
+                    <span id="quiz-score-label"></span>
+                </div>
+                <div id="quiz-progress-track" class="quiz-progress-track" role="progressbar" aria-label="Postup kvízem"
+                    aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div id="quiz-progress-bar" class="quiz-progress-bar"></div>
+                </div>
+
+                <!-- Přechod mezi koly -->
+                <div id="quiz-transition" class="quiz-transition" hidden>
+                    <div id="quiz-transition-image" class="quiz-transition-image"></div>
+                    <h2 id="quiz-transition-title" tabindex="-1">x: Otázky k zamyšlení</h2>
+                    <p>x</p>
+                    <button type="button" class="quiz-btn" id="quiz-transition-btn">Pokračovat</button>
+                </div>
+
+                <!-- Otázky a odpovědi -->
+                <div id="quiz-body">
+                    <p id="quiz-question" class="quiz-question" tabindex="-1"></p>
+                    <p id="quiz-hint" class="quiz-hint" hidden>x</p>
+
+                    <div id="quiz-options" class="quiz-options" role="group" aria-labelledby="quiz-question" hidden></div>
+
+                    <p id="quiz-statement" class="quiz-statement" hidden></p>
+                    <div id="quiz-myth-buttons" class="quiz-myth-buttons" role="group" aria-labelledby="quiz-question quiz-statement" hidden>
+                        <button type="button" class="quiz-myth-btn" id="quiz-btn-true">PRAVDA</button>
+                        <button type="button" class="quiz-myth-btn" id="quiz-btn-false">LEŽ</button>
+                    </div>
+
+                    <!-- Živá oblast: čtečky automaticky přečtou výsledek odpovědi -->
+                    <div id="quiz-result" class="quiz-result" role="status" aria-live="polite">
+                        <p id="quiz-feedback" class="quiz-feedback"></p>
+                        <p id="quiz-explain" class="quiz-explain"></p>
+                    </div>
+
+                    <div class="quiz-next-row">
+                        <button type="button" class="quiz-btn" id="quiz-btn-next" hidden>Další otázka</button>
+                    </div>
+                </div>
+
+                <!-- Výsledek kvízu (vyplňuje skript) -->
+                <div id="quiz-summary" class="quiz-summary" hidden></div>
+
+                <small class="quiz-note"><em>Poznámka: Otázky se zobrazují v náhodném pořadí. Své znalosti si tak můžete kdykoliv otestovat znovu.</em></small>
+            </div>
+
+            <!-- Data kola 1 (výběr z možností) -->
+            <script id="quiz-questions-data" type="application/json">
+            [
+                {
+                    "q": "x",
+                    "options": [
+                        "x",
+                        "x",
+                        "x",
+                        "x"
+                    ],
+                    "correct": 0,
+                    "explain": "x"
+                },
+                {
+                    "q": "x",
+                    "options": [
+                        "x",
+                        "x",
+                        "x",
+                        "x"
+                    ],
+                    "correct": 0,
+                    "explain": "x"
+                },
+                {
+                    "q": "x",
+                    "options": [
+                        "x",
+                        "x",
+                        "x",
+                        "x"
+                    ],
+                    "correct": 0,
+                    "explain": "x"
+                },
+                {
+                    "q": "x",
+                    "options": [
+                        "x",
+                        "x",
+                        "x",
+                        "x"
+                    ],
+                    "correct": 0,
+                    "explain": "x"
+                }
+            ]
+            </script>
+
+            <!-- Data kola 2 (pravda, nebo lež) -->
+            <script id="quiz-myth-data" type="application/json">
+            [
+                {
+                    "statement": "x",
+                    "isTrue": false,
+                    "explain": "x"
+                },
+                {
+                    "statement": "x",
+                    "isTrue": false,
+                    "explain": "x"
+                },
+                {
+                    "statement": "x",
+                    "isTrue": false,
+                    "explain": "x"
+                },
+                {
+                    "statement": "x",
+                    "isTrue": false,
+                    "explain": "x"
+                }
+            ]
+            </script>
         </section>
 
         <section class="literature-section">
@@ -639,7 +797,7 @@
         <a href="https://www.purkynka.cz/" target="_blank" rel="noopener noreferrer" title="Přejít na stránky Purkyňky" class="logo-container">
             <picture>
                 <source srcset="images/webp/logo-purkynka.webp" type="image/webp">
-                <img src="images/png/logo-purkynka.png" alt="Purkyňka">
+                <img src="images/png/logo-purkynka.png" width="1047" height="200" alt="Purkyňka">
             </picture>
         </a>
     </footer>
@@ -655,12 +813,42 @@
     <!-- Tlačítko tmavého režimu -->
     <button class="dark-mode-toggle" id="darkModeToggle" title="Přepnout tmavý/světlý režim"></button>
 
+    <!-- Skrytá oblast pro čtečky obrazovky (otevření/zavření mobilního menu) -->
+    <div id="menuAnnouncer" role="status" aria-live="assertive" aria-atomic="true"></div>
+
     <!-- Service Worker registrace -->
-    <script>
+        <script>
         if ('serviceWorker' in navigator) {
         window.addEventListener('load', function() {
             navigator.serviceWorker.register('./service-worker.js')
-            .then(function(registration) {})
+            .then(function() {
+                return navigator.serviceWorker.ready;
+            })
+            .then(function(registration) {
+                if (navigator.connection && navigator.connection.saveData) return;
+
+                var waits = Array.prototype.map.call(document.images, function(img) {
+                    if (img.complete) return Promise.resolve();
+                    img.loading = 'eager';
+                    return new Promise(function(resolve) {
+                        img.addEventListener('load', resolve, { once: true });
+                        img.addEventListener('error', resolve, { once: true });
+                    });
+                });
+
+                return Promise.all(waits).then(function() {
+                    var urls = [];
+                    Array.prototype.forEach.call(document.images, function(img) {
+                        var u = img.currentSrc || img.src;
+                        if (u && u.indexOf('data:') !== 0 && urls.indexOf(u) === -1) {
+                            urls.push(u);
+                        }
+                    });
+                    if (registration.active) {
+                        registration.active.postMessage({ type: 'PRECACHE_IMAGES', urls: urls });
+                    }
+                });
+            })
             .catch(function(registrationError) {});
         });
         }

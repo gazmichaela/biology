@@ -14,6 +14,8 @@ Tento script spravuje tmavý režim webu. Detekuje systémové preference, uklá
 
 - umožňuje ruční přepínání pomocí tlačítka s ikonkou slunce a měsíce,
 
+- sleduje změnu režimu v prohlížeči nebo systému (včetně změny na pozadí a obnovení z bfcache) a web hned přepne, pokud uživatel režim nezvolil ručně,
+
 - detekuje typ prohlížeče a podle něj nastavuje prioritní storage.
 
 Součástí je i podpora pro skrytí/zobrazení tlačítka pro změnu režimů a resetování na systémové preference, kdy se barevné schéma řídí podle nastavení systému.
@@ -38,7 +40,7 @@ Script očekává určitou strukturu:
 
 - Tlačítko pro reset systémových preferencí `id="resetSystemPreferences"`
 
-Pokud elementy neexistují, script je vytvoří automaticky.
+Tlačítko `darkModeToggle` script v případě potřeby vytvoří automaticky, tlačítko `resetSystemPreferences` musí být v HTML.
 
 ## Proč OOP? 
 Některé mé scripty jsou napsané jen jako funkce.
@@ -49,7 +51,7 @@ Tady ale dává smysl použít třídu `DarkModeManager` objektově orientované
 
 - Existuje zde mnoho logiky (detekce anonymního režimu, aplikace CSS, animace ikonky, ukládání do storage/cookies).
 
-- Metody jako `toggleMode()`, `resetSystemPref()`, `getState()` a `_applyMode()` umožňují přehlednou správu a modularitu.
+- Metody jako `_toggleMode()`, `_resetSystemPref()`, `getState()` a `_applyMode()` umožňují přehlednou správu a modularitu.
 
 Díky tomu jsou interní proměnné izolované, čímž se vyhneme globálním konfliktům.
 
@@ -97,34 +99,36 @@ například změněním hodnoty ___8px___ u border-radius na ___50%___.
 ## API Reference
 Metody třídy `DarkModeManager`:
 
-- getState() – vrátí objekt s aktuálním stavem dark-mode: zda je zapnut tmavý režim (isDarkMode), zda je aktivní anonymní režim (isPrivateMode), zda je viditelné tlačítko pro přepínání (toggleVisible), zda se používá systémová preference (usingSystemPreference) a typ prohlížeče (browserType).
+- getState() – vrátí objekt s aktuálním stavem dark-mode: zda je script inicializovaný (isInitialized), zda je zapnut tmavý režim (isDarkMode), zda je aktivní anonymní režim (isPrivateMode), zda je viditelné tlačítko pro přepínání (toggleVisible), zda se používá systémová preference (usingSystemPreference) a typ prohlížeče (isChromium, isSafari, isFirefox a config.browserType).
 
-- toggleMode() – přepne mezi tmavým a světlým režimem. Uloží volbu uživatele, aktualizuje CSS třídy.
+- _toggleMode() – přepne mezi tmavým a světlým režimem. Uloží volbu uživatele, aktualizuje CSS třídy.
 
-- applyMode(isDark) – aplikuje CSS třídy podle zvoleného režimu (true = tmavý, false = světlý).
+- _applyMode(isDark) – aplikuje CSS třídy podle zvoleného režimu (true = tmavý, false = světlý).
 
-- resetSystemPref() – odstraní uloženou uživatelskou volbu a obnoví systémovou preferenci prohlížeče.
+- _resetSystemPref() – odstraní uloženou uživatelskou volbu a obnoví systémovou preferenci prohlížeče.
 
-- savePref(key, value) – uloží preferenci do storage (localStorage, sessionStorage nebo cookies podle prohlížeče a režimu).
+- _syncWithSystem() – přepne režim webu podle nastavení prohlížeče, ale jen pokud uživatel nevybral režim ručně.
 
-- getPref(key) – načte preferenci ze storage.
+- _savePref(key, value) – uloží preferenci do všech úložišť najednou (localStorage, sessionStorage i cookies).
 
-- detectPrivateMode() – zjistí, zda je prohlížeč v anonymním režimu.
+- _getPref(key) – načte preferenci ze storage, prohlížeč určuje pořadí čtení.
 
-- detectBrowser() – detekuje typ prohlížeče (Firefox / Chromium / Safari).
+- _detectPrivateMode() – zjistí, zda je prohlížeč v anonymním režimu.
 
-- createToggle() – vytvoří nebo aktualizuje tlačítko pro přepínání režimů.
+- _detectBrowser() – detekuje typ prohlížeče (Firefox / Chromium / Safari).
 
-- createReset() – vytvoří nebo aktualizuje tlačítko pro reset systémových preferencí prohlížeče.
+- _createToggle() – vytvoří nebo aktualizuje tlačítko pro přepínání režimů.
+
+- _createReset() – nastaví text a událost tlačítka pro reset systémových preferencí prohlížeče.
 
 ## Bezpečnostní poznámky:
-- Script kontroluje existenci elementů před přidáním eventů (`if (!el) return`).
+- Script kontroluje existenci elementů před přidáním eventů (např. `if (!el) return`).
 
 - Každá instance je izolovaná a interní proměnné nejsou v globálním scope díky IIFE (uzavření do anonymní funkce).
 
 - Ukládání preferencí zohledňuje anonymní režim, kde není možné zapisovat do storage.
 
-- Cookies se používají jen v případě potřeby pro kompatibilitu s Firefoxem.
+- Preference se ukládá současně do localStorage, sessionStorage i cookies, pořadí čtení určuje prohlížeč.
 
 ## Příklad HTML:
 ```html
@@ -144,6 +148,6 @@ __Autor:__ Michaela Gažová
 
 __Reviewer (documentation & JSDoc):__ Daniel Friedl
 
-__Verze:__ 2.1.9
+__Verze:__ 2.1.11
 
-__Datum:__ 2026-06-25
+__Datum:__ 2026-10-18

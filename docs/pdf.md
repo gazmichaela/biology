@@ -8,9 +8,11 @@ Tento script poskytuje komplexní správu PDF souborů přímo na webu. Umí zob
 
 Zobrazuje PDF v overlay iframe.
 
+Při otevření skrývá přepínač tmavého režimu a upozornění na cookies (překrývaly by se) a po zavření zase vrátí jejich původní stav. 
+
 Ukazuje loading indikátor během načítání.
 
-Poskytuje fallback tlačítka pro mobilní a nepodporované prohlžeče.
+Poskytuje fallback tlačítka pro mobilní a nepodporované prohlížeče.
 
 Přizpůsobuje se responsivně pro mobilní zařízení. 
 
@@ -77,6 +79,7 @@ getPdfViewersState();
 pdfViewerCollection.getViewer("Darwin").openPdfViewer(); 
 pdfViewerCollection.getViewer("Origin of Life").openPdfViewer();
 pdfViewerCollection.getViewer("Presah").openPdfViewer();
+pdfViewerCollection.getViewer("Odpady").openPdfViewer();
 ```
 
 Pro vlastní konfiguraci upravte:
@@ -110,7 +113,7 @@ Metody třídy __PdfViewerManager__:
 
 - refresh() - znovu načte elementy a binduje eventy
 
-- destroy() - odpojí všechny eventy a odstraní viewer ze stránky
+- destroy() - odpojí všechny eventy, zavře viewer a smaže globální retry funkce
 
 - getState() - vrátí aktuální stav vieweru
 
@@ -120,7 +123,7 @@ Metody třídy __PdfViewerManagerCollection__:
 
 - getViewer(name) - získá konkrétní viewer podle jména
 
-- getAllViewers - vrátí všechny viewery
+- getAllViewers() - vrátí všechny viewery
 
 - getAllStates() - vrátí stav všech viewerů
 
@@ -135,17 +138,18 @@ Metody třídy __PdfViewerManagerCollection__:
 - removeViewer(name) - odstraní viewer podle jména
 
 ## Bezpečnostní poznámky:
-Kontroly existujících elementů (`if (!el) return`) zabraňují chybám při chybějícím HTML.
+Kontroly existujících elementů (např. `if (!el) return`) zabraňují chybám při chybějícím HTML.
 
 Každá instance má vlastní retry logiku a timeouty.
 
 Eventy jsou pečlivě odpojeny při __destroy()__, aby nedocházelo k memory leak. 
 
-Díky IIFE (uzavření do anonymní funkce) se interní proměnné a metody nedostávají do globálního scope.
+Díky IIFE (uzavření do anonymní funkce) se interní proměnné a metody nedostávají do globálního scope. Výjimkou jsou záměrně veřejné položky v části `pdfViewerCollection` a globální funkce.
 
 ## Příklad HTML:
+
 ```html 
-<div class="pdf-overlay" id="presahPdfOverlay">
+<div class="pdf-overlay no-print" id="presahPdfOverlay">
     <div class="pdf-viewer-container">
         <div class="pdf-close-button" id="presahPdfCloseBtn">&times;</div>
         <iframe class="pdf-iframe" id="presahPdfFrame"></iframe>
@@ -160,6 +164,6 @@ __Autor:__ Michaela Gažová
 
 __Reviewer (documentation & JSDoc):__ Daniel Friedl
 
-__Verze:__ 2.2.3
+__Verze:__ 2.2.5
 
-__Datum:__ 2025-06-21
+__Datum:__ 2026-10-25

@@ -17,10 +17,8 @@ OBSAH:
     - hover efekty (responzivita podle typu vstupního zařízení)
 
 
- 2. FaQ, Otázky
-    - do 768px
-    - do 568px
-    - do 320px
+ 2. KVÍZ    
+    - do 480px
 
  3. PDF
     - do 768px
@@ -493,73 +491,18 @@ OBSAH:
 
 
 
-/* ===== 2. FAQ/OTÁZKY ===== */
-@media screen and (max-width: 768px) {
-    .question {
-        padding: 5px 7px;
-        font-size: 0.9em;
-        border-radius: 5px;
-        margin-bottom: 5px;
-        line-height: 1.5;
+/* ===== 2. KVÍZ ===== */
+@media (max-width: 480px) {
+    .quiz-myth-buttons {
+        flex-direction: column;
     }
-    
-    .answer {
-        padding: 5px 8px;
-        font-size: 0.85em;
-        line-height: 1.5;
-    }
-    
-    #toggle-questions-btn {
-        font-size: 1em;
-        border-radius: 5px;
-        margin-bottom: 25px;
-        margin-top: 25px;
-    }
-}
 
+    .quiz-next-row .quiz-btn {
+        width: 100%;
+    }
 
-@media screen and (max-width: 568px) {
-    .question {
-        font-size: 0.92em;
-        border-radius: 6px;
-        margin-bottom: 3px;
-        touch-action: manipulation; /* Lepší dotyková odezva */
-    }
-    
-    .answer {
-        padding: 5px 10px;
-        border-left-width: 4px;
-        font-size: 0.87em;
-        margin-bottom: 6px;
-        margin-top: 2px;
-    }
-    
-    #toggle-questions-btn {
-        padding: 10px 16px;
-        margin-top: 20px;
-        height: 5%;
-        touch-action: manipulation;
-    }
-}
-
-
-@media screen and (max-width: 320px) {
-    .question {
-        padding: 12px 8px;
-        font-size: 0.9em;
-        margin-bottom: 8px;
-    }
-    
-    .answer {
-        padding: 12px 8px;
-        font-size: 0.85em;
-        border-left-width: 3px;
-    }
-    
-    #toggle-questions-btn {
-        padding: 10px 14px;
-        margin-bottom: 25px;
-        margin-top: 15px;
+    .quiz-image-btn img {
+        width: 96px;
     }
 }
 

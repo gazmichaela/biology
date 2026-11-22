@@ -39,7 +39,7 @@ Tady ale dává větší smysl použít přístup (třídu) objektově orientova
 
 - je tu víc logiky (desktop + mobil + URL), která k sobě patří,
 
-- můžu snadno přidat matody jako __refresh()__ nebo __destroy()__, což je čistší než řešit globální proměnné a funkce.
+- lze snadno přidat matody jako __refresh()__ nebo __destroy()__, což je čistší než řešit globální proměnné a funkce.
 
 Díky tomu je kód přehlednější a udržovatelnější.
 
@@ -87,7 +87,7 @@ Metody třídy __NavigationManager__:
 - destroy() - odpojí všechny eventy a smaže stav (např. před odstraněním navigace)
 
 ## Bezpečnostní poznámky:
-Kód počítá s tím, že nějaký element nemusí existovat (kontroly if (!el) return).
+Kód počítá s tím, že nějaký element nemusí existovat (kontroly např. `if (!el) return`).
 
 Každá instance má vlastní debounce,aby se eventy nemíchaly.
 

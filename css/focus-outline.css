@@ -3,7 +3,37 @@
     Při (prefers-contrast: more) anebo při (forced-colors: active) se používají styly uložené v responsiveness.css
 */
 
+/*
+OBSAH:
+ 1. Výchozí chování
+    - vypnutí outline pro všechny prvky
+    - vypnutí outline při používání myši
+    - styly pro světlý a tmavý režim
 
+ 2. Footer
+
+ 3. Odkazy a tlačítka
+    - odkazy na webu
+    - tlačítka (.button, .button-light)
+    - drobečková navigace
+
+ 4. Navigace pro desktop
+    - ikonka domečku
+    - tlačítka v headeru
+    - tlačítka se šipkou
+    - položky v rozbalovacích menu (dropdown)
+
+ 5. Mobilní navigace
+    - burger menu
+    - položky v menu
+
+ 6. Footer
+    - sbalit/rozbalit
+    - kartičky
+
+*/
+
+/* ==== 1. VÝCHOZÍ CHOVÁNÍ ==== */
 
 /* Vypnutí výchozího outline pro všechny prvky */
 *:focus,
@@ -34,6 +64,7 @@ body.dark-mode:not(.using-mouse) *:focus-visible {
     outline-offset: 2px;
 }
 
+/* ==== 2. FOOTER ==== */
 
 /* Footer = vždy bílý */
 body:not(.using-mouse) footer *:focus,
@@ -43,6 +74,7 @@ body:not(.using-mouse) footer *:focus-visible {
     border-radius: 1px;
 }
 
+/* ==== 3. ODKAZY A TLAČÍTKA ==== */
 
 body:not(.using-mouse) article a:not(.button):not(.button-light):focus,
 body:not(.using-mouse) article a:not(.button):not(.button-light):focus-visible {
@@ -74,6 +106,23 @@ body.dark-mode:not(.using-mouse) .button-light:focus-visible {
     outline: white solid 2px;
     border-radius: 20px;
 }
+
+/* Poslední položka drobečkové navigace = stejný focus jako ostatní odkazy */
+body:not(.using-mouse) .breadcrumb span[tabindex]:focus,
+body:not(.using-mouse) .breadcrumb span[tabindex]:focus-visible {
+    outline: black solid 2px;
+    outline-offset: 4px;
+    border-radius: 1px;
+}
+
+body.dark-mode:not(.using-mouse) .breadcrumb span[tabindex]:focus,
+body.dark-mode:not(.using-mouse) .breadcrumb span[tabindex]:focus-visible {
+    outline: white solid 2px;
+    outline-offset: 4px;
+    border-radius: 1px;
+}
+
+/* ==== 4. NAVIGACE PRO DESKTOP ==== */
 
 body:not(.using-mouse) .nav-home a:focus,
 body:not(.using-mouse) .nav-home a:focus-visible {
@@ -118,6 +167,8 @@ body:not(.using-mouse) .sub-dropdown-content a:focus-visible {
     border-radius: 3px;
 }
 
+/* ==== 5. MOBILNÍ NAVIGACE ==== */
+
 body:not(.using-mouse) .burger-menu:focus,
 body:not(.using-mouse) .burger-menu:focus-visible,
 body.dark-mode:not(.using-mouse) .burger-menu:focus,
@@ -154,4 +205,39 @@ body.dark-mode:not(.using-mouse) .mobile-acc-link:focus-visible {
     outline: white solid 2px;
     outline-offset: 2px;
     border-radius: 3px;
+}
+
+/* ==== 6. FLASHCARD ==== */
+
+/* Samotný label nemá mít vlastní rámeček ani stín (rámeček je kolem celého řádku) */
+.FC-show-container label:focus,
+.FC-show-container label:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Outline kolem celého rozbalit/sbalit řádku při světlém režimu */
+body:not(.using-mouse) input#FC-show:focus ~ .FC-show-container,
+body:not(.using-mouse) .FC-show-container:has(label:focus) {
+    outline: black solid 2px;
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+/* Outline kolem celého rozbalit/sbalit řádku při tmavém režimu */
+body.dark-mode:not(.using-mouse) input#FC-show:focus ~ .FC-show-container,
+body.dark-mode:not(.using-mouse) .FC-show-container:has(label:focus) {
+    outline: white solid 2px;
+}
+
+/* Outline kartiček při světlém režimu */
+body:not(.using-mouse) .flashcard-container input:focus + label.flashcard {
+    outline: black solid 3px;
+    outline-offset: 2px;
+    border-radius: 12px;
+}
+
+/* Outline kartiček při tmavém režimu */
+body.dark-mode:not(.using-mouse) .flashcard-container input:focus + label.flashcard {
+    outline: white solid 3px;
 }
