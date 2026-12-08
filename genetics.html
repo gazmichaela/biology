@@ -685,7 +685,6 @@
                 <!-- Otázky a odpovědi -->
                 <div id="quiz-body">
                     <p id="quiz-question" class="quiz-question" tabindex="-1"></p>
-                    <p id="quiz-hint" class="quiz-hint" hidden>x</p>
 
                     <div id="quiz-options" class="quiz-options" role="group" aria-labelledby="quiz-question" hidden></div>
 
@@ -716,48 +715,48 @@
             <script id="quiz-questions-data" type="application/json">
             [
                 {
-                    "q": "x",
+                    "q": "Jak se nazývá konkrétní místo na chromozomu, na kterém leží určitý gen?",
                     "options": [
-                        "x",
-                        "x",
-                        "x",
-                        "x"
+                        "Alela.",
+                        "Genotyp.",
+                        "Lokus.",
+                        "Fenotyp."
                     ],
-                    "correct": 0,
-                    "explain": "x"
+                    "correct": 2,
+                    "explain": "Lokus označuje polohu genu. Alela je konkrétní varianta genu."
                 },
                 {
-                    "q": "x",
+                    "q": "Jaké potomstvo vznikne pro sledovaný gen při křížení AA × aa?",
                     "options": [
-                        "x",
-                        "x",
-                        "x",
-                        "x"
+                        "Polovina bude AA a polovina aa.",
+                        "Všichni potomci budou Aa.",
+                        "Tři čtvrtiny budou AA a čtvrtina aa.",
+                        "Čtvrtina bude AA, polovina Aa a čtvrtina aa."
                     ],
-                    "correct": 0,
-                    "explain": "x"
+                    "correct": 1,
+                    "explain": "Jeden rodič může předat pouze alelu A, druhý pouze alelu a."
                 },
                 {
-                    "q": "x",
+                    "q": "Který zápis označuje recesivního homozygota?",
                     "options": [
-                        "x",
-                        "x",
-                        "x",
-                        "x"
+                        "AA",
+                        "Aa",
+                        "aa",
+                        "AaBb"
                     ],
-                    "correct": 0,
-                    "explain": "x"
+                    "correct": 2,
+                    "explain": "Recesivní homozygot má pro daný gen dvě stejné recesivní alely."
                 },
                 {
-                    "q": "x",
+                    "q": "Který vliv patří podle kapitoly mezi fyzikální mutageny?",
                     "options": [
-                        "x",
-                        "x",
-                        "x",
-                        "x"
+                        "Chemická látka z cigaretového kouře poškozující DNA.",
+                        "Chyba při běžném kopírování DNA.",
+                        "Biologický činitel zasahující do dědičné informace.",
+                        "Ultrafialové záření."
                     ],
-                    "correct": 0,
-                    "explain": "x"
+                    "correct": 3,
+                    "explain": "UV záření může poškodit DNA působením fyzikální energie. Ostatní možnosti patří do jiných kategorií (chemické a biologické mutageny)"
                 }
             ]
             </script>
@@ -766,24 +765,24 @@
             <script id="quiz-myth-data" type="application/json">
             [
                 {
-                    "statement": "x",
-                    "isTrue": false,
-                    "explain": "x"
+                    "statement": "Mají při úplné dominanci genotypy AA a Aa stejný fenotyp sledovaného znaku?",
+                    "isTrue": true,
+                    "explain": "K projevu dominantního znaku stačí při úplné dominanci jedna kopie alely A. V obou uvedených genotypech je přítomna."
                 },
                 {
-                    "statement": "x",
+                    "statement": "Znamená poměr 3 : 1, že v každé čtveřici potomků musí právě jeden projevit recesivní znak?",
                     "isTrue": false,
-                    "explain": "x"
+                    "explain": "Poměr vyjadřuje očekávané zastoupení znaků ve velkém potomstvu. U každého potomka z křížení Aa × Aa je pravděpodobnost aa jedna čtvrtina."
                 },
                 {
-                    "statement": "x",
+                    "statement": "Jsou všechny mutace důsledkem působení nějakého vnějšího mutagenu?",
                     "isTrue": false,
-                    "explain": "x"
+                    "explain": "Změna může vzniknout i spontánně, například při kopírování DNA. Vnější mutageny pravděpodobnost některých změn zvyšují."
                 },
                 {
-                    "statement": "x",
-                    "isTrue": false,
-                    "explain": "x"
+                    "statement": "Může se při strukturní chromozomové mutaci obrátit pořadí genů v úseku chromozomu?",
+                    "isTrue": true,
+                    "explain": "Úsek chromozomu se může při přestavbě obrátit a znovu připojit v opačné orientaci. Takové změně říkáme inverze."
                 }
             ]
             </script>

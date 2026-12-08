@@ -111,7 +111,6 @@
     transitionBtn: "quiz-transition-btn",
     body: "quiz-body",
     question: "quiz-question",
-    hint: "quiz-hint",
     options: "quiz-options",
     statement: "quiz-statement",
     mythButtons: "quiz-myth-buttons",
@@ -998,7 +997,6 @@
       el.options.hidden = true;
       el.statement.hidden = true;
       el.mythButtons.hidden = true;
-      el.hint.hidden = true;
 
       [el.trueBtn, el.falseBtn].forEach((button) => this._resetButton(button));
     }
@@ -1094,7 +1092,6 @@
       el.mythSpoken = spoken;
       el.question.setAttribute("aria-hidden", "true");
       el.statement.setAttribute("aria-hidden", "true");
-      el.hint.hidden = false;
       el.statement.textContent = "„" + data.statement + "“";
       el.statement.hidden = false;
       el.mythButtons.hidden = false;
@@ -1105,7 +1102,6 @@
         "aria-label",
         "Vyberte jednu ze dvou možností.",
       );
-      el.hint.setAttribute("aria-hidden", "true");
       [el.trueBtn, el.falseBtn].forEach((button) => {
         button.setAttribute("role", "option");
         button.setAttribute("aria-selected", "false");
