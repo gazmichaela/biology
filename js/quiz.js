@@ -18,14 +18,14 @@
   // Pro každou stránku se postup ukládá zvlášť
   const STORAGE_KEY = "quiz-progress:" + location.pathname;
   const IMAGES = {
-    brain: { file: "x", alt: "Lidský mozek" },
-    gold: { file: "x", alt: "Zlatý pohár" },
-    silver: { file: "x", alt: "Stříbrná medaile" },
-    bronze: { file: "x", alt: "Bronzová medaile" },
-    onTrack: { file: "x", alt: "Mapa ke škole" },
-    beginner: { file: "x", alt: "Učebnice biologie" },
-    attempts: { file: "x", alt: "x" },
-    firstStep: { file: "x", alt: "Stopy chodidel v hlíně" },
+    brain: { file: "mozek-hra-kviz", alt: "Lidský mozek" },
+    gold: { file: "trofej-hra-kviz", alt: "Zlatý pohár" },
+    silver: { file: "2-medaile-hra-kviz", alt: "Stříbrná medaile" },
+    bronze: { file: "3-medaile-hra-kviz", alt: "Bronzová medaile" },
+    onTrack: { file: "mapa-hra-kviz", alt: "Mapa ke škole" },
+    beginner: { file: "knihy-hra-kviz", alt: "Učebnice biologie" },
+    attempts: { file: "chemicka-banka-hra-kviz", alt: "Chemická baňka" },
+    firstStep: { file: "stopy-hra-kviz", alt: "Stopy chodidel v hlíně" },
   };
 
   // Řadíme od nejvyššího minima, find vezme první vyhovující
@@ -33,44 +33,44 @@
     {
       min: 100,
       image: "gold",
-      badge: "x",
-      message: "x",
+      badge: "Zlatý pohár",
+      message: "Všechno správně. Je vidět, že dané téma ovládáte.",
     },
     {
       min: 80,
       image: "silver",
-      badge: "x",
-      message: "x",
+      badge: "Stříbrná medaile",
+      message: "Skvělý výsledek. K plnému počtu chybí jen kousek.",
     },
     {
       min: 60,
       image: "bronze",
-      badge: "x",
-      message: "x",
+      badge: "Bronzová medaile",
+      message: "Dobrá práce. Základy už zvládáte.",
     },
     {
       min: 40,
       image: "onTrack",
-      badge: "x",
-      message: "x",
+      badge: "Na dobré cestě",
+      message: "Část už ovládáte. Zbytek doženete dalším pokusem.",
     },
     {
       min: 20,
       image: "beginner",
-      badge: "x",
-      message: "x",
+      badge: "Začátečník",
+      message: "Začátek už máte za sebou. Příště to půjde lépe.",
     },
     {
       min: 1,
       image: "attempts",
-      badge: "x",
-      message: "x",
+      badge: "První pokusy",
+      message: "Každý pokus se počítá. Zkuste si dané téma přečíst ještě jednou.",
     },
     {
       min: 0,
       image: "firstStep",
-      badge: "x",
-      message: "x",
+      badge: "První kroky",
+      message: "Každý někde začíná. Chybami se člověk učí.",
     },
   ];
 
@@ -230,6 +230,7 @@
       source.type = "image/webp";
       const img = document.createElement("img");
       img.alt = "";
+      img.addEventListener("error", () => source.removeAttribute("srcset"));
       picture.append(source, img);
 
       inner.append(closeBtn, picture);
@@ -700,6 +701,7 @@
       img.src = imagePathPng + image.file + ".png";
       img.alt = "";
       img.decoding = "async";
+      img.addEventListener("error", () => source.removeAttribute("srcset"));
 
       picture.append(source, img);
       button.appendChild(picture);
@@ -1304,7 +1306,7 @@
         score + " z " + total + " bodů (" + percent + " %)",
       );
       const badgeLabel = Quiz._create("p", "quiz-badge-label", tier.badge);
-      const breakdown = Quiz._create("p", "quiz-summary-breakdown", "x");
+      const breakdown = Quiz._create("p", "quiz-summary-breakdown");
       const message = Quiz._create("p", "quiz-summary-message", tier.message);
       [scoreHeading, badgeLabel, breakdown, message].forEach((node) =>
         node.setAttribute("aria-hidden", "true"),
@@ -1344,7 +1346,6 @@
         badge,
         badgeLabel,
         scoreHeading,
-        breakdown,
         message,
         restartGate,
         restartBtn,

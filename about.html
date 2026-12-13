@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta name="description" content="Existuje hned několik teoríí o vzniku Života na Zemi, jako je teorie RNA světa, teorie vzniku života pod ledem či teorie prebiotické polévky.">
+    <title>x</title>
+    <script>
+    (function(){let d=false;try{d=localStorage.getItem('darkMode')==='true'}catch(e){}document.write('<style>html{visibility:hidden;}body{visibility:hidden;background:'+(d?'#2a2a2a':'#f0f9f0')+';color:'+(d?'#c8c1b5':'#023f1e')+'}html.ready{visibility:visible}body.ready{visibility:visible}</style>');if(d)document.documentElement.className+=' dark-mode';})();
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/img.css">
+    <link rel="stylesheet" href="css/navigation-desktop.css">
+    <link rel="stylesheet" href="css/navigation-mobile.css">
+    <link rel="stylesheet" href="css/sticky-header.css">
+    <link rel="stylesheet" href="css/pdf.css">
+    <link rel="stylesheet" href="css/responsiveness.css">
+    <link rel="stylesheet" href="css/focus-outline.css">
+    <script src="js/dropdowns.js" defer></script>
+    <script src="js/active-menu.js" defer></script>
+    <script src="js/cookies.js" defer></script>
+    <script src="js/dark-mode.js" defer></script>
+    <script src="js/pdf.js" defer></script>
+    <script src="js/source.js" defer></script>
+    <script src="js/sticky-header.js" defer></script>
+    <script src="js/responsiveness.js" defer></script>
+    <script src="js/tooltips.js" defer></script>
+    <script src="js/focus-outline.js" defer></script>
+    <meta name="theme-color" content="#3f7093">
+    <!-- PWA manifest -->
+    <link rel="manifest" href="manifest.json">
+    <!-- iOS PWA podpora -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Systémová biologie">
+    <!--Favicon-->
+    <link rel="icon" type="image/x-icon" href="favicon/web-logo-64x64-48x48-32x32-16x16.ico"><!-- Favicon .ico pro běžné prohlížeče ve velikostech 64x64, 48x48, 32x32 a 16x16 (prohlížeč si vybere to nejvhodnější)-->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon/web-logo-32x32.png"><!-- Pro běžné prohlížeče preferující png -->
+    <link rel="icon" type="image/png" sizes="192x192" href="favicon/web-logo-192x192.png"><!-- Pro vyšší rozlišení -->
+    <link rel="apple-touch-icon" sizes="120x120" href="favicon/web-logo-120x120-apple-touch.png"><!-- Pro staré iOS pro přidání na domovskou obrazovku (nezávisle na PWA) -->
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon/web-logo-180x180-apple-touch.png"><!-- Pro iOS pro přidání na domovskou obrazovku (nezávisle na PWA) -->
+</head>
+
+<body>
+    <a href="#content" class="skip-to-content">Přejít na obsah</a>
+    <header>
+        <div class="header-nav-container">
+            <div class="header-nav-left">
+                <a href="index.html" tabindex="-1" aria-hidden="true">
+                    <picture>
+                        <source srcset="images/webp/logo.webp" type="image/webp">
+                        <img src="images/png/logo.png" width="1168" height="197" alt="Systémová biologie" class="logo" aria-hidden="true">
+                    </picture>
+                </a>
+            </div>
+            <nav class="header-nav-right" aria-label="Primární navigace">
+                <!-- NAVIGACE PRO ŠÍŘKU NAD 940PX (desktop) -->
+                <ul class="nav-desktop">
+                    <li class="nav-home">
+                        <a href="index.html" class="home-icon" aria-label="Přejít na domovskou stránku">
+                            <picture>
+                                <source srcset="images/webp/home.webp" type="image/webp">
+                                <img src="images/png/home.png" alt="Domů" title="Vrátit se na hlavní stránku">
+                            </picture>
+                        </a>
+                    </li>
+                    <li class="dropdown">
+                        <div class="button-container">
+                            <a href="introduction.html" class="main-button" tabindex="0">Úvod</a>
+                            <button class="dropdown-toggle" aria-label="Rozbalit" tabindex="0"><span class="arrow">&#9662;</span></button>
+                        </div>
+                        <div class="dropdown-content" id="dropdown-content" tabindex="-1">
+                            <div class="sub-dropdown">
+                                <a href="basic-principles.html" class="centered" tabindex="0">Základní principy</a>
+                                <span class="sub-dropdown-toggle" aria-label="Dvě položky pod základními principy jsou rozbaleny" tabindex="0">&#9656;</span>
+                                <div class="sub-dropdown-content">
+                                    <a href="system-approach.html" tabindex="0">Systémový přístup</a>
+                                    <a href="system-thinking.html" tabindex="0">Systémové myšlení</a>
+                                </div>
+                            </div>
+                            <a href="system-theory.html" tabindex="0">Teorie systémů</a>
+                            <a href="life-properties.html" tabindex="0">Vlastnosti živých soustav</a>
+                            <a href="life-origin.html" tabindex="0">Vznik života</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <div class="button-container">
+                            <a href="human.html" class="main-button" tabindex="0">Člověk</a>
+                            <button class="dropdown-toggle-second" aria-label="Rozbalit" tabindex="0"><span class="arrow">&#9662;</span></button>
+                        </div>
+                        <div class="dropdown-content-second" id="dropdown-content-second" tabindex="-1">
+                            <a href="cell.html" tabindex="0">Buněčné a nebuněčné organismy</a>
+                            <a href="tissues.html" tabindex="0">Tkáně</a>
+                            <a href="organ-system.html" tabindex="0">Orgánové soustavy</a>
+                            <a href="genetics.html" tabindex="0">Genetika</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <div class="button-container">
+                            <a href="environment.html" class="main-button" tabindex="0">Životní prostředí</a>
+                            <button class="dropdown-toggle-third" aria-label="Rozbalit" tabindex="0"><span class="arrow">&#9662;</span></button>
+                        </div>
+                        <div class="dropdown-content-third" id="dropdown-content-third" tabindex="-1">
+                            <a href="ecology-introduction.html" tabindex="0">Základy ekologie</a>
+                            <a href="ecosystems.html" tabindex="0">Ekosystémy</a>
+                            <a href="environmental-protection.html" tabindex="0">Ochrana přírody</a>
+                            <a href="climate-change.html" tabindex="0">Klimatická změna</a>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+                <!-- konec navigace pro šířku nad 940px -->
+
+
+                <!-- NAVIGACE PRO ŠÍŘKU POD 940PX (mobilní)-->
+
+                <!-- Overlay pro zavření menu -->
+                <div class="menu-overlay" id="menuOverlay"></div>
+
+                <!-- Položky v mobilní navigaci -->
+                <nav class="mobile-nav-container" id="mobileNav" aria-label="Primární navigace">
+                    <div class="mobile-nav-list">
+                            
+                        <a href="index.html" class="mobile-nav-button mobile-nav-button-big">Domů</a>
+
+                        <div class="mobile-accordion">
+
+                            <div class="mobile-acc-item">
+                                <button class="mobile-acc-toggle" aria-expanded="false">
+                                    Úvod <span class="mobile-acc-chevron" aria-hidden="true">❯</span>
+                                </button>
+                                <div class="mobile-acc-sub">
+                                    <a href="introduction.html" class="mobile-acc-link mobile-acc-link-parent"> Přejít na Úvod</a>
+                                    <button class="mobile-acc-toggle" aria-expanded="false">
+                                        Základní principy <span class="mobile-acc-chevron" aria-hidden="true">❯</span>
+                                    </button>
+                                    <div class="mobile-acc-sub">
+                                    <a href="basic-principles.html" class="mobile-acc-link mobile-acc-link-parent"> Přejít na Základní principy</a>
+                                        <a href="system-approach.html" class="mobile-acc-link mobile-acc-link-deep">Systémový přístup</a>
+                                        <a href="system-thinking.html" class="mobile-acc-link mobile-acc-link-deep">Systémové myšlení</a>
+                                    </div>
+                                    <a href="system-theory.html" class="mobile-acc-link">Teorie systémů</a>
+                                    <a href="life-properties.html" class="mobile-acc-link">Vlastnosti živých soustav</a>
+                                    <a href="life-origin.html" class="mobile-acc-link">Vznik života</a>
+                                </div>
+                            </div>
+
+                            <div class="mobile-acc-item">
+                                <button class="mobile-acc-toggle" aria-expanded="false">
+                                    Člověk <span class="mobile-acc-chevron" aria-hidden="true">❯</span>
+                                </button>
+                                <div class="mobile-acc-sub">
+                                    <a href="human.html" class="mobile-acc-link mobile-acc-link-parent"> Přejít na Člověk</a>
+                                    <a href="cell.html" class="mobile-acc-link">Buněčné a nebuněčné organismy</a>
+                                    <a href="tissues.html" class="mobile-acc-link">Tkáně</a>
+                                    <a href="organ-system.html" class="mobile-acc-link">Orgánové soustavy</a>
+                                    <a href="genetics.html" class="mobile-acc-link">Genetika</a>
+                                </div>
+                            </div>
+
+                            <div class="mobile-acc-item">
+                                <button class="mobile-acc-toggle" aria-expanded="false">
+                                    Životní prostředí <span class="mobile-acc-chevron" aria-hidden="true">❯</span>
+                                </button>
+                                <div class="mobile-acc-sub">
+                                    <a href="environment.html" class="mobile-acc-link mobile-acc-link-parent"> Přejít na Životní prostředí</a>
+                                    <a href="ecology-introduction.html" class="mobile-acc-link">Základy ekologie</a>
+                                    <a href="ecosystems.html" class="mobile-acc-link">Ekosystémy</a>
+                                    <a href="environmental-protection.html" class="mobile-acc-link">Ochrana přírody</a>
+                                    <a href="climate-change.html" class="mobile-acc-link">Klimatická změna</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+                <!-- Burger menu tlačítko -->
+                <div class="burger-menu" id="burgerMenu" tabindex="0" aria-label="Tlačítko menu pro otevření navigace">
+                    <div class="burger-line"></div>
+                    <div class="burger-line"></div>
+                    <div class="burger-line"></div>
+                </div>
+            <!-- konec navigace pro šířku pod 940px -->
+        </div>
+
+        <noscript>
+            <h1>Váš prohlížeč nepodporuje JavaScript nebo ho máte vypnutý!</h1>
+            <p>Je nám líto, ale bez JavaScriptu stránka nemůže fungovat správně.</p>
+        </noscript>
+    </header>
+    
+    <article id="content">
+        <nav aria-label="Drobečková navigace">
+            <ol class="breadcrumb">
+                <li><a href="index.html">Domů</a></li>
+                <li><a href="introduction.html">Úvod</a></li>
+                <li><span tabindex="0">x<span class="sr-only">(x)</span></li>
+            </ol>
+        </nav>
+        <section>
+            <p>prostor pro text</p>
+        </section>
+    </article>
+
+    <footer>
+        <p>Vytvořeno pro vzdělávací účely</p>
+        <p>Děkujeme za cenné rady a pomoc doc. RNDr. Aleši Rudovi, Ph.D., MBA, LL.M; Mgr. Nataše Berkové; Ing. Ditě Tůmové a Mgr. Denise Kalokové</p>
+        <hr role="presentation">
+        <p><a href="personal-data.html">Zásady používání cookies</a></p>
+        <p><a href="sidemap.html">Mapa stránek</a></p>
+        <div id="resetSystemPreferences" class="reset-preferences-btn">Preferovat světlý/tmavý režim prohlížeče</div>
+        <p>&copy; 2025-2026 <a href="mailto:gazova.michaela@purkynka.cz" title="Napsat e-mail">Michaela Gažová</a> a <a href="mailto:friedl.daniel@purkynka.cz" title="Napsat e-mail">Daniel Friedl</a></p>
+        <a href="https://www.purkynka.cz/" target="_blank" rel="noopener noreferrer" title="Přejít na stránky Purkyňky" class="logo-container">
+            <picture>
+                <source srcset="images/webp/logo-purkynka.webp" type="image/webp">
+                <img src="images/png/logo-purkynka.png" width="1047" height="200" alt="Purkyňka">
+            </picture>
+        </a>
+    </footer>
+
+    <!-- Vyskakovací cookies okno (po potvrzení se nezobrazuje) -->
+    <div id="cookiesMiniNotice" class="cookies-mini-notice">
+        <p>Tento web používá pouze nezbytné cookies pro zajištění jeho správné funkčnosti.</p>
+        <a href="personal-data.html" aria-label="Více informací o používání cookies">Více informací</a><br>
+        <br>
+        <button id="acceptCookies">Rozumím</button>
+    </div>
+
+    <!-- Tlačítko tmavého režimu -->
+    <button class="dark-mode-toggle" id="darkModeToggle" title="Přepnout tmavý/světlý režim"></button>
+
+    <!-- Skrytá oblast pro čtečky obrazovky (otevření/zavření mobilního menu) -->
+    <div id="menuAnnouncer" role="status" aria-live="assertive" aria-atomic="true"></div>
+
+    <!-- Service Worker registrace -->
+        <script>
+        if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+            navigator.serviceWorker.register('./service-worker.js')
+            .then(function() {
+                return navigator.serviceWorker.ready;
+            })
+            .then(function(registration) {
+                if (navigator.connection && navigator.connection.saveData) return;
+
+                var waits = Array.prototype.map.call(document.images, function(img) {
+                    if (img.complete) return Promise.resolve();
+                    img.loading = 'eager';
+                    return new Promise(function(resolve) {
+                        img.addEventListener('load', resolve, { once: true });
+                        img.addEventListener('error', resolve, { once: true });
+                    });
+                });
+
+                return Promise.all(waits).then(function() {
+                    var urls = [];
+                    Array.prototype.forEach.call(document.images, function(img) {
+                        var u = img.currentSrc || img.src;
+                        if (u && u.indexOf('data:') !== 0 && urls.indexOf(u) === -1) {
+                            urls.push(u);
+                        }
+                    });
+                    if (registration.active) {
+                        registration.active.postMessage({ type: 'PRECACHE_IMAGES', urls: urls });
+                    }
+                });
+            })
+            .catch(function(registrationError) {});
+        });
+        }
+    </script>
+</body>
+
+</html>

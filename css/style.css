@@ -203,6 +203,11 @@ header .logo {
     animation: showImage 1s ease 0.3s forwards; /* Animace trvá 1s, začne po 0.3 sekundách */
     width: auto;
 }
+
+.logo-container img {
+  height: auto;
+}
+
 @keyframes showImage {
     0% {
       opacity: 0;
