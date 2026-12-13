@@ -262,69 +262,6 @@
             <div class="zarazka"></div>
         </section>
 
-       <!--<section>
-            <div class="h1 no-print" id="questions-heading">
-                <h1 id="System-thinking__otazky">Otestujte své znalosti:</h1><a href="#System-thinking__otazky" aria-label="Přejít na nadpis Otestujte své znalosti"><span aria-hidden="true">#</span></a>
-            </div>-->
-
-            <!-- Tlačítko pro zobrazení/skrytí otázek -->
-            <!--<button aria-label="Tlačítko pro zobrazení otázek" id="toggle-questions-btn" 
-                title="Otázky k tématu, na kterých si můžete vyzkoušet, zda tématu rozumíte, případně se můžete dozvědět něco nového.">Zobrazit otázky</button>-->
-  
-            <!-- Kontejner pro otázky -->
-            <!--<div id="faq-container" class="hidden">
-                <div class="faq-item">
-                    <div class="question" role="button" tabindex="0" title="Kliknutím lze zobrazit/skrýt odpověď na tuto otázku.">Proč je důležité brát v úvahu celé propojení systémů, místo
-                        soustředění se pouze na jednotlivé komponenty?</div>
-                    <div class="answer">Zaměření se pouze na komponenty je jako snažit se pochopit auto zkoumáním samotného motoru, aniž bychom braliv úvahu
-                        převodovku, kola, řízení nebo palivový systém.
-                        <br>Systémové myšlení je nezbytně nutné použít pro pochopení toho, jak auto funguje.</div>
-                </div>
-  
-                <div class="faq-item">
-                    <div class="question" role="button" tabindex="0" title="Kliknutím lze zobrazit/skrýt odpověď na tuto otázku.">Co by se stalo, kdybychom zapomněli na propojení mezi částmi
-                        systému při řešení velkých problémů, jako je například zdraví populace?</div>
-                    <div class="answer">Ignorování propojení při řešení zdraví populace by vedlo k drahým, neefektivním a nespravedlivým řešením, která by léčila jen příznaky
-                        a často by vytvářela nové problémy.</div>
-                </div>
-  
-                <div class="faq-item">
-                    <div class="question" role="button" tabindex="0" title="Kliknutím lze zobrazit/skrýt odpověď na tuto otázku.">Jaké výhody přináší systémové myšlení ve zdravotnictví?</div>
-                    <div class="answer">Systémové myšlení ve zdravotnictví zlepšuje péči a efektivitu tím, že se zaměřuje na vzájemné propojení všech jeho částí – například
-                        zásadního propojení mezi fyzickým a psychickým stavem pacienta – a zaměřuje se na řešení příčin, ne jen příznaků.</div>
-                </div>
-  
-                <div class="faq-item">
-                    <div class="question" role="button" tabindex="0" title="Kliknutím lze zobrazit/skrýt odpověď na tuto otázku.">Kde všude lze využít systémové myšlení?</div>
-                    <div class="answer">Systémové myšlení nachází uplatnění v mnoha oblastech, jako například v <strong>medicíně</strong> (personalizovaná léčba,
-                        pochopení komplexních onemocnení), <strong>biotechnologiích</strong> (metabolické inženýrství, syntetická biologie), <strong>ekologii</strong>
-                        (modelování ekosystémů), <strong>zemědělství</strong> (optimalizace výnosů), <strong>farmakologii</strong> (vývoj léčiv),
-                        <strong>informatice</strong> (bioinformatika, umělá inteligence) či <strong>ekonomii</strong> (modelování komplexních trhů).</div>
-                </div>
-                
-                <small><em>Poznámka: Jednotlivé odpovědi lze zobrazit po kliknutí na danou otázku.</em></small>
-            </div>
-        </section>-->
-        <!--<section class="worksheet">
-            <div class="no-print">
-                <div class="h1">
-                    <h1 id="System-thinking__pracovni-list">Pracovní list</h1><a href="#System-thinking__pracovni-list" aria-label="Přejít na nadpis Pracovní list"><span aria-hidden="true">#</span></a>
-                </div>
-                <p>Pracovní list k tématu systémové myšlení.</p>
-                <a class="button-light no-print" id="showWorksheetBtn" data-pdf="pdf/system_thinking_worksheet.pdf" aria-label="Otevřít zde pracovní list k tématu systémové myšlení">Otevřít zde (pdf)</a>-->
-                
-                <!-- Překryvná vrstva pro PDF -->
-                <!--<div class="pdf-overlay no-print" id="worksheetOverlay">
-                    <div class="pdf-viewer-container">
-                        <div class="pdf-close-button" id="worksheetCloseBtn">&times;</div>
-                        <iframe class="pdf-iframe" id="worksheetFrame"></iframe>
-                    </div>
-                </div>
-                <br>
-                <a href="pdf/system_thinking_worksheet.pdf" target="_blank" rel="noopener noreferrer" class="button no-print" aria-label="Otevřít na nové kartě pracovní list k tématu systémové myšlení">Otevřít na nové kartě (pdf) &#8599;</a>
-            </div>
-        </section>-->
-
         <section class="quiz">
 
             <div class="h1 no-print" id="quiz-heading">
@@ -365,8 +302,8 @@
 
                     <p id="quiz-statement" class="quiz-statement" hidden></p>
                     <div id="quiz-myth-buttons" class="quiz-myth-buttons" role="group" aria-labelledby="quiz-question quiz-statement" hidden>
-                        <button type="button" class="quiz-myth-btn" id="quiz-btn-true">PRAVDA</button>
-                        <button type="button" class="quiz-myth-btn" id="quiz-btn-false">LEŽ</button>
+                        <button type="button" class="quiz-myth-btn" id="quiz-btn-true">ANO</button>
+                        <button type="button" class="quiz-myth-btn" id="quiz-btn-false">NE</button>
                     </div>
 
                     <!-- Živá oblast: čtečky automaticky přečtou výsledek odpovědi -->
@@ -436,7 +373,7 @@
             ]
             </script>
 
-            <!-- Data kola 2 (pravda, nebo lež) -->
+            <!-- Data kola 2 (ano/ne) -->
             <script id="quiz-myth-data" type="application/json">
             [
                 {

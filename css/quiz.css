@@ -15,7 +15,7 @@ OBSAH:
 
  3. Otázky a odpovědi
     - 1. kolo (výběr ze čtyř možností)
-    - 2. kolo (pravda, nebo lež)
+    - 2. kolo (Ano/ne)
     - stavy odpovědí
     - výsledek odpovědí
 
@@ -82,80 +82,81 @@ OBSAH:
 
 .quiz-round-label {
     display: inline-block;
-    font-size: 0.8em;
+    margin-top: 1em;
+    font-size: 1em;
     font-weight: bold;
-    padding: 3px 10px;
-    border-radius: 20px;
-    background-color: #b9defc;
-    color: #1c6ea3;
+    padding: 6px 14px;
+    padding: 0;
+    border-radius: 12px;
+    color: #1c77e8;
     margin-bottom: 10px;
 }
 
 #quiz-container {
-  position: relative;
+    position: relative;
 }
 
 .quiz-resume {
-  --resume-bg: #fff;
-  --resume-text: inherit;
-  --resume-accent: #2a6f97; /* barva odkazů/tlačítek vašeho webu */
+    --resume-bg: #fff;
+    --resume-text: inherit;
+    --resume-accent: #2a6f97; /* barva odkazů/tlačítek vašeho webu */
 
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
-  border-radius: inherit;
-  background: transparent;
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    border-radius: inherit;
+    background: transparent;
 }
 .quiz-resume[hidden] {
-  display: none;
+    display: none;
 }
 .quiz-resume-card {
-  width: min(20rem, 100%);
-  padding: 1.25rem 1.5rem;
-  border-radius: 14px;
-  background: var(--resume-bg);
-  color: var(--resume-text);
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15);
+    width: min(20rem, 100%);
+    padding: 1.25rem 1.5rem;
+    border-radius: 14px;
+    background: var(--resume-bg);
+    color: var(--resume-text);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
 }
 .quiz-resume-title {
-  margin: 0 0 0.5rem;
-  font-size: 1.1rem;
-  font-weight: 600;
+    margin: 0 0 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
 }
 .quiz-resume-text {
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  opacity: 0.85;
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    opacity: 0.85;
 }
 .quiz-resume-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
-  gap: 0.5rem 1rem;
-  margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 0.5rem 1rem;
+    margin-top: 1rem;
 }
 .quiz-resume-secondary {
-  padding: 0.55rem 1rem;
-  border: 1px solid var(--resume-accent);
-  border-radius: 8px;
-  background: transparent;
-  color: var(--resume-accent);
-  font: inherit;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--resume-accent);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--resume-accent);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
 }
 .quiz-resume-secondary:hover {
-  background: color-mix(in srgb, var(--resume-accent) 15%, transparent);
+    background: color-mix(in srgb, var(--resume-accent) 15%, transparent);
 }
 .quiz-resume-secondary:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
 }
 body.dark-mode .quiz-resume {
   --resume-bg: #26262b;
@@ -175,7 +176,7 @@ body.dark-mode .quiz-resume {
 
 .quiz-progress-track {
     height: 6px;
-    background-color: #e0e0e0;
+    background-color: #ddd;
     border-radius: 4px;
     overflow: hidden;
     margin-bottom: 20px;
@@ -184,7 +185,7 @@ body.dark-mode .quiz-resume {
 .quiz-progress-bar {
     height: 100%;
     width: 0%;
-    background-color: #309ce5;
+    background-color: #1c77e8;
     transition: width 0.3s ease;
 }
 
@@ -217,14 +218,15 @@ body.dark-mode .quiz-resume {
     text-align: left;
     white-space: normal;
     color: inherit;
-    background-color: #f1f1f1;
-    border: 1px solid #ccc;
+    background-color: #FFFFFFF7;
+    border: 1px solid white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
     border-radius: 5px;
     cursor: pointer;
     transition: background-color 0.15s, border-color 0.15s;
 }
 
-/* 2. kolo: Pravda, nebo lež */
+/* 2. kolo: Ano/ne*/
 .quiz-statement {
     font-size: 1em;
     line-height: 1.55;
@@ -232,8 +234,8 @@ body.dark-mode .quiz-resume {
     text-align: left;
     margin: 15px 0 18px;
     padding: 16px 18px;
-    background-color: #f1f1f1;
-    border-left: 4px solid #309ce5;
+    background-color: #FFFFFFF7;
+    /* border-left: 4px solid #309ce5; */
     border-radius: 6px;
 }
 
@@ -255,8 +257,9 @@ body.dark-mode .quiz-resume {
     font-size: 0.95em;
     font-weight: bold;
     color: inherit;
-    background-color: #f1f1f1;
-    border: 1.5px solid #ccc;
+    background-color: #FFFFFFF7;
+    border: 1px solid white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
     border-radius: 8px;
     cursor: pointer;
     transition: background-color 0.15s, border-color 0.15s;
@@ -513,7 +516,6 @@ body.dark-mode .quiz-lightbox-close {
 }
 
 body.dark-mode .quiz-round-label {
-    background-color: #1b3a52;
     color: #8fcdf5;
 }
 
@@ -524,7 +526,8 @@ body.dark-mode .quiz-progress-track {
 body.dark-mode .quiz-option,
 body.dark-mode .quiz-myth-btn {
     background-color: #333131;
-    border-color: #505050;
+    border-color: #333131;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     color: #c8c1b5;
 }
 
@@ -563,13 +566,13 @@ body.dark-mode .quiz-lightbox-inner {
 @media (hover: hover) and (pointer: fine) {
     .quiz-option:not(.quiz-locked):hover,
     .quiz-myth-btn:not(.quiz-locked):hover {
-        background-color: #e8e8e8;
+        background-color: #eee;
         border-color: #309ce5;
     }
 
     body.dark-mode .quiz-option:not(.quiz-locked):hover,
     body.dark-mode .quiz-myth-btn:not(.quiz-locked):hover {
-        background-color: #3a3a3a;
+        background-color: #2c2c2c;
     }
 
     .quiz-btn:hover,

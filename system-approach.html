@@ -274,66 +274,6 @@
             <div class="zarazka"></div>
         </section>
 
-        <!--<section>
-            <div class="h1 no-print" id="questions-heading">
-                <h1 id="System-approach__otazky">Kvíz:</h1><a href="#System-approach__otazky" aria-label="Přejít na nadpis Kvíz"><span aria-hidden="true">#</span></a>
-            </div>
-            </div>-->
-
-            <!-- Tlačítko pro zobrazení/skrytí otázek -->
-            <!--<button aria-label="Tlačítko pro zobrazení otázek" id="toggle-questions-btn"
-                title="Otázky k tématu, na kterých si můžete vyzkoušet, zda tématu rozumíte, případně se můžete dozvědět něco nového.">Zobrazit otázky</button>-->
-
-            <!-- Kontejner pro otázky -->
-            <!--<div id="faq-container" class="hidden">
-                <div class="faq-item">
-                    <div class="question" role="button" tabindex="0" title="Kliknutím lze zobrazit/skrýt odpověď na tuto otázku.">Jak se uplatní systémový přístup při navrhování léčby nemocí?</div>
-                    <div class="answer">Léčba se neomezuje jen na nemocný orgán, ale zohledňuje i imunitní odpověď, psychický stav, životní styl a další faktory,
-                        které mohou ovlivnit uzdravení.</div>
-                </div>
-
-                <div class="faq-item">
-                    <div class="question" role="button" tabindex="0" title="Kliknutím lze zobrazit/skrýt odpověď na tuto otázku.">Jak systémový přístup pomáhá při navrhování nových
-                        technologií, jako jsou elektromobily?</div>
-                    <div class="answer">Při vývoji elektromobilů nesmíme myslet jen na motor a baterii. Systémový přístup zahrnuje infrastrukturu nabíjení, výrobu
-                        elektřiny, recyklaci baterií, změny v dopravních návycích lidí i ekonomické dopady na automobilový průmysl. Všechny tyto části musí fungovat dohromady.</div>
-                </div>
-
-                <div class="faq-item">
-                    <div class="question" role="button" tabindex="0" title="Kliknutím lze zobrazit/skrýt odpověď na tuto otázku.">Jaký je rozdíl mezi lineárním a systémovým pohledem na problém?</div>
-                    <div class="answer">Lineární přístup hledá přímou příčinu a důsledek, zatímco systémový zkoumá více příčin, zpětné vazby, cykly a celkovou dynamiku problému.</div>
-                </div>
-
-                <div class="faq-item">
-                    <div class="question" role="button" tabindex="0" title="Kliknutím lze zobrazit/skrýt odpověď na tuto otázku.">Jak může systémový přístup pomoci při ochraně životního prostředí?</div>
-                    <div class="answer">Systémový přístup umožňuje zohlednit ekologické, ekonomické i sociální faktory a jejich vzájemné vlivy, což vede k udržitelným řešením
-                        environmentálních problémů (viz <a href="environmental-protection.html">Ochrana přírody</a>).</div>
-                </div>
-                
-                <small><em>Poznámka: Jednotlivé odpovědi lze zobrazit po kliknutí na danou otázku.</em></small>
-            </div>
-            <div class="zarazka"></div>
-        </section>-->
-        <!--<section class="worksheet">
-            <div class="no-print">
-                <div class="h1">
-                    <h1 id="System-approach__pracovni-list">Pracovní list</h1><a href="#System-approach__pracovni-list" aria-label="Přejít na nadpis Pracovní list"><span aria-hidden="true">#</span></a>
-                </div>
-                <p>Pracovní list k tématu systémový přístup.</p>
-                <a class="button-light no-print" id="showWorksheetBtn" data-pdf="pdf/system_approach_worksheet.pdf" aria-label="Otevřít zde pracovní list k tématu systémový přístup">Otevřít zde (pdf)</a>-->
-                
-                <!-- Překryvná vrstva pro PDF -->
-                <!--<div class="pdf-overlay no-print" id="worksheetOverlay">
-                    <div class="pdf-viewer-container">
-                        <div class="pdf-close-button" id="worksheetCloseBtn">&times;</div>
-                        <iframe class="pdf-iframe" id="worksheetFrame"></iframe>
-                    </div>
-                </div>
-                <br>
-                <a href="pdf/system_approach_worksheet.pdf" target="_blank" rel="noopener noreferrer" class="button no-print" aria-label="Otevřít na nové kartě pracovní list k tématu systémový přístup">Otevřít na nové kartě (pdf) &#8599;</a>
-            </div>
-        </section>-->
-
         <section class="quiz">
 
             <div class="h1 no-print" id="quiz-heading">
@@ -374,8 +314,8 @@
 
                     <p id="quiz-statement" class="quiz-statement" hidden></p>
                     <div id="quiz-myth-buttons" class="quiz-myth-buttons" role="group" aria-labelledby="quiz-question quiz-statement" hidden>
-                        <button type="button" class="quiz-myth-btn" id="quiz-btn-true">PRAVDA</button>
-                        <button type="button" class="quiz-myth-btn" id="quiz-btn-false">LEŽ</button>
+                        <button type="button" class="quiz-myth-btn" id="quiz-btn-true">ANO</button>
+                        <button type="button" class="quiz-myth-btn" id="quiz-btn-false">NE</button>
                     </div>
 
                     <!-- Živá oblast: čtečky automaticky přečtou výsledek odpovědi -->
@@ -445,7 +385,7 @@
             ]
             </script>
 
-            <!-- Data kola 2 (pravda, nebo lež) -->
+            <!-- Data kola 2 (ano/ne) -->
             <script id="quiz-myth-data" type="application/json">
             [
                 {

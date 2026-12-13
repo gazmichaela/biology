@@ -268,6 +268,6 @@ __Autor:__ Michaela Gažová
 
 __Reviewer (documentation & JSDoc):__ Daniel Friedl
 
-__Verze:__ 3.1.0
+__Verze:__ 3.1.1
 
-__Datum:__ 2026-11-21
+__Datum:__ 2026-12-13

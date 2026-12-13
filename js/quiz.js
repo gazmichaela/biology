@@ -1,14 +1,14 @@
 /**
  * QuizManager - Kvíz pro ověření znalostí se dvěma koly
  *
- * Sestavuje kvíz se dvěma koly (výběr ze čtyř možností a pravda/lež), počítá skóre a ukládá rozpracovaný průběh.
+ * Sestavuje kvíz se dvěma koly (výběr ze čtyř možností a ano/ne), počítá skóre a ukládá rozpracovaný průběh.
  * Umožňuje ovládání kvízu klávesnicí, určuje pořadí při procházení Tabem a čtečkám obrazovky hlásí odpovědi s výsledky.
  *
  * @fileoverview Kvíz se dvěma koly, hodnocením a ukládáním průběhu
  * @author Michaela Gažová
- * @version 3.1.0
+ * @version 3.1.1
  * @since 2026-10-28
- * @updated 2026-11-21
+ * @updated 2026-12-13
  * @license MIT
  */
 
@@ -1079,13 +1079,13 @@
       const data = mythData[mythOrder[mythIndex]];
       this.state.currentMyth = data;
 
-      el.question.textContent = "Pravda, nebo lež?";
+      el.question.textContent = "Rozhodněte: Ano, nebo ne?";
 
       // Otázku čtečka čte z neviditelného odstavce, viditelný text je pro ni skrytý
       const spoken = Quiz._create(
         "p",
         "quiz-sr-only",
-        "Pravda, nebo lež? Otázka: „" + data.statement + "“",
+        "Ano, nebo ne? Otázka: „" + data.statement + "“",
       );
       spoken.tabIndex = -1;
       el.question.before(spoken);
@@ -1382,13 +1382,13 @@
       });
 
       // 2. kolo
-      root.append(make("h2", "quiz-print-round", "2. kolo: Pravda, nebo lež?"));
+      root.append(make("h2", "quiz-print-round", "2. kolo: Ano, nebo ne?"));
       mythData.forEach((item, i) => {
         const box = make("div", "quiz-print-item");
         box.append(
           make("p", "quiz-print-q", i + 1 + ". „" + item.statement + "“"),
         );
-        box.append(make("p", "quiz-print-tf", "Pravda / Lež"));
+        box.append(make("p", "quiz-print-tf", "Ano / Ne"));
         root.append(box);
       });
 
@@ -1416,7 +1416,7 @@
             make(
               "strong",
               "",
-              i + 1 + ". " + (item.isTrue ? "Pravda" : "Lež") + ":",
+              i + 1 + ". " + (item.isTrue ? "Ano" : "Ne") + ":",
             ),
             document.createTextNode(" " + item.explain),
           );
