@@ -25,11 +25,11 @@ Obrázky se načítají přednostně z cache, zatímco stránky se nejprve pokou
 
 - Testováno v: 
 
-    - Chrome -
+    - Chrome (159.0.8154.58),
 
-    - Firefox
+    - Firefox (162.0),
 
-    - Edge
+    - Edge (159.0.4402.55)
 
 ## Požadavky na HTML:
 Script očekává určitou strukturu:

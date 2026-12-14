@@ -27,7 +27,7 @@ OBSAH:
     - burger menu
     - položky v menu
 
- 6. Footer
+ 6. Flashcard
     - sbalit/rozbalit
     - kartičky
 
@@ -190,7 +190,7 @@ body:not(.using-mouse) .mobile-acc-link:focus-visible {
     border-radius: 3px;
 }
 
-/* komentář zde poprosím: jedná se o to že to změní barvu když se otevře menu v tmavém režimu při responzivitě aby to bylo viditelnější */
+/* Otevřené burger menu při tmavém režimu = bílý outline místo černého, aby byl lépe vidět */
 body.dark-mode:not(.using-mouse) .burger-menu.is-open:focus,
 body.dark-mode:not(.using-mouse) .burger-menu.is-open:focus-visible {
     outline: white solid 2px;

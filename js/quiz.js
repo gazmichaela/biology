@@ -6,9 +6,9 @@
  *
  * @fileoverview Kvíz se dvěma koly, hodnocením a ukládáním průběhu
  * @author Michaela Gažová
- * @version 3.1.1
+ * @version 3.1.2
  * @since 2026-10-28
- * @updated 2026-12-13
+ * @updated 2026-12-14
  * @license MIT
  */
 
@@ -710,20 +710,46 @@
       return button;
     }
 
+    _alignCaption(img, caption) {
+      const GAP = 8;
+      const BUTTON_PADDING = 4;
+
+      img.addEventListener("load", () => {
+        try {
+          const canvas = document.createElement("canvas");
+          const w = (canvas.width = img.naturalWidth);
+          const h = (canvas.height = img.naturalHeight);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0);
+          const pixels = ctx.getImageData(0, 0, w, h).data;
+
+          let bottom = h - 1;
+          search: for (; bottom >= 0; bottom--) {
+            for (let x = 0; x < w; x++) {
+              if (pixels[(bottom * w + x) * 4 + 3] > 20) break search;
+            }
+          }
+
+          const empty = (h - 1 - bottom) * ((img.clientWidth || 120) / w);
+          caption.style.marginTop = GAP - BUTTON_PADDING - empty + "px";
+        } catch (e) {
+          /* když měření nejde, zůstane mezera z CSS */
+        }
+      });
+    }
     _createImageWithSource(key, button) {
       const image = IMAGES[key];
       if (!image.source) return button;
 
-      const wrapper = Quiz._create("div", "img-wrapper quiz-img-wrapper");
-      const infoBox = Quiz._create("div", "info-box");
-      infoBox.setAttribute("aria-hidden", "true");
-
-      const text = Quiz._create("span");
-      text.innerHTML =
+      const wrapper = Quiz._create("div", "quiz-img-wrapper");
+      wrapper.dataset.image = key;
+      const caption = Quiz._create("small", "quiz-img-source");
+      caption.setAttribute("aria-hidden", "true");
+      caption.innerHTML =
         '&copy; Michaela Gažová, 2026. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.cs" target="_blank" rel="noopener noreferrer" tabindex="-1">CC BY-NC-SA</a>';
 
-      infoBox.append(Quiz._create("div", "icon-circle", "i"), text);
-      wrapper.append(button, infoBox);
+      wrapper.append(button, caption);
+      this._alignCaption(button.querySelector("img"), caption);
       return wrapper;
     }
 

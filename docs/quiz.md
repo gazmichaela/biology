@@ -15,11 +15,11 @@ Třída `Quiz` spravuje průběh kvízu, načtení dat, aktuální otázku, poř
 
 - Testováno v: 
 
-    - Chrome -
+    - Chrome (159.0.8154.58),
 
-    - Firefox
+    - Firefox (162.0),
 
-    - Edge
+    - Edge (159.0.4402.55)
 
 ## Požadavky na HTML:
 Script očekává určitou strukturu: 
@@ -301,6 +301,6 @@ __Autor:__ Michaela Gažová
 
 __Reviewer (documentation & JSDoc):__ Daniel Friedl
 
-__Verze:__ 3.1.1
+__Verze:__ 3.1.2
 
-__Datum:__ 2026-12-13
+__Datum:__ 2026-12-14
