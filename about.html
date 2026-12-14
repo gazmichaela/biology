@@ -4,29 +4,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <meta name="description" content="Existuje hned několik teoríí o vzniku Života na Zemi, jako je teorie RNA světa, teorie vzniku života pod ledem či teorie prebiotické polévky.">
-    <title>x</title>
+    <meta name="description" content="Web o systémové biologii umožňuje zobrazení významů slov, zobrazit PDF, procvičit si znalosti v interaktivních kvízech a další.">
+    <title>O webu</title>
     <script>
     (function(){let d=false;try{d=localStorage.getItem('darkMode')==='true'}catch(e){}document.write('<style>html{visibility:hidden;}body{visibility:hidden;background:'+(d?'#2a2a2a':'#f0f9f0')+';color:'+(d?'#c8c1b5':'#023f1e')+'}html.ready{visibility:visible}body.ready{visibility:visible}</style>');if(d)document.documentElement.className+=' dark-mode';})();
     </script>
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/img.css">
     <link rel="stylesheet" href="css/navigation-desktop.css">
     <link rel="stylesheet" href="css/navigation-mobile.css">
     <link rel="stylesheet" href="css/sticky-header.css">
-    <link rel="stylesheet" href="css/pdf.css">
     <link rel="stylesheet" href="css/responsiveness.css">
     <link rel="stylesheet" href="css/focus-outline.css">
     <script src="js/dropdowns.js" defer></script>
     <script src="js/active-menu.js" defer></script>
     <script src="js/cookies.js" defer></script>
     <script src="js/dark-mode.js" defer></script>
-    <script src="js/pdf.js" defer></script>
-    <script src="js/source.js" defer></script>
     <script src="js/sticky-header.js" defer></script>
     <script src="js/responsiveness.js" defer></script>
-    <script src="js/tooltips.js" defer></script>
     <script src="js/focus-outline.js" defer></script>
+    <script src="js/tooltips.js" defer></script>
     <meta name="theme-color" content="#3f7093">
     <!-- PWA manifest -->
     <link rel="manifest" href="manifest.json">
@@ -195,11 +191,77 @@
             <ol class="breadcrumb">
                 <li><a href="index.html">Domů</a></li>
                 <li><a href="introduction.html">Úvod</a></li>
-                <li><span tabindex="0">x<span class="sr-only">(x)</span></li>
+                <li><span tabindex="0">O webu<span class="sr-only">(aktuální stránka)</span></span></li>
             </ol>
         </nav>
         <section>
-            <p>prostor pro text</p>
+            <div class="h1">
+                <h1 id="About__web">Informace o webu</h1><a href="#About__web" aria-label="Přejít na nadpis Informace o webu"><span aria-hidden="true">#</span></a>
+            </div>
+            <p>Projekt Biology je vzdělávací web zaměřený na systémovou biologii, předmět technického lycea na Purkyňce. Projekt vznikl v březnu 2025 jako společná výzva vytvořit komplexní a interaktivní vzdělávací
+                prostředek, který bude sloužit studentům k opakování učiva, jako pomůcka při výuce i k rozšiřování znalostí.</p>
+
+            <h2>Co web třeba umí?</h2>
+            <ul>
+                <li>
+                    <strong>Zobrazení významu slova</strong>: Pokud uvidíte
+                    <dfn class="tooltip" role="presentation">takto zvýrazněné slovo<span class="tooltiptext" aria-hidden="true">gratulujeme, zde se <br> pak zobrazí význam</span></dfn>,
+                    můžete si zobrazit jeho význam kliknutím na něj.
+                </li>
+                <li>
+                    <strong>Interaktivní kvíz</strong>: Na konci většiny kapitol najdete interaktivní kvíz, který vám pomůže ověřit si znalosti.
+                </li>
+                <li>
+                    <strong>Print verze</strong>: Stránku si můžete nechat vytisknout (Ctrl+P), abyste ji měli k dispozici na papíře. Přizpůsobili jsme tisk tak, aby se netiskly zbytečné prvky
+                    a vytisklo se vám přehledně to, co potřebujete. Např. obrázky se tisknou pouze tehdy, pokud jsou k tématu důležité a nejsou jen jako dekorace. Zároveň u některých částí webu
+                    můžete rozhodnout, zda si je chcete vytisknout nebo ne; třeba interaktivní kvíz se vytiskne tehdy, pokud si ho rozbalíte.
+                </li>
+                <li>
+                    <strong>PDF</strong>: Některé kapitoly jsou dostupné ve formátu PDF, který si můžete otevřít přímo na našem webu nebo na nové kartě prohlížeče.
+                </li>
+                <li>
+                    <strong>Offline režim</strong>: Díky PWA (Progressive Web App) si můžete náš web uložit (nainstalovat) do svého zařízení a používat ho i bez připojení k internetu. Díky této funkci
+                    se web při příští návštěvě načte rychleji, protože se některé soubory uloží do mezipaměti vašeho prohlížeče. Pro rychlejší načítání webu není potřeba instalovat žádnou PWA aplikaci.
+                </li>
+                <li>
+                    <strong>Responzivní design</strong>: Náš web je optimalizován pro různé velikosti obrazovek, takže si ho můžete prohlížet na počítači, tabletu i mobilu.
+                </li>
+                <li>
+                    <strong>Světlý a tmavý režim</strong>: Web se při prvním otevření přizpůsobí nastavení vašeho prohlížeče (systému). Pokud byste preferovali jiný motiv, můžete si
+                    ho kdykoli změnit kliknutím na tlačítko v pravém dolním rohu. Pokud máte např. v systému nastavené automatické přepínání světlého a tmavého režimu podle času a chcete, aby se web vždy
+                    automaticky přizpůsobil vašemu nastavení, klikněte na tlačítko "Preferovat světlý/tmavý režim prohlížeče" v patičce webu (úplně dole). Tím web vždy použije nastavení vašeho prohlížeče
+                    a použije daný motiv. Volbu tam můžete přepnout zpět do ručního režimu.
+                </li>
+                <li>
+                    <strong>Interaktivní kartičky</strong>: V kapitole <a href="ecology-introduction.html#Ecology-introduction__pojmy">Základy ekologie</a> je mnoho pojmů. Abychom vám je usnadnili
+                    zapamatovat, vytvořili jsme pro vás interaktivní kartičky, které si můžete procvičovat. Případně si je můžete po rozbalení vytisknout.
+                </li>
+                <li>
+                    <strong>Odkazy na nadpisy</strong>: U velkých nadpisů (tedy které mají modrý přechod v pozadí) si můžete nechat vygenerovat odkaz na daný nadpis. Stačí najet myší na tento
+                    nadpis (na mobilním zařízení na něj ťuknout) a zobrazí se vám symbol #. Pokud na něj kliknete, změní se vaše adresa URL, která bude odkazovat na část webu s tímto nadpisem. Pokud tuto URL zkopírujete
+                    a někomu ji pošlete, příjemci se zobrazí přímo tato část webu.
+                </li>
+                <li>
+                    <strong>Zvětšení a přibližování obrázků</strong>: U některých obrázků je nastaveno, že pokud na ně kliknete (ťuknete), zvětší se vám na celou obrazovku. Kliknutím na obrázek na počítači se vám obrázek
+                    přiblíží do místa, kam jste klikli, a můžete ho posouvat. Na mobilu ho přiblížíte pomocí dvou prstů (pinch-to-zoom).
+                </li>
+                <li>
+                    <strong>Zobrazení zdroje obrázku</strong>: Zajímá vás, odkud jsme obrázek vzali? Kliknutím na "i" v kroužku zobrazíte zdroj nebo autora obrázku.
+                </li>
+            </ul>
+            
+            <h2>Jak jsme využívali AI při tvorbě webu</h2>
+            <p>Část obsahu na webu byla vytvořena pomocí umělé inteligence. AI nám pomohla při vytváření některých obrázků, psaní kódu, řešení problémů nebo při úpravě textů. Nejedná se ale o vibe coding projekt. Na projektu jsme
+                strávili stovky hodin (minimálně) a AI jsme využili jako šikovného pomocníka tam, kde bylo vhodné ušetřit čas nebo zvýšit kvalitu projektu. Veškerý obsah vygenerovaný umělou inteligencí jsme ručně zkontrolovali. </p>
+
+            <h2>Poděkování</h2>
+            <p>Rádi bychom ještě jednou poděkovali doc. RNDr. Aleši Rudovi, Ph.D., MBA, LL.M; Mgr. Nataše Berkové; Ing. Ditě Tůmové a Mgr. Denise Kalokové. Nebýt těchto osob, tak bychom web nikdy nedotáhli do tohoto stavu a část obsahu
+                by na něm ani neexistovala. Děkujeme jim za cenný čas a veškeré připomínky, které pro nás měli.
+            </p>
+
+            <h2>Kontakt</h2>
+            <p>Pokud máte nějaký dotaz nebo připomínku, můžete nás kontaktovat na <a href="mailto:gazova.michaela@purkynka.cz" title="Napsat e-mail">gazova.michaela@purkynka.cz</a>
+                nebo <a href="mailto:friedl.daniel@purkynka.cz" title="Napsat e-mail">friedl.daniel@purkynka.cz</a>.</p>
         </section>
     </article>
 
@@ -208,9 +270,10 @@
         <p>Děkujeme za cenné rady a pomoc doc. RNDr. Aleši Rudovi, Ph.D., MBA, LL.M; Mgr. Nataše Berkové; Ing. Ditě Tůmové a Mgr. Denise Kalokové</p>
         <hr role="presentation">
         <p><a href="personal-data.html">Zásady používání cookies</a></p>
+        <p><a href="about.html">O webu</a></p>
         <p><a href="sidemap.html">Mapa stránek</a></p>
         <div id="resetSystemPreferences" class="reset-preferences-btn">Preferovat světlý/tmavý režim prohlížeče</div>
-        <p>&copy; 2025-2026 <a href="mailto:gazova.michaela@purkynka.cz" title="Napsat e-mail">Michaela Gažová</a> a <a href="mailto:friedl.daniel@purkynka.cz" title="Napsat e-mail">Daniel Friedl</a></p>
+        <p>&copy; 2025-2026 Michaela Gažová a Daniel Friedl</p>
         <a href="https://www.purkynka.cz/" target="_blank" rel="noopener noreferrer" title="Přejít na stránky Purkyňky" class="logo-container">
             <picture>
                 <source srcset="images/webp/logo-purkynka.webp" type="image/webp">

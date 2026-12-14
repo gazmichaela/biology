@@ -263,12 +263,12 @@ input#FC-show:not(:checked) ~ .flashcard-container input {
 }
 
 .flashcard-note {
-  display: block;
-  padding: 4px 6px;
-  border-radius: 3px;
+    display: block;
+    padding: 4px 6px;
+    border-radius: 3px;
 }
 
 .flashcard-note:focus-visible {
-  outline: 2px solid currentColor !important;
-  outline-offset: 6px !important;
+    outline: 2px solid currentColor !important;
+    outline-offset: 6px !important;
 }

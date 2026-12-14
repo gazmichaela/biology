@@ -97,10 +97,6 @@ OBSAH:
 }
 
 .quiz-resume {
-    --resume-bg: #fff;
-    --resume-text: inherit;
-    --resume-accent: #2a6f97; /* barva odkazů/tlačítek vašeho webu */
-
     position: absolute;
     inset: 0;
     z-index: 5;
@@ -109,7 +105,7 @@ OBSAH:
     justify-content: center;
     padding: 1rem;
     border-radius: inherit;
-    background: transparent;
+    background-color: transparent;
 }
 .quiz-resume[hidden] {
     display: none;
@@ -118,8 +114,8 @@ OBSAH:
     width: min(20rem, 100%);
     padding: 1.25rem 1.5rem;
     border-radius: 14px;
-    background: var(--resume-bg);
-    color: var(--resume-text);
+    background-color: #fff;
+    color: inherit;
     box-shadow: 0 4px 12px rgba(0,0,0,0.3);
 }
 .quiz-resume-title {
@@ -142,26 +138,28 @@ OBSAH:
 }
 .quiz-resume-secondary {
     padding: 0.55rem 1rem;
-    border: 1px solid var(--resume-accent);
+    border: 1px solid #2a6f97;
     border-radius: 8px;
-    background: transparent;
-    color: var(--resume-accent);
+    background-color: transparent;
+    color: #2a6f97;
     font: inherit;
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
 }
 .quiz-resume-secondary:hover {
-    background: color-mix(in srgb, var(--resume-accent) 15%, transparent);
+    background-color: #d8e8f0;
 }
-.quiz-resume-secondary:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 2px;
+body.dark-mode .quiz-resume-card {
+    background-color: #26262b;
+    color: #f2f2f2;
 }
-body.dark-mode .quiz-resume {
-  --resume-bg: #26262b;
-  --resume-text: #f2f2f2;
-  --resume-accent: #9cc9ea;
+body.dark-mode .quiz-resume-secondary {
+    border: 1px solid #9cc9ea;
+    color: #9cc9ea;
+}
+body.dark-mode .quiz-resume-secondary:hover {
+    background-color: #33393b;
 }
 /* ==== 2. POSTUP A SKÓRE ==== */
 .quiz-progress-row {
@@ -235,7 +233,6 @@ body.dark-mode .quiz-resume {
     margin: 15px 0 18px;
     padding: 16px 18px;
     background-color: #FFFFFFF7;
-    /* border-left: 4px solid #309ce5; */
     border-radius: 6px;
 }
 
@@ -423,7 +420,7 @@ body.dark-mode .quiz-resume {
 .quiz-lightbox {
     padding: 0;
     border: none;
-    background: transparent;
+    background-color: transparent;
     color: #023f1e;
     max-width: 92vw;
     max-height: 92vh;
@@ -611,7 +608,7 @@ body.dark-mode .quiz-lightbox-inner {
     #quiz-container .quiz-print h1,
     #quiz-container .quiz-print h2 {
         color: black;
-        background: transparent !important;
+        background-color: transparent !important;
         page-break-after: avoid; /* Fallback */
         break-after: avoid; /* Moderní standard */
     }
