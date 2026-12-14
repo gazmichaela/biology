@@ -18,14 +18,14 @@
   // Pro každou stránku se postup ukládá zvlášť
   const STORAGE_KEY = "quiz-progress:" + location.pathname;
   const IMAGES = {
-    brain: { file: "mozek-hra-kviz", alt: "Lidský mozek" },
-    gold: { file: "trofej-hra-kviz", alt: "Zlatý pohár" },
-    silver: { file: "2-medaile-hra-kviz", alt: "Stříbrná medaile" },
-    bronze: { file: "3-medaile-hra-kviz", alt: "Bronzová medaile" },
-    onTrack: { file: "mapa-hra-kviz", alt: "Mapa ke škole" },
-    beginner: { file: "knihy-hra-kviz", alt: "Učebnice biologie" },
-    attempts: { file: "chemicka-banka-hra-kviz", alt: "Chemická baňka" },
-    firstStep: { file: "stopy-hra-kviz", alt: "Stopy chodidel v hlíně" },
+    brain: { file: "mozek-hra-kviz", alt: "Lidský mozek", source: "Zdroj: Vlastní dílo. Lidský mozek. Ⓒ Michaela Gažová, 2026. CC BY-NC-SA 4.0",},
+    gold: { file: "trofej-hra-kviz", alt: "Zlatý pohár", source: "Zdroj: Vlastní dílo. Zlatý pohár. Ⓒ Michaela Gažová, 2026. CC BY-NC-SA 4.0",},
+    silver: { file: "2-medaile-hra-kviz", alt: "Stříbrná medaile", source: "Zdroj: Vlastní dílo. Stříbrná medaile. Ⓒ Michaela Gažová, 2026. CC BY-NC-SA 4.0",},
+    bronze: { file: "3-medaile-hra-kviz", alt: "Bronzová medaile", source: "Zdroj: Vlastní dílo. Bronzová medaile. Ⓒ Michaela Gažová, 2026. CC BY-NC-SA 4.0",},
+    onTrack: { file: "mapa-hra-kviz", alt: "Mapa ke škole", source: "Zdroj: Vlastní dílo. Mapa ke škole Purkyňka. Ⓒ Michaela Gažová, 2026. CC BY-NC-SA 4.0",},
+    beginner: { file: "knihy-hra-kviz", alt: "Učebnice biologie", source: "Zdroj: Vlastní dílo. Učebnice biologie. Ⓒ Michaela Gažová, 2026. CC BY-NC-SA 4.0",},
+    attempts: { file: "chemicka-banka-hra-kviz", alt: "Chemická baňka", source: "Zdroj: Vlastní dílo. Chemická baňka. Ⓒ Michaela Gažová, 2026. CC BY-NC-SA 4.0",},
+    firstStep: { file: "stopy-hra-kviz", alt: "Stopy chodidel v hlíně", source: "Zdroj: Vlastní dílo. Stopy chodidel v hlíně. Ⓒ Michaela Gažová, 2026. CC BY-NC-SA 4.0",},
   };
 
   // Řadíme od nejvyššího minima, find vezme první vyhovující
@@ -64,7 +64,8 @@
       min: 1,
       image: "attempts",
       badge: "První pokusy",
-      message: "Každý pokus se počítá. Zkuste si dané téma přečíst ještě jednou.",
+      message:
+        "Každý pokus se počítá. Zkuste si dané téma přečíst ještě jednou.",
     },
     {
       min: 0,
@@ -255,7 +256,7 @@
 
       // Pokud stránka má vlastní modal, použijeme ho místo dialogu
       if (typeof window.openModal === "function") {
-        window.openModal(webp, "", null, png, image.alt);
+        window.openModal(webp, image.source || "", null, png, image.alt);
         return;
       }
 
@@ -709,10 +710,30 @@
       return button;
     }
 
+    _createImageWithSource(key, button) {
+      const image = IMAGES[key];
+      if (!image.source) return button;
+
+      const wrapper = Quiz._create("div", "img-wrapper quiz-img-wrapper");
+      const infoBox = Quiz._create("div", "info-box");
+      infoBox.setAttribute("aria-hidden", "true");
+
+      const text = Quiz._create("span");
+      text.innerHTML =
+        '&copy; Michaela Gažová, 2026. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.cs" target="_blank" rel="noopener noreferrer" tabindex="-1">CC BY-NC-SA</a>';
+
+      infoBox.append(Quiz._create("div", "icon-circle", "i"), text);
+      wrapper.append(button, infoBox);
+      return wrapper;
+    }
+
     _renderTransitionImage() {
       const button = this._createImageButton("brain");
       const gate = this._hideUntilTab(button, () => this.elements.toggleBtn);
-      this.elements.transitionImage.replaceChildren(gate, button);
+      this.elements.transitionImage.replaceChildren(
+        gate,
+        this._createImageWithSource("brain", button),
+      );
 
       const continueBtn = this.elements.transitionBtn;
       // Shift+Tab z tlačítka "Pokračovat" vrací na obrázek, proto ho nejdřív odkryjeme
@@ -1285,7 +1306,7 @@
       const badgeButton = this._createImageButton(tier.image);
       badge.append(
         this._hideUntilTab(badgeButton, () => el.toggleBtn),
-        badgeButton,
+        this._createImageWithSource(tier.image, badgeButton),
       );
 
       const spokenText =

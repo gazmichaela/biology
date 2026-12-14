@@ -681,3 +681,32 @@ body.dark-mode .quiz-lightbox-inner {
         break-before: page; /* Moderní standard */
     }
 }
+
+/* info box u obrázků */
+
+.quiz-img-wrapper .info-box:hover:not(.force-close),
+.quiz-img-wrapper .info-box.active {
+    width: max-content;
+    max-width: 90vw;
+}
+
+/* Na mobilu se text zalomí, aby nepřetekl z obrazovky */
+@media (max-width: 600px) {
+    .quiz-img-wrapper .info-box:hover:not(.force-close),
+    .quiz-img-wrapper .info-box.active {
+        width: 180px;
+        height: auto;
+        min-height: 24px;
+        white-space: normal;
+    }
+}
+
+/* Zdroj v kvízu v modré barvě webu, jen ve světlém režimu */
+body:not(.dark-mode) .quiz-img-wrapper .info-box {
+    background-color: #6490ad;
+}
+
+body:not(.dark-mode) .quiz-img-wrapper .info-box:hover:not(.force-close) .icon-circle,
+body:not(.dark-mode) .quiz-img-wrapper .info-box.active .icon-circle {
+    color: #6490ad;
+}

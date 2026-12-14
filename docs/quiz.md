@@ -179,8 +179,9 @@ Díky IIFE (uzavření do anonymní funkce) se interní proměnné nedostávají
         <!-- Přechod mezi koly -->
         <div id="quiz-transition" class="quiz-transition" hidden>
             <div id="quiz-transition-image" class="quiz-transition-image"></div>
-            <h2 id="quiz-transition-title" tabindex="-1">x: Otázky k zamyšlení</h2>
-            <p>x</p>
+            <h2 id="quiz-transition-title" tabindex="-1">2. kolo: Otázky k zamyšlení</h2>
+            <p>Teď Vás čekají otázky typu Ano/Ne</p>
+            <p>Vaším úkolem bude rozhodnout, zda je dané tvrzení pravdivé, či nikoliv.</p>
             <button type="button" class="quiz-btn" id="quiz-transition-btn">Pokračovat</button>
         </div>
 
@@ -219,26 +220,48 @@ Díky IIFE (uzavření do anonymní funkce) se interní proměnné nedostávají
     <script id="quiz-questions-data" type="application/json">
     [
         {
-            "q": "x",
-            "options": [
-                "x",
-                "x",
-                "x",
-                "x"
-            ],
-            "correct": 0,
-            "explain": "x"
+            "q": "Která dvojice tvoří základ virové částice?",
+                "options": [
+                    "Ribozomy a mitochondrie.",
+                    "Buněčná stěna a cytoplazma.",
+                    "Nukleová kyselina a bílkovinný obal.",
+                    "Jádro a jaderná membrána"
+                ],
+                "correct": 2,
+                "explain": "Genetickou informaci viru tvoří DNA nebo RNA uložená v bílkovinném obalu."
         },
         {
-            "q": "x",
-            "options": [
-                "x",
-                "x",
-                "x",
-                "x"
-            ],
-            "correct": 0,
-            "explain": "x"
+            "q": "Čím se vyznačuje buňka houby?",
+                "options": [
+                    "Má buněčnou stěnu a obsahuje chloroplasty.",
+                    "Má buněčnou stěnu a postrádá plastidy.",
+                    "Nemá jádro a její DNA leží volně v cytoplazmě.",
+                    "Nemá buněčnou stěnu a obsahuje chloroplasty."
+                ],
+                "correct": 1,
+                "explain": "Houby jsou eukaryotické organismy. Jejich buňky mají stěnu a nezískávají živiny fotosyntézou."
+        },
+        {
+            "q": "Jak se nazývá oblast buňky, která vyplňuje prostor uvnitř cytoplazmatické membrány a ve které jsou u bakterie i ribozomy?",
+                "options": [
+                    "Buněčná stěna.",
+                    "Cytoplazma.",
+                    "Jaderný obal.",
+                    "Jadérko."
+                ],
+                "correct": 1,
+                "explain": "Ribozomy bakterie jsou uloženy v cytoplazmě, kde se podle genetické informace tvoří bílkoviny."
+        },
+        {
+            "q": "Který popis vystihuje specializaci buněk v mnohobuněčném těle?",
+                "options": [
+                    "Buňky plní rozdílné úlohy a jejich činnosti na sebe navazují.",
+                    "Každá buňka sama plní všechny úlohy celého organismu.",
+                    "Všechny buňky musejí mít stejný tvar, aby spolupracovaly.",
+                    "Různě tvarované buňky téhož těla patří k odlišným druhům."
+                ],
+                "correct": 0,
+                "explain": "Rozdělení práce mezi buňky umožňuje tělu vykonávat více funkcí současně."
         }
     ]
     </script>
@@ -247,14 +270,24 @@ Díky IIFE (uzavření do anonymní funkce) se interní proměnné nedostávají
     <script id="quiz-myth-data" type="application/json">
     [
         {
-            "statement": "x",
+            "statement": "Je buněčná stěna typickou součástí všech buněk?",
             "isTrue": false,
-            "explain": "x"
+            "explain": "Buněčná stěna je typická pro rostliny a houby, avšak povrch živočišné buňky ohraničuje pouze cytoplazmatická membrána."
         },
         {
-            "statement": "x",
+            "statement": "Vznikají podle buněčné teorie nové buňky z již existujících buněk?",
+            "isTrue": true,
+            "explain": "Mateřská buňka se rozdělí a vzniknou dceřiné buňky, kterým předá genetickou informaci."
+        },
+        {
+            "statement": "Má virová částice vlastní buněčnou stavbu?",
             "isTrue": false,
-            "explain": "x"
+            "explain": "Virovou částici tvoří genetický materiál a ochranný obal. Chybí jí buněčné uspořádání s cytoplazmou a ribozomy."
+        },
+        {
+            "statement": "Patří bakterie i archea mezi organismy s prokaryotickou buňkou?",
+            "isTrue": true,
+            "explain": "U obou skupin leží hlavní genetická informace v prostoru bez jaderného obalu."
         }
     ]
     </script>
