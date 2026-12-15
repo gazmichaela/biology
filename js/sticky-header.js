@@ -1482,6 +1482,14 @@
         stickyLogo.style.width = mainLogoRect.width + "px";
       }
 
+      const mainArrow = mainHeader.querySelector(".sub-dropdown-toggle");
+      const stickyArrow = stickyHeader.querySelector(".sub-dropdown-toggle");
+
+      if (mainArrow && stickyArrow) {
+        stickyArrow.style.fontSize =
+          window.getComputedStyle(mainArrow).fontSize;
+      }
+
       if (window.innerWidth <= 940) {
         this._applyMobileLayout(stickyNavContainer, stickyLogo, mainLogo);
       } else {
