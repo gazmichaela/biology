@@ -48,26 +48,28 @@ biology/
 ```
 
 ## Ukázky webu
-Zobrazení významu slova
-![Zobrazení významu slova](docs/README_tooltip.png)
+### Zobrazení významu slova
+![U slov, která jsou podtrhnuta tečkovaně, lze zobrazit jejich význam kliknutím na ně.](docs/README_tooltip.png)
 
-Responzivní design: mobil
-![Responzivní design: mobil](docs/README_mobile.png)
+### Responzivní design: mobil
+![Na mobilní verzi webu je responzivní navigace, která se zobrazí v pravé části obrazovky po ťuknutí na tlačítko Menu.](docs/README_mobile.png)
 
-Přiblížený zvětšený obrázek
-![Kartičky pro procvičování pojmů](docs/README_flashcards.png)
+### Zobrazení při tisku
+![Při tisku se z webu odstraní nepotřebné prvky tak, aby se využil co největší prostor pro tisk na papír.](docs/README_print.png)
 
-Interaktivní kvíz
-![Interaktivní kvíz](docs/README_quiz.png)
+### Interaktivní kartičky pro procvičování pojmů
+![Kartičky mají na přední straně termín. Klikutím na kartičku se na druhé straně rozbazí význam termínu.](docs/README_flashcards.png)
+
+### Interaktivní kvíz
+![Na konci tématu je interaktivní kvíz, kde je výběr z možností, a po dokončení kvízu se zobrazí vyhodnocení úspěšnosti.](docs/README_quiz.png)
 
 ## Podporované prohlížeče
-Web je určen pro moderní prohlížeče, ale snažili jsme se také zachovat kompatibilitu s několik let starými prohlížeči.
-Byl důkladně testován na následujících verzích prohlížečů:
+Web je určen pro moderní prohlížeče, nicméně jsme věnovali velkou pozornost kompatibilitě i se staršími verzemi. Důležité funkce vyžadující novější prohlížeč mají připravené záložní řešení (fallback), aby web zůstal funkční i ve starších prohlížečích (plná funkčnost však není garantována).
+Důkladně jsme to testovali na následujících verzích prohlížečů:
 - Chrome 159,
 - Firefox 162,
 - Edge 159.
 
-Web bude fungovat i na starších verzích prohlížečů (pokud se nejedná o historické verze), ale není garantováno.
 Internet Explorer není podporován.
 
 ## Instalace a spuštění
@@ -87,7 +89,7 @@ cd project
 ### 3. Otevřete projekt pomocí lokálního vývojového serveru.
 Poté můžete spustit web jako lokální HTML soubor ve vašem prohlížeči, pomocí rozšíření Live Server ve VSCode nebo na vašem serveru.
 Nejsou nutné upravovat žádné soubory či nastavení webu.
-Pro samotný běh webu můžete bezpečně odstranit složky docs, .git a .vscode, které nejsou nezbytné pro funkčnost webu.
+Pro samotný běh webu můžete bezpečně odstranit složku docs (a samozřejmě i .git), která není nezbytné pro funkčnost webu.
 
 ## Přispívání do projektu
 Příspěvky a návrhy na vylepšení projektu jsou vítány. Pokud chcete přispět:
@@ -101,7 +103,11 @@ Příspěvky a návrhy na vylepšení projektu jsou vítány. Pokud chcete přis
 Část obsahu webu, jako jsou například obrázky, bylo vytvořeno pomocí umělé inteligence. AI byla také využívána při úpravách kódu a při řešení problémů. Veškerý takto generovaný obsah byl zkontrolován. 
 
 ## Poděkování 
-Děkujeme za pomoc při tvorbě obsahu na webu doc. RNDr. Aleši Rudovi, Ph.D., MBA, LL.M; Mgr. Nataše Berkové; Ing. Ditě Tůmové; Mgr. Denise Kalokové.
+Děkujeme za pomoc při tvorbě obsahu na webu:
+- doc. RNDr. Aleši Rudovi, Ph.D., MBA, LL.M,
+- Mgr. Nataše Berkové,
+- Ing. Ditě Tůmové a
+- Mgr. Denise Kalokové.
 
 ## Autoři
 - Michaela Gažová

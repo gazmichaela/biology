@@ -148,6 +148,6 @@ __Autor:__ Michaela Gažová
 
 __Reviewer (documentation & JSDoc):__ Daniel Friedl
 
-__Verze:__ 2.1.11
+__Verze:__ 2.1.12
 
-__Datum:__ 2026-10-18
+__Datum:__ 2026-12-15

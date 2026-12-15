@@ -29,7 +29,7 @@ OBSAH:
 
  8. Hover efekty (pouze pro desktop)
 
- 9. Print verze kvízu
+ 9. Zdroje u obrázků ve kvízu
 */
 
 
@@ -491,19 +491,6 @@ body.dark-mode .quiz-resume-secondary:hover {
     animation: quiz-pop 0.4s ease;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .quiz-anim-pop,
-    .quiz-anim-shake,
-    .quiz-anim-badge {
-        animation: none;
-    }
-
-    .quiz-progress-bar,
-    .quiz-option,
-    .quiz-myth-btn {
-        transition: none;
-    }
-}
 
 /* ==== 7. PŘI TMAVÉM REŽIMU ==== */
 body.dark-mode .quiz-btn,
@@ -583,108 +570,9 @@ body.dark-mode .quiz-lightbox-inner {
     }
 }
 
-/* ==== 9. PRINT VERZE KVÍZU ==== */
-@media print {
-    #quiz-toggle-btn,
-    .quiz-note,
-    #quiz-container > :not(.quiz-print) {
-        display: none !important;
-    }
 
-    #quiz-container {
-        margin: 0 !important;
-        padding: 0 !important;
-    }
+/* ==== 9. ZDROJE U OBRÁZKŮ VE KVÍZU ==== */
 
-    #quiz-container .quiz-print {
-        display: block !important;
-        color: black !important;
-        font-size: 10.5pt;
-        line-height: 1.3;
-        page-break-before: always; /* Fallback */
-        break-before: page; /* Moderní standard */
-    }
-
-    #quiz-container .quiz-print h1,
-    #quiz-container .quiz-print h2 {
-        color: black;
-        background-color: transparent !important;
-        page-break-after: avoid; /* Fallback */
-        break-after: avoid; /* Moderní standard */
-    }
-
-    #quiz-container .quiz-print h1 {
-        font-size: 15pt;
-        font-weight: 800;
-        margin: 0 0 2mm !important;
-        text-decoration: underline 3pt #309ce554 !important;
-        text-decoration-skip-ink: none;
-    }
-
-    #quiz-container .quiz-print h2 {
-        font-size: 13pt;
-        margin: 5mm 0 3mm !important;
-        text-decoration: underline #309ce584 !important;
-    }
-
-    #quiz-container .quiz-print p,
-    #quiz-container .quiz-print ul,
-    #quiz-container .quiz-print li {
-        color: black;
-        font-size: 100%;
-        line-height: 1.3;
-        text-align: left;
-        hyphens: none;
-        margin: 0;
-    }
-
-    #quiz-container .quiz-print-name {
-        text-align: right !important;
-        margin-bottom: 2mm !important;
-    }
-
-    #quiz-container .quiz-print-item {
-        margin: 0 0 3mm;
-        page-break-inside: avoid; /* Fallback */
-        break-inside: avoid; /* Moderní standard */
-    }
-
-    #quiz-container .quiz-print-q {
-        font-weight: bold;
-        margin: 0 0 1mm !important;
-    }
-
-    /* Možnosti odpovědí, pod sebou s menší mezerou */
-    #quiz-container .quiz-print-options {
-        list-style: none;
-        padding: 0 0 0 5mm;
-    }
-
-        #quiz-container .quiz-print-tf {
-        padding-left: 5mm;
-        margin-top: 2mm !important;
-    }
-
-    /* Správné odpovědi na dalším listu */
-    #quiz-container .quiz-print-answers {
-        padding-left: 10mm;
-    }
-
-    #quiz-container .quiz-print-answers li {
-        margin-bottom: 1.5mm !important;
-        page-break-inside: avoid; /* Fallback */
-        break-inside: avoid; /* Moderní standard */
-    }
-
-    #quiz-container .quiz-print-key {
-        page-break-before: always; /* Fallback */
-        break-before: page; /* Moderní standard */
-    }
-}
-
-/* zdroje u obrázků */
-
-/* Obrázek se zdrojem */
 .quiz .quiz-img-wrapper {
     width: fit-content;
     margin: 0 auto;

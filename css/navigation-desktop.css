@@ -157,7 +157,6 @@ header .nav-desktop .nav-home a:hover img {
     color: white;
 }
 
-/* Prosím zde doplnit text: jde o zabarvení toggle když je menu otevřené kliknutím*/
 body:not(.using-mouse) .dropdown-toggle:focus,
 body:not(.using-mouse) .dropdown-toggle-second:focus,
 body:not(.using-mouse) .dropdown-toggle-third:focus,
@@ -168,7 +167,6 @@ body:not(.using-mouse) .dropdown-toggle-third:focus,
     color: white;
 }
 
-/* Prosím zde doplnit text: jde o zabarvení toggle když je menu otevřené kliknutím*/
 body:not(.using-mouse) .dropdown-toggle:focus .arrow,
 body:not(.using-mouse) .dropdown-toggle-second:focus .arrow,
 body:not(.using-mouse) .dropdown-toggle-third:focus .arrow,
@@ -294,7 +292,6 @@ body:not(.using-mouse) .dropdown-toggle-third:focus .arrow,
     background-color: #388E3C;
 }
 
-/* Prosím zde doplnit text: jde o zabarvení TABu na main tlačítku */
 .main-button.active.keyboard-focus {
     background-color: #388E3C;
     color: white;

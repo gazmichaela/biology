@@ -1,6 +1,7 @@
 /* OUTLINE PŘI FOCUS
     Třídá .using-mouse je řízena pomocí JS, viz focus-outline.md
     Při (prefers-contrast: more) anebo při (forced-colors: active) se používají styly uložené v responsiveness.css
+    Část stylů při focusu může být uložena ještě v jiných souborech
 */
 
 /*
@@ -66,7 +67,7 @@ body.dark-mode:not(.using-mouse) *:focus-visible {
 
 /* ==== 2. FOOTER ==== */
 
-/* Footer = vždy bílý */
+/* Footer je vždy bílý */
 body:not(.using-mouse) footer *:focus,
 body:not(.using-mouse) footer *:focus-visible {
     outline: white solid 2px;
@@ -190,7 +191,7 @@ body:not(.using-mouse) .mobile-acc-link:focus-visible {
     border-radius: 3px;
 }
 
-/* Otevřené burger menu při tmavém režimu = bílý outline místo černého, aby byl lépe vidět */
+/* Pokud je otevřené burger menu při tmavém režimu, nastaví se bílý outline místo černého, aby byl lépe vidět */
 body.dark-mode:not(.using-mouse) .burger-menu.is-open:focus,
 body.dark-mode:not(.using-mouse) .burger-menu.is-open:focus-visible {
     outline: white solid 2px;
@@ -216,7 +217,7 @@ body.dark-mode:not(.using-mouse) .mobile-acc-link:focus-visible {
     box-shadow: none !important;
 }
 
-/* Outline kolem celého rozbalit/sbalit řádku při světlém režimu */
+/* Outline kolem celého řásku s rozbalit/sbalit při světlém režimu */
 body:not(.using-mouse) input#FC-show:focus ~ .FC-show-container,
 body:not(.using-mouse) .FC-show-container:has(label:focus) {
     outline: black solid 2px;
@@ -224,7 +225,7 @@ body:not(.using-mouse) .FC-show-container:has(label:focus) {
     border-radius: 6px;
 }
 
-/* Outline kolem celého rozbalit/sbalit řádku při tmavém režimu */
+/* Outline kolem celého řádku s rozbalit/sbalit při tmavém režimu */
 body.dark-mode:not(.using-mouse) input#FC-show:focus ~ .FC-show-container,
 body.dark-mode:not(.using-mouse) .FC-show-container:has(label:focus) {
     outline: white solid 2px;
@@ -240,4 +241,8 @@ body:not(.using-mouse) .flashcard-container input:focus + label.flashcard {
 /* Outline kartiček při tmavém režimu */
 body.dark-mode:not(.using-mouse) .flashcard-container input:focus + label.flashcard {
     outline: white solid 3px;
+}
+
+body:not(.using-mouse) .flashcard-note:focus-visible {
+    outline-offset: 6px;
 }

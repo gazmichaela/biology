@@ -6,9 +6,9 @@
  *
  * @fileoverview Přístupnost kartiček s pojmy pro uživatele klávesnice a čteček
  * @author Michaela Gažová
- * @version 1.0.0
+ * @version 1.0.1
  * @since 2026-11-03
- * @updated 2026-11-19
+ * @updated 2026-12-15
  * @license MIT
  */
 
@@ -362,7 +362,7 @@
         card.setAttribute("aria-roledescription", "kartičky");
         card.setAttribute(
           "aria-label",
-          `${card.dataset.term}, ${i + 1} z ${this._toGenitive(count)}, stisknutím zobrazíte nebo skryjete definici`,
+          `${card.dataset.term}, ${i + 1} z ${this._toGenitive(count)}`,
         );
 
         label.setAttribute("aria-hidden", "true");

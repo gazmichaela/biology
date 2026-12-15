@@ -6,9 +6,9 @@
  *
  * @fileoverview Automatický systém správy tmavého režimu s dynamickým controllerem
  * @author Michaela Gažová
- * @version 2.1.11
+ * @version 2.1.12
  * @since 2025-05-28
- * @updated 2026-10-18
+ * @updated 2026-12-15
  * @license MIT
  */
 
@@ -540,46 +540,67 @@
             box-shadow: inset 0 1px 0 #f0ede9;
           }
 
+          body.dark-mode .quiz-progress-track {
+            background-color: #333 !important;
+          }
+
+          body.dark-mode .quiz-option {
+            border-color: white;
+            color: white !important;
+          }
+
+          body.dark-mode .quiz-result > p {
+            color: white;
+          }
+
+          body.dark-mode .flashcard-container::after {
+            background: linear-gradient(
+              to bottom,
+              #22222200,
+              #111
+            )
+          }
+
         }
         
-        body.dark-mode .mobile-nav-container {
-          background-color: #2a2a2a;
-        }
+    body.dark-mode .mobile-nav-container {
+      background-color: #2a2a2a;
+    }
 
-        body.dark-mode .mobile-accordion {
-          color: #c8c1b5;
-        }
+    body.dark-mode .mobile-accordion {
+      color: #c8c1b5;
+    }
 
-        body.dark-mode .mobile-acc-toggle {
-          border-bottom-color: #99948b;
-        }
+    body.dark-mode .mobile-acc-toggle {
+      border-bottom-color: #99948b;
+    }
 
-        body.dark-mode .mobile-acc-link {
-          border-bottom-color: #444;
-        }
+    body.dark-mode .mobile-acc-link {
+      border-bottom-color: #444;
+    }
 
-        body.dark-mode .mobile-acc-link.active,
-        body.dark-mode .mobile-nav-button.active {
-          border-left-color: #a8a299;
-        }
+    body.dark-mode .mobile-acc-link.active,
+    body.dark-mode .mobile-nav-button.active {
+      border-left-color: #a8a299;
+    }
 
-        body.dark-mode .mobile-acc-link-parent {
-          background-color: #bbda550f;
-          border-bottom-color: #444;
-        }
+    body.dark-mode .mobile-acc-link-parent {
+      background-color: #bbda550f;
+      border-bottom-color: #444;
+    }
 
-        body.dark-mode .mobile-acc-link-parent:hover {
-          background-color: #2e9ce52b;
-        } 
+    body.dark-mode .mobile-acc-link-parent:hover {
+      background-color: #2e9ce52b;
+    } 
 
-        body.dark-mode .mobile-nav-button {
-          color: #c8c1b5;
-          border-bottom-color: #99948b;
-        }
+    body.dark-mode .mobile-nav-button {
+      color: #c8c1b5;
+      border-bottom-color: #99948b;
+    }
 
-        body.dark-mode .mobile-acc-link.active:hover {
-          background-color: #388e3c66;
-        }
+    body.dark-mode .mobile-acc-link.active:hover {
+      background-color: #388e3c66;
+    }
 
   .dark-mode-toggle .icon-anim {
       will-change: transform, opacity;

@@ -1,7 +1,6 @@
 /* RESPONZIVNÍ STYLY
     Některé responzivní styly se náchází v:
         - navigation-mobile.css (responzivní styly pro mobilní navigaci),
-        - questions.css (hover efekty pro desktop – responzivita podle typu vstupního zařízení).
 */
 
 /*
@@ -870,7 +869,7 @@ OBSAH:
     .cookies-mini-notice,
     .dark-mode-toggle,
     #faq-container small,
-    #questions-heading + br,
+    #quiz-heading + br,
     .breadcrumb,
     article section h1 + a > span {
         display: none !important;
@@ -922,7 +921,7 @@ OBSAH:
         display: none;
     }
 
-    section:has(#questions-heading.no-print) {
+    section:has(#quiz-heading.no-print) {
         padding: 0;
     }
 
@@ -1069,31 +1068,12 @@ OBSAH:
         border: none;
     }
 
-    #toggle-questions-btn {
+    .quiz-btn {
         display: none;
     }
 
-    #questions-heading:not(.no-print) {
+    #quiz-heading:not(.no-print) {
         display: block;
-    }
-
-    .question {
-        background-color: #f1f1f196 !important;
-        border: 1px solid #ccc !important;
-        color: black !important;
-    }
-
-    .question.open {
-        background-color: #e9e9e996 !important;
-    }
-
-    .answer {
-        border: 1px solid #ccc !important;
-        border-left: 3px solid #4CAF50 !important;
-        background-color: #dcdcdc96 !important;
-        color: black !important;
-        page-break-before: avoid; /* Fallback */
-        break-before: avoid; /* Moderní standard */
     }
 
     a {
@@ -1228,6 +1208,102 @@ OBSAH:
         margin: 5mm 5mm 5mm 0;
     }
 
+    .quiz-btn,
+    .quiz-note,
+    #quiz-container > :not(.quiz-print) {
+        display: none !important;
+    }
+
+    #quiz-container {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    #quiz-container .quiz-print {
+        display: block !important;
+        color: black !important;
+        font-size: 10.5pt;
+        line-height: 1.3;
+        page-break-before: always; /* Fallback */
+        break-before: page; /* Moderní standard */
+    }
+
+    #quiz-container .quiz-print h1,
+    #quiz-container .quiz-print h2 {
+        color: black;
+        background-color: transparent !important;
+        page-break-after: avoid; /* Fallback */
+        break-after: avoid; /* Moderní standard */
+    }
+
+    #quiz-container .quiz-print h1 {
+        font-size: 15pt;
+        font-weight: 800;
+        margin: 0 0 2mm !important;
+        text-decoration: underline 3pt #309ce554 !important;
+        text-decoration-skip-ink: none;
+    }
+
+    #quiz-container .quiz-print h2 {
+        font-size: 13pt;
+        margin: 5mm 0 3mm !important;
+        text-decoration: underline #309ce584 !important;
+    }
+
+    #quiz-container .quiz-print p,
+    #quiz-container .quiz-print ul,
+    #quiz-container .quiz-print li {
+        color: black;
+        font-size: 100%;
+        line-height: 1.3;
+        text-align: left;
+        hyphens: none;
+        margin: 0;
+    }
+
+    #quiz-container .quiz-print-name {
+        text-align: right !important;
+        margin-bottom: 2mm !important;
+    }
+
+    #quiz-container .quiz-print-item {
+        margin: 0 0 3mm;
+        page-break-inside: avoid; /* Fallback */
+        break-inside: avoid; /* Moderní standard */
+    }
+
+    #quiz-container .quiz-print-q {
+        font-weight: bold;
+        margin: 0 0 1mm !important;
+    }
+
+    /* Možnosti odpovědí, pod sebou s menší mezerou */
+    #quiz-container .quiz-print-options {
+        list-style: none;
+        padding: 0 0 0 5mm;
+    }
+
+        #quiz-container .quiz-print-tf {
+        padding-left: 5mm;
+        margin-top: 2mm !important;
+    }
+
+    /* Správné odpovědi na dalším listu */
+    #quiz-container .quiz-print-answers {
+        padding-left: 10mm;
+    }
+
+    #quiz-container .quiz-print-answers li {
+        margin-bottom: 1.5mm !important;
+        page-break-inside: avoid; /* Fallback */
+        break-inside: avoid; /* Moderní standard */
+    }
+
+    #quiz-container .quiz-print-key {
+        page-break-before: always; /* Fallback */
+        break-before: page; /* Moderní standard */
+    }
+
 }
 
 /* Pro zabránění velkým obrázkům při rozložení na šířku */
@@ -1280,8 +1356,6 @@ OBSAH:
     .mobile-nav-container,
     .mobile-nav-button,
     .menu-close-button,
-    .question,
-    .answer,
     .sticky-header,
     .sticky-mobile-nav,
     .sticky-menu-overlay,
@@ -1311,7 +1385,10 @@ OBSAH:
     .info-box .icon-circle,
     .info-box::before,
     .info-box span,
-    label.flashcard .flashcard-inner {
+    label.flashcard .flashcard-inner,
+    .quiz-progress-bar,
+    .quiz-option,
+    .quiz-myth-btn {
         transition-duration: 0s !important;
         transition-delay: 0s !important;
     }
@@ -1339,7 +1416,7 @@ OBSAH:
 
 @media (display-mode: fullscreen) {
     .sticky-header {
-        display: none !important; /* Aby při fullscreen bylo co nejvíce místa pro obsah stránky */
+        display: none !important; /* Aby při fullscreen bylo co nejvíce místa pro obsah stránky; popsáno v about.html */
     }
 }
 
@@ -1410,7 +1487,11 @@ OBSAH:
         text-shadow: 0 0 1px white;
         font-weight: 800;
         border-width: 3px;
-        margin-bottom: -2px; /* Aby se nehýbal zbytek stránky */
+        margin-bottom: calc(1em + 2px); /* Aby se nehýbal zbytek stránky */
+    }
+
+    label.flashcard {
+        outline-color: red !important;
     }
 
     label.flashcard .flashcard-front {
@@ -1421,29 +1502,60 @@ OBSAH:
         background-color: #671eee;
     }
 
-    .question {
-        border: 2px solid black;
+    body:not(.using-mouse) input#FC-show:focus ~ .FC-show-container,
+    body:not(.using-mouse) .FC-show-container:has(label:focus) {
+        outline-color: red !important;
+        outline-width: 3px !important;
     }
 
-    .question:hover {
-        background-color: #dcdcdc;
-    }
-          
-    .answer {
-        border: 2px solid #4CAF50;
-        border-radius: 5px;
+    .quiz-progress-track {
+        background-color: #AAA !important;
     }
 
-    article section #toggle-questions-btn {
+    .quiz-option {
+        border-color: black;
+        border-width: 3px;
+        color: black !important;
+    }
+
+    .quiz-note,
+    .quiz .quiz-img-wrapper:has(.quiz-image-btn:focus-visible) {
+        outline-color: red !important;
+    }
+
+    .quiz-result {
+        border: 2px dashed currentColor;
+    }
+
+    .quiz-result > p {
+        color: black;
+    }
+
+    .quiz-resume-actions .quiz-btn:hover { /* Aby se zbytek nehýbal */ 
+        margin-bottom: 0;
+        margin-left: -4px;
+    }
+
+    .quiz-resume-actions .quiz-resume-secondary:hover {
+        font-weight: 800;
+    }
+
+    article section .quiz-btn {
         background-color: #0049e7 !important;
         border-width: 2px;
     }
 
-    article section #toggle-questions-btn:hover {
+    article section .quiz-btn:hover {
         text-shadow: 0 0 1px white;
         font-weight: 800;
         border-width: 3px;
-        margin-bottom: 18px; /* Aby se nehýbal zbytek stránky; púvodní margin-bottom - 2px */
+        margin-bottom: 18px; /* Aby se nehýbal zbytek stránky */
+    }
+
+    #quiz-btn-next:hover,
+    #quiz-transition-btn:hover,
+    #quiz-summary .quiz-btn:hover {
+        margin-bottom: -2px; /* Aby se nehýbal zbytek stránky */
     }
 
     article section a:link:not(.button):not(.sidemap a):not(.no-a-style) {
@@ -1523,7 +1635,7 @@ OBSAH:
     .main-button,
     .button,
     .button-light,
-    #toggle-questions-btn {
+    .quiz-btn {
         background-color: ButtonFace !important;
         color: ButtonText !important;
     }
@@ -1567,10 +1679,14 @@ OBSAH:
         border: 2px solid CanvasText;
     }
 
-    :is(.button, .button-light, #toggle-questions-btn, #acceptCookies):hover,
+    :is(.button, .button-light, .quiz-btn, .quiz-option, .quiz-resume-secondary, #acceptCookies):hover,
     .nav-desktop :is(.dropdown-toggle, .dropdown-toggle-second, .dropdown-toggle-third, .main-button, .dropdown-content a, .dropdown-content-second a, .dropdown-content-third a):hover,
     .nav-desktop .sub-dropdown-toggle:hover::before {
         outline: 2px solid LinkText !important;
+    }
+
+    :is(label.flashcard, .FC-show-container, .quiz-note, .quiz-img-wrapper) {
+        outline-color: Highlight !important;
     }
 
     .nav-desktop a.active {
@@ -1595,12 +1711,8 @@ OBSAH:
         border-color: HighLight;
     }
 
-    .question {
-        border: 3px solid CanvasText;
-    }
-
-    .answer {
-        border: 1px solid CanvasText;
+    .quiz-correct {
+        border-color: LinkText !important;
     }
 
     .tooltip .tooltiptext {

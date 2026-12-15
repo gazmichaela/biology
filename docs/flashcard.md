@@ -158,6 +158,6 @@ __Autor:__ Michaela Gažová
 
 __Reviewer (documentation & JSDoc):__ Daniel Friedl
 
-__Verze:__ 1.0.0
+__Verze:__ 1.0.1
 
-__Datum:__ 2026-11-19
+__Datum:__ 2026-12-15
